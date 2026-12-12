@@ -534,7 +534,7 @@
   }
 
   async function boot() {
-    try { await document.fonts.load(`600 ${parseFloat(getComputedStyle(h1).fontSize)}px "Chakra Petch"`); } catch (_) {}
+    try { await document.fonts.load(`600 ${parseFloat(getComputedStyle(h1).fontSize)}px "Geist"`); } catch (_) {}
     buildLattice();
     sizeBackground();
     sampleTitle();

@@ -1,1700 +1,49 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Academic homepage of Junkai Kang, a chemistry undergraduate researcher at Tongji University working across optoelectronics, hybrid materials, MOFs, electrochemistry, organic photovoltaics, and materials machine learning." />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Junkai Kang, Undergraduate Researcher in Chemistry</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <style>
-    /* Hallmark · theme: blueprint · blueprint: cyanotype · genre: modern-minimal · posture: drenched · hero: Stage · nav: edge-aligned · footer: colophon · redesign: full · copy: verbatim */
-    /* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · cut: removed Google Scholar and ORCID placeholders, all rounded cards, shadows, and middle-dot strings so Prussian-blue cyanotype keylines, Chakra Petch drafted capitals, and CAD-style 3D crystal plates carry the page */
-    /* Hallmark · dropped Google Scholar placeholder, ORCID placeholder · user requested removing both links */
-    /* Hallmark · waive 64 · IBM Plex Mono used for crystallographic volumes, DOIs, GPA/rank figures, and dates · Blueprint material specifies mono for measurements and drawing numbers */
-
-    :root {
-      --color-paper: oklch(35% 0.105 256);
-      --color-paper-2: oklch(31% 0.100 257);
-      --color-paper-3: oklch(26.5% 0.095 258);
-      --color-plate-light: oklch(95% 0.010 245);
-      --color-ink: oklch(97% 0.012 240);
-      --color-ink-2: oklch(90% 0.025 242);
-      --color-muted: oklch(81% 0.042 244);
-      --color-rule: oklch(93% 0.020 240 / 0.85);
-      --color-rule-2: oklch(93% 0.020 240 / 0.32);
-      --color-grid: oklch(97% 0.010 240 / 0.09);
-      --color-grid-2: oklch(97% 0.010 240 / 0.20);
-      --color-accent: oklch(97% 0.012 240);
-      --color-accent-ink: oklch(33% 0.105 256);
-      --color-focus: oklch(97% 0.012 240);
-      --color-scrim: oklch(18% 0.080 258 / 0.82);
-      --color-nav-bg: oklch(33% 0.102 256 / 0.96);
-
-      /* Scientific CPK element legend tokens tuned for Prussian-blue ground */
-      --el-pb: oklch(78% 0.020 250);
-      --el-cu: oklch(70% 0.145 50);
-      --el-i: oklch(68% 0.200 305);
-      --el-br: oklch(64% 0.180 26);
-      --el-cl: oklch(74% 0.175 148);
-      --el-s: oklch(86% 0.165 92);
-      --el-n: oklch(72% 0.160 235);
-      --el-o: oklch(66% 0.205 24);
-      --el-c: oklch(66% 0.012 245);
-
-      --font-display: "Chakra Petch", ui-sans-serif, sans-serif;
-      --font-body: "IBM Plex Sans", ui-sans-serif, sans-serif;
-      --font-outlier: "IBM Plex Mono", ui-monospace, monospace;
-
-      --radius-card: 0px;
-      --radius-pill: 0px;
-      --rule-hair: 1px;
-      --rule-heavy: 2px;
-      --shadow-card: none;
-      --sheet-inset: 20px;
-      --tick: 12px;
-
-      --tracking-display: -0.012em;
-      --display-weight: 600;
-
-      --text-display: clamp(2.65rem, 4.8vw, 4.35rem);
-      --text-section: clamp(2.15rem, 3.2vw, 2.95rem);
-      --text-title: clamp(1.2rem, 1.7vw, 1.45rem);
-      --text-lead: clamp(1.0625rem, 1.35vw, 1.2rem);
-      --text-md: 1rem;
-      --text-sm: 0.875rem;
-      --text-xs: 0.8125rem;
-
-      --space-3xs: 2px;
-      --space-2xs: 4px;
-      --space-xs: 8px;
-      --space-sm: 12px;
-      --space-md: 16px;
-      --space-lg: 24px;
-      --space-xl: 40px;
-      --space-2xl: 64px;
-      --section-gap-s: 88px;
-      --section-gap: 116px;
-
-      --container: 1360px;
-      --gutter: clamp(1.25rem, 4vw, 4rem);
-      --gap-columns: 32px;
-      --banner-height: 64px;
-
-      --dur-micro: 120ms;
-      --dur-short: 200ms;
-      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-
-      --z-base: 1;
-      --z-raised: 10;
-      --z-sticky: 200;
-      --z-sticky-nav: 300;
-      --z-modal: 400;
-      --z-toast: 500;
-    }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
-
-    html {
-      overflow-x: clip;
-      scroll-behavior: smooth;
-      scroll-padding-top: calc(var(--banner-height) + var(--space-lg));
-      background-color: var(--color-paper);
-      color: var(--color-ink-2);
-      scrollbar-color: var(--color-rule) var(--color-paper-3);
-    }
-
-    body {
-      margin: 0;
-      overflow-x: clip;
-      min-height: 100dvh;
-      background-color: var(--color-paper);
-      color: var(--color-ink-2);
-      font-family: var(--font-body);
-      font-size: var(--text-md);
-      line-height: 1.6;
-      font-synthesis: none;
-      -webkit-font-smoothing: antialiased;
-      caret-color: var(--color-ink);
-    }
-
-    ::selection {
-      background-color: var(--color-ink);
-      color: var(--color-accent-ink);
-    }
-
-    h1, h2, h3, h4 {
-      margin: 0;
-      font-family: var(--font-display);
-      font-weight: var(--display-weight);
-      color: var(--color-ink);
-      letter-spacing: var(--tracking-display);
-      overflow-wrap: break-word;
-      min-width: 0;
-      text-wrap: balance;
-    }
-
-    h1, h2 {
-      text-transform: uppercase;
-      line-height: 1.02;
-    }
-
-    h1 {
-      font-size: var(--text-display);
-    }
-
-    h2 {
-      font-size: var(--text-section);
-    }
-
-    h3 {
-      font-size: var(--text-title);
-      line-height: 1.2;
-    }
-
-    p {
-      margin: 0;
-      text-wrap: pretty;
-    }
-
-    a {
-      color: var(--color-ink);
-      text-decoration: underline;
-      text-decoration-color: var(--color-rule);
-      text-decoration-thickness: 1px;
-      text-underline-offset: 0.2em;
-      transition: text-decoration-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
-    }
-
-    a:hover {
-      text-decoration-color: transparent;
-    }
-
-    button {
-      font-family: inherit;
-      font-size: inherit;
-      color: inherit;
-      background: transparent;
-      border: 0;
-      padding: 0;
-      cursor: pointer;
-    }
-
-    :focus-visible {
-      outline: 2px solid var(--color-focus);
-      outline-offset: 2px;
-    }
-
-    img {
-      display: block;
-      max-width: 100%;
-    }
-
-    .hidden {
-      display: none !important;
-    }
-
-    .sr-only {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      white-space: nowrap;
-      border: 0;
-    }
-
-    .container {
-      width: 100%;
-      max-width: var(--container);
-      margin-inline: auto;
-      padding-inline: var(--gutter);
-    }
-
-    .num {
-      font-family: var(--font-outlier);
-      font-weight: 500;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .chem-code {
-      font-family: var(--font-outlier);
-      font-size: 0.9em;
-      font-weight: 500;
-      color: var(--color-ink);
-    }
-
-    /* Blueprint double keyline frame */
-    .keyframe {
-      position: relative;
-      border: var(--rule-hair) solid var(--color-rule);
-      background-color: var(--color-paper-2);
-    }
-
-    .keyframe::after {
-      content: "";
-      position: absolute;
-      inset: 5px;
-      border: var(--rule-hair) solid var(--color-rule-2);
-      pointer-events: none;
-    }
-
-    /* Blueprint dimension string with 45-deg ticks */
-    .dim-row {
-      display: flex;
-      align-items: center;
-      gap: var(--space-md);
-      margin-top: var(--space-lg);
-      font-family: var(--font-outlier);
-      font-size: var(--text-xs);
-      color: var(--color-muted);
-    }
-
-    .dim-line {
-      position: relative;
-      flex: 1;
-      height: var(--rule-hair);
-      background-color: var(--color-rule-2);
-    }
-
-    .dim-line::before,
-    .dim-line::after {
-      content: "";
-      position: absolute;
-      top: calc(var(--tick) / -2);
-      width: var(--rule-hair);
-      height: var(--tick);
-      background-color: var(--color-rule);
-      transform: rotate(45deg);
-    }
-
-    .dim-line::before { left: 0; }
-    .dim-line::after { right: 0; }
-
-    /* ================= CONTROLS ================= */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: var(--space-xs);
-      min-height: 48px;
-      padding: var(--space-sm) var(--space-lg);
-      border: var(--rule-hair) solid var(--color-rule);
-      border-radius: var(--radius-pill);
-      font-family: var(--font-body);
-      font-size: var(--text-sm);
-      font-weight: 500;
-      line-height: 1;
-      white-space: nowrap;
-      color: var(--color-ink);
-      background-color: transparent;
-      text-decoration: none;
-      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
-    }
-
-    .btn:hover {
-      background-color: var(--color-paper-3);
-    }
-
-    .btn:active {
-      background-color: var(--color-paper-2);
-    }
-
-    .btn--primary {
-      background-color: var(--color-ink);
-      border-color: var(--color-ink);
-      color: var(--color-accent-ink);
-    }
-
-    .btn--primary:hover {
-      background-color: var(--color-ink-2);
-      border-color: var(--color-ink-2);
-      color: var(--color-accent-ink);
-    }
-
-    .btn--compact {
-      min-height: 36px;
-      padding: var(--space-xs) var(--space-md);
-      font-size: var(--text-xs);
-    }
-
-    .text-action {
-      font-family: var(--font-body);
-      font-size: var(--text-sm);
-      font-weight: 500;
-      color: var(--color-ink);
-      text-decoration: underline;
-      text-decoration-color: var(--color-rule);
-      text-underline-offset: 0.22em;
-      white-space: nowrap;
-    }
-
-    .text-action:hover {
-      text-decoration-color: transparent;
-    }
-
-    /* ================= NAVIGATION ================= */
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: var(--z-sticky-nav);
-      background-color: var(--color-nav-bg);
-      border-bottom: var(--rule-heavy) solid var(--color-rule);
-    }
-
-    .site-header__inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-lg);
-      min-height: var(--banner-height);
-    }
-
-    .wordmark {
-      font-family: var(--font-display);
-      font-size: 1.125rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.02em;
-      color: var(--color-ink);
-      white-space: nowrap;
-      padding-block: var(--space-xs);
-    }
-
-    .primary-nav {
-      display: flex;
-      align-items: center;
-      gap: var(--space-lg);
-    }
-
-    .nav-link {
-      position: relative;
-      font-family: var(--font-body);
-      font-size: var(--text-sm);
-      font-weight: 500;
-      color: var(--color-muted);
-      text-decoration: none;
-      white-space: nowrap;
-      padding-block: var(--space-xs);
-      transition: color var(--dur-micro) var(--ease-out);
-    }
-
-    .nav-link:hover,
-    .nav-link.active {
-      color: var(--color-ink);
-    }
-
-    .nav-link.active::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: var(--rule-heavy);
-      background-color: var(--color-ink);
-    }
-
-    .mobile-menu-btn {
-      display: none;
-      align-items: center;
-      justify-content: center;
-      width: 44px;
-      height: 44px;
-      color: var(--color-ink);
-      border: var(--rule-hair) solid var(--color-rule);
-    }
-
-    .mobile-menu {
-      border-top: var(--rule-hair) solid var(--color-rule-2);
-      background-color: var(--color-paper-2);
-      padding: var(--space-md) var(--gutter);
-    }
-
-    .mobile-menu__list {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-sm);
-    }
-
-    .mobile-menu__link {
-      font-family: var(--font-body);
-      font-size: var(--text-md);
-      font-weight: 500;
-      color: var(--color-ink);
-      text-decoration: none;
-      text-align: left;
-      padding-block: var(--space-2xs);
-    }
-
-    /* ================= HERO (STAGE POSTURE) ================= */
-    .hero-section {
-      padding-block: clamp(2.5rem, 5vh, 4rem) clamp(2.5rem, 4.5vh, 3.5rem);
-      background-color: var(--color-paper);
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-      gap: clamp(2rem, 4vw, 4rem);
-      align-items: center;
-    }
-
-    .hero-name-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      gap: var(--space-sm) var(--space-md);
-    }
-
-    .hero-cjk {
-      font-family: var(--font-body);
-      font-size: clamp(1.25rem, 2vw, 1.65rem);
-      font-weight: 400;
-      color: var(--color-muted);
-      line-height: 1.1;
-    }
-
-    .hero-lead {
-      margin-top: var(--space-lg);
-      max-width: 54ch;
-      font-family: var(--font-body);
-      font-size: var(--text-lead);
-      line-height: 1.52;
-      color: var(--color-ink-2);
-    }
-
-    .hero-actions {
-      margin-top: var(--space-xl);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: var(--space-sm);
-    }
-
-    .hero-links {
-      margin-top: var(--space-md);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: var(--space-lg);
-    }
-
-    /* Blueprint Title Block (Right Column) */
-    .dossier-block {
-      padding: var(--space-lg);
-    }
-
-    .dossier-top {
-      display: grid;
-      grid-template-columns: 118px minmax(0, 1fr);
-      gap: var(--space-lg);
-      align-items: start;
-      padding-bottom: var(--space-md);
-      border-bottom: var(--rule-hair) solid var(--color-rule-2);
-    }
-
-    .portrait-frame {
-      position: relative;
-      border: var(--rule-hair) solid var(--color-rule);
-      padding: 4px;
-      background-color: var(--color-paper-3);
-    }
-
-    .dossier-portrait {
-      width: 108px;
-      height: 132px;
-      object-fit: cover;
-      object-position: top;
-    }
-
-    .dossier-identity {
-      min-width: 0;
-    }
-
-    .dossier-role {
-      font-family: var(--font-display);
-      font-size: 1.05rem;
-      font-weight: 600;
-      color: var(--color-ink);
-      line-height: 1.3;
-    }
-
-    .dossier-inst {
-      margin-top: var(--space-2xs);
-      font-size: var(--text-sm);
-      color: var(--color-muted);
-      line-height: 1.45;
-    }
-
-    .dossier-metrics {
-      margin-top: var(--space-md);
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: var(--space-sm);
-      padding-top: var(--space-sm);
-      border-top: var(--rule-hair) solid var(--color-rule-2);
-    }
-
-    .dossier-metric-label {
-      display: block;
-      font-size: var(--text-xs);
-      font-weight: 500;
-      color: var(--color-muted);
-    }
-
-    .dossier-metric-val {
-      display: block;
-      margin-top: var(--space-3xs);
-      font-family: var(--font-outlier);
-      font-size: 0.9375rem;
-      font-weight: 500;
-      color: var(--color-ink);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .dossier-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: var(--space-sm);
-    }
-
-    .dossier-table th,
-    .dossier-table td {
-      padding-block: var(--space-xs);
-      border-bottom: var(--rule-hair) solid var(--color-rule-2);
-      vertical-align: baseline;
-      font-size: var(--text-sm);
-    }
-
-    .dossier-table tr:last-child th,
-    .dossier-table tr:last-child td {
-      border-bottom: 0;
-      padding-bottom: 0;
-    }
-
-    .dossier-table th {
-      font-weight: 500;
-      color: var(--color-muted);
-      text-align: left;
-      width: 34%;
-      padding-right: var(--space-sm);
-      white-space: nowrap;
-    }
-
-    .dossier-table td {
-      color: var(--color-ink);
-      text-align: right;
-    }
-
-    /* ================= MARQUEE BAND ================= */
-    .marquee-band {
-      background-color: var(--color-paper-2);
-      border-top: var(--rule-hair) solid var(--color-rule);
-      border-bottom: var(--rule-hair) solid var(--color-rule);
-      padding-block: var(--space-xl);
-    }
-
-    .marquee-shell {
-      overflow: hidden;
-    }
-
-    .marquee-track {
-      display: flex;
-      gap: var(--space-md);
-      width: max-content;
-      animation: marquee-scroll 52s linear infinite;
-    }
-
-    .marquee-shell:hover .marquee-track,
-    .marquee-shell:focus-within .marquee-track,
-    .marquee-track.paused {
-      animation-play-state: paused;
-    }
-
-    @keyframes marquee-scroll {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
-    }
-
-    .marquee-item {
-      flex-shrink: 0;
-      width: 268px;
-      text-align: left;
-      background-color: var(--color-paper);
-      border: var(--rule-hair) solid var(--color-rule);
-      transition: background-color var(--dur-micro) var(--ease-out);
-    }
-
-    .marquee-item:hover {
-      background-color: var(--color-paper-3);
-    }
-
-    .marquee-item__media {
-      height: 150px;
-      width: 100%;
-      overflow: hidden;
-      background-color: var(--color-paper-3);
-      border-bottom: var(--rule-hair) solid var(--color-rule-2);
-    }
-
-    .marquee-item__media img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .marquee-item__body {
-      padding: var(--space-sm) var(--space-md);
-    }
-
-    .marquee-item__tag {
-      font-size: var(--text-xs);
-      font-weight: 500;
-      color: var(--color-muted);
-    }
-
-    .marquee-item__title {
-      margin-top: var(--space-3xs);
-      font-family: var(--font-display);
-      font-size: var(--text-sm);
-      font-weight: 600;
-      color: var(--color-ink);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .marquee-controls {
-      margin-top: var(--space-md);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-md);
-      font-size: var(--text-sm);
-      color: var(--color-muted);
-    }
-
-    /* ================= SECTIONS ================= */
-    .section {
-      padding-block: var(--section-gap);
-    }
-
-    .section--paper-2 {
-      background-color: var(--color-paper-2);
-      border-top: var(--rule-hair) solid var(--color-rule);
-      border-bottom: var(--rule-hair) solid var(--color-rule);
-    }
-
-    .section--drafting {
-      background-color: var(--color-paper-3);
-      border-top: var(--rule-heavy) solid var(--color-rule);
-      border-bottom: var(--rule-heavy) solid var(--color-rule);
-      background-image:
-        linear-gradient(to right, var(--color-grid-2) 1px, transparent 1px),
-        linear-gradient(to bottom, var(--color-grid-2) 1px, transparent 1px),
-        linear-gradient(to right, var(--color-grid) 1px, transparent 1px),
-        linear-gradient(to bottom, var(--color-grid) 1px, transparent 1px);
-      background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
-      background-position: var(--sheet-inset) var(--sheet-inset);
-    }
-
-    .section-head {
-      display: grid;
-      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-      gap: var(--space-lg) var(--gap-columns);
-      align-items: end;
-      padding-bottom: var(--space-lg);
-      border-bottom: var(--rule-heavy) solid var(--color-rule);
-    }
-
-    .section-head__right {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: var(--space-md);
-    }
-
-    .section-lead {
-      max-width: 54ch;
-      font-size: var(--text-lead);
-      line-height: 1.48;
-      color: var(--color-muted);
-    }
-
-    /* ================= ABOUT & RECORD ================= */
-    .about-grid {
-      margin-top: var(--space-2xl);
-      display: grid;
-      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-      gap: var(--space-xl) var(--gap-columns);
-      align-items: start;
-    }
-
-    .prose-col {
-      max-width: 64ch;
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-md);
-      font-size: var(--text-md);
-      line-height: 1.65;
-    }
-
-    .focus-block {
-      border-top: var(--rule-heavy) solid var(--color-rule);
-      padding-top: var(--space-md);
-    }
-
-    .subhead {
-      font-family: var(--font-display);
-      font-size: 1.15rem;
-      font-weight: 600;
-      color: var(--color-ink);
-    }
-
-    .focus-list {
-      list-style: none;
-      margin: var(--space-md) 0 0;
-      padding: 0;
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0 var(--space-md);
-    }
-
-    .focus-list li {
-      padding-block: var(--space-xs);
-      border-top: var(--rule-hair) solid var(--color-rule-2);
-      font-size: var(--text-sm);
-      color: var(--color-ink);
-    }
-
-    .news-preview-block {
-      margin-top: var(--space-xl);
-      border-top: var(--rule-heavy) solid var(--color-rule);
-      padding-top: var(--space-md);
-    }
-
-    .news-preview-header {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: var(--space-md);
-      margin-bottom: var(--space-md);
-    }
-
-    .news-preview-list {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .news-preview-row {
-      display: grid;
-      grid-template-columns: 76px minmax(0, 1fr);
-      gap: var(--space-md);
-      align-items: baseline;
-      padding-block: var(--space-sm);
-      border-top: var(--rule-hair) solid var(--color-rule-2);
-      font-size: var(--text-sm);
-    }
-
-    .news-preview-date {
-      font-family: var(--font-outlier);
-      font-size: var(--text-xs);
-      color: var(--color-muted);
-      font-variant-numeric: tabular-nums;
-    }
-
-    /* Drawing Register Tables */
-    .record-block {
-      margin-top: var(--space-2xl);
-    }
-
-    .bp-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: var(--space-md);
-    }
-
-    .bp-table thead th {
-      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
-      border-bottom: var(--rule-heavy) solid var(--color-rule);
-      font-family: var(--font-body);
-      font-size: var(--text-sm);
-      font-weight: 500;
-      color: var(--color-muted);
-      text-align: left;
-      white-space: nowrap;
-    }
-
-    .bp-table thead th.num-col {
-      text-align: right;
-      padding-right: 0;
-    }
-
-    .bp-table tbody td {
-      padding: var(--space-md) var(--space-md) var(--space-md) 0;
-      border-bottom: var(--rule-hair) solid var(--color-rule-2);
-      vertical-align: baseline;
-      font-size: var(--text-md);
-    }
-
-    .bp-table tbody td.num-col {
-      font-family: var(--font-outlier);
-      font-size: var(--text-sm);
-      font-variant-numeric: tabular-nums;
-      color: var(--color-muted);
-      text-align: right;
-      padding-right: 0;
-      white-space: nowrap;
-    }
-
-    .bp-table tbody td.role-col {
-      font-family: var(--font-display);
-      font-weight: 600;
-      color: var(--color-ink);
-    }
-
-    .coursework-note {
-      margin-top: var(--space-xs);
-      font-size: var(--text-sm);
-      color: var(--color-muted);
-    }
-
-    /* ================= RESEARCH PILLARS ================= */
-    .pillars-tabs {
-      margin-top: var(--space-xl);
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: var(--space-sm);
-    }
-
-    .pillar-tab {
-      display: flex;
-      flex-direction: column;
-      text-align: left;
-      background-color: var(--color-paper);
-      border: var(--rule-hair) solid var(--color-rule-2);
-      padding: var(--space-md);
-      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
-    }
-
-    .pillar-tab:hover {
-      background-color: var(--color-paper-3);
-      border-color: var(--color-rule);
-    }
-
-    .pillar-tab.active {
-      background-color: var(--color-ink);
-      border-color: var(--color-ink);
-      color: var(--color-accent-ink);
-    }
-
-    .pillar-tab__num {
-      font-family: var(--font-outlier);
-      font-size: var(--text-xs);
-      font-weight: 500;
-      color: var(--color-muted);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .pillar-tab.active .pillar-tab__num {
-      color: var(--color-accent-ink);
-    }
-
-    .pillar-tab__title {
-      margin-top: var(--space-xs);
-      font-family: var(--font-display);
-      font-size: 1rem;
-      font-weight: 600;
-      color: var(--color-ink);
-      line-height: 1.25;
-    }
-
-    .pillar-tab.active .pillar-tab__title {
-      color: var(--color-accent-ink);
-    }
-
-    .pillar-tab__tag {
-      margin-top: var(--space-2xs);
-      font-size: var(--text-xs);
-      color: var(--color-muted);
-      line-height: 1.4;
-    }
-
-    .pillar-tab.active .pillar-tab__tag {
-      color: var(--color-accent-ink);
-    }
-
-    .pillar-detail-wrap {
-      margin-top: var(--space-lg);
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-xl);
-    }
-
-    .pillar-sheet {
-      padding: var(--space-xl);
-      background-color: var(--color-paper);
-      border: var(--rule-hair) solid var(--color-rule);
-    }
-
-    .pillar-sheet__header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: var(--space-sm) var(--space-lg);
-      padding-bottom: var(--space-md);
-      border-bottom: var(--rule-hair) solid var(--color-rule-2);
-    }
-
-    .pillar-sheet__title-group {
-      display: flex;
-      align-items: baseline;
-      gap: var(--space-md);
-      min-width: 0;
-    }
-
-    .pillar-sheet__num {
-      font-family: var(--font-outlier);
-      font-size: var(--text-sm);
-      font-weight: 500;
-      color: var(--color-ink);
-      border: var(--rule-hair) solid var(--color-rule);
-      padding: 2px 6px;
-    }
-
-    .pillar-sheet__meta {
-      font-size: var(--text-sm);
-      color: var(--color-muted);
-    }
-
-    .pillar-sheet__body {
-      margin-top: var(--space-lg);
-      display: grid;
-      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-      gap: var(--space-xl);
-      align-items: start;
-    }
-
-    .pillar-sheet__prose {
-      max-width: 62ch;
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-md);
-      font-size: var(--text-md);
-      line-height: 1.65;
-    }
-
-    .pillar-figures {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-lg);
-    }
-
-    .pillar-figure {
-      margin: 0;
-    }
-
-    .fig-zoom-btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-      height: 204px;
-      padding: var(--space-sm);
-      background-color: var(--color-plate-light);
-      border: var(--rule-hair) solid var(--color-rule);
-      outline: var(--rule-hair) solid var(--color-rule-2);
-      outline-offset: -5px;
-      transition: opacity var(--dur-micro) var(--ease-out);
-    }
-
-    .fig-zoom-btn:hover {
-      opacity: 0.92;
-    }
-
-    .fig-zoom-btn img {
-      max-height: 100%;
-      max-width: 100%;
-      object-fit: contain;
-    }
-
-    .pillar-figure figcaption {
-      margin-top: var(--space-xs);
-      font-size: var(--text-xs);
-      line-height: 1.45;
-      color: var(--color-muted);
-    }
-
-    /* ================= PUBLICATIONS ================= */
-    .pub-sheet {
-      margin-top: var(--space-2xl);
-      padding: var(--space-xl);
-    }
-
-    .pub-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
-      gap: var(--space-lg) var(--gap-columns);
-      align-items: start;
-    }
-
-    .pub-venue-col {
-      border-top: var(--rule-hair) solid var(--color-rule-2);
-      padding-top: var(--space-sm);
-    }
-
-    .pub-journal {
-      font-style: italic;
-      font-size: var(--text-md);
-      color: var(--color-ink);
-    }
-
-    .pub-bib-meta {
-      margin-top: var(--space-xs);
-      font-family: var(--font-outlier);
-      font-size: var(--text-xs);
-      color: var(--color-muted);
-      font-variant-numeric: tabular-nums;
-      line-height: 1.5;
-    }
-
-    .pub-title {
-      font-size: clamp(1.3rem, 2.1vw, 1.65rem);
-      line-height: 1.24;
-    }
-
-    .pub-title a {
-      text-decoration: none;
-    }
-
-    .pub-title a:hover {
-      text-decoration: underline;
-      text-decoration-color: var(--color-rule);
-    }
-
-    .pub-authors {
-      margin-top: var(--space-sm);
-      font-size: var(--text-md);
-      color: var(--color-ink-2);
-    }
-
-    .pub-summary {
-      margin-top: var(--space-md);
-      max-width: 65ch;
-      font-size: var(--text-md);
-      line-height: 1.6;
-      color: var(--color-ink-2);
-    }
-
-    .pub-actions {
-      margin-top: var(--space-lg);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: var(--space-sm);
-    }
-
-    /* ================= 3D CRYSTAL STRUCTURES (DRAFTING GRID BAND) ================= */
-    .structures-grid {
-      margin-top: var(--space-2xl);
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: var(--space-lg);
-    }
-
-    .crystal-plate {
-      background-color: var(--color-paper-2);
-      border: var(--rule-hair) solid var(--color-rule);
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-    }
-
-    .crystal-plate__head {
-      padding: var(--space-md);
-      border-bottom: var(--rule-hair) solid var(--color-rule-2);
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: var(--space-sm);
-    }
-
-    .crystal-plate__title {
-      font-family: var(--font-display);
-      font-size: 1.125rem;
-      font-weight: 600;
-      color: var(--color-ink);
-      line-height: 1.2;
-    }
-
-    .crystal-plate__sub {
-      margin-top: var(--space-3xs);
-      font-family: var(--font-outlier);
-      font-size: var(--text-xs);
-      color: var(--color-muted);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .crystal-plate__tools {
-      display: flex;
-      align-items: center;
-      gap: var(--space-2xs);
-      flex-shrink: 0;
-    }
-
-    .halide-strip {
-      display: flex;
-      align-items: center;
-      gap: var(--space-2xs);
-    }
-
-    .halide-btn {
-      font-family: var(--font-outlier);
-      font-size: var(--text-xs);
-      font-weight: 500;
-      min-width: 28px;
-      height: 28px;
-      padding: 0 var(--space-xs);
-      border: var(--rule-hair) solid var(--color-rule);
-      background-color: transparent;
-      color: var(--color-ink);
-      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
-    }
-
-    .halide-btn:hover {
-      background-color: var(--color-paper-3);
-    }
-
-    .halide-btn.active {
-      background-color: var(--color-ink);
-      border-color: var(--color-ink);
-      color: var(--color-accent-ink);
-    }
-
-    .enlarge-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 28px;
-      height: 28px;
-      border: var(--rule-hair) solid var(--color-rule);
-      background-color: transparent;
-      color: var(--color-ink);
-      font-size: var(--text-xs);
-      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
-    }
-
-    .enlarge-btn:hover {
-      background-color: var(--color-ink);
-      color: var(--color-accent-ink);
-    }
-
-    .crystal-viewport {
-      position: relative;
-      height: 252px;
-      width: 100%;
-      background-color: var(--color-paper-3);
-    }
-
-    .crystal-canvas {
-      display: block;
-      width: 100%;
-      height: 100%;
-      touch-action: none;
-      cursor: grab;
-    }
-
-    .crystal-canvas:active {
-      cursor: grabbing;
-    }
-
-    .controls-bar {
-      padding: var(--space-xs) var(--space-md);
-      border-top: var(--rule-hair) solid var(--color-rule-2);
-      background-color: var(--color-paper);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-xs);
-    }
-
-    .controls-group {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: var(--space-2xs);
-    }
-
-    .pill-btn {
-      font-family: var(--font-body);
-      font-size: var(--text-xs);
-      font-weight: 500;
-      line-height: 1;
-      padding: 6px 9px;
-      border: var(--rule-hair) solid var(--color-rule-2);
-      background-color: transparent;
-      color: var(--color-ink-2);
-      white-space: nowrap;
-      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
-    }
-
-    .pill-btn:hover {
-      border-color: var(--color-rule);
-      color: var(--color-ink);
-    }
-
-    .pill-btn.active,
-    .pill-btn.toggle-on {
-      background-color: var(--color-ink);
-      border-color: var(--color-ink);
-      color: var(--color-accent-ink);
-    }
-
-    .crystal-plate__caption {
-      padding: var(--space-sm) var(--space-md) var(--space-md);
-      border-top: var(--rule-hair) solid var(--color-rule-2);
-      font-size: var(--text-sm);
-      line-height: 1.5;
-      color: var(--color-ink-2);
-      flex: 1;
-    }
-
-    .structures-footer {
-      margin-top: var(--space-lg);
-      padding-top: var(--space-md);
-      border-top: var(--rule-hair) solid var(--color-rule-2);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-md);
-      font-size: var(--text-xs);
-      color: var(--color-muted);
-    }
-
-    .element-legend {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: var(--space-md);
-      font-family: var(--font-outlier);
-      color: var(--color-ink);
-    }
-
-    .element-key {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .element-swatch {
-      width: 10px;
-      height: 10px;
-      display: inline-block;
-      border: 1px solid var(--color-rule);
-    }
-
-    .sw-pb { background-color: var(--el-pb); }
-    .sw-cu { background-color: var(--el-cu); }
-    .sw-i  { background-color: var(--el-i); }
-    .sw-br { background-color: var(--el-br); }
-    .sw-cl { background-color: var(--el-cl); }
-    .sw-s  { background-color: var(--el-s); }
-    .sw-n  { background-color: var(--el-n); }
-    .sw-o  { background-color: var(--el-o); }
-    .sw-c  { background-color: var(--el-c); }
-
-    /* ================= HONORS & TECHNICAL BACKGROUND ================= */
-    .honors-grid {
-      margin-top: var(--space-2xl);
-      display: grid;
-      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-      gap: var(--space-2xl) var(--gap-columns);
-      align-items: start;
-    }
-
-    .presentation-sheet {
-      padding: var(--space-lg);
-      margin-bottom: var(--space-xl);
-    }
-
-    .presentation-title {
-      font-family: var(--font-display);
-      font-size: 1.125rem;
-      font-weight: 600;
-      color: var(--color-ink);
-      line-height: 1.3;
-    }
-
-    .presentation-meta {
-      margin-top: var(--space-xs);
-      font-size: var(--text-sm);
-      color: var(--color-muted);
-    }
-
-    .presentation-actions {
-      margin-top: var(--space-md);
-    }
-
-    .tech-dl {
-      margin: var(--space-md) 0 0;
-      border-top: var(--rule-heavy) solid var(--color-rule);
-    }
-
-    .tech-row {
-      padding-block: var(--space-md);
-      border-bottom: var(--rule-hair) solid var(--color-rule-2);
-    }
-
-    .tech-row dt {
-      font-family: var(--font-display);
-      font-size: 1.05rem;
-      font-weight: 600;
-      color: var(--color-ink);
-    }
-
-    .tech-row dd {
-      margin: var(--space-xs) 0 0;
-      font-size: var(--text-sm);
-      line-height: 1.6;
-      color: var(--color-ink-2);
-    }
-
-    /* ================= COLOPHON FOOTER ================= */
-    .site-footer {
-      border-top: var(--rule-heavy) solid var(--color-rule);
-      padding-block: var(--space-xl) var(--space-2xl);
-      background-color: var(--color-paper-2);
-    }
-
-    .colophon-grid {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: var(--space-md) var(--space-xl);
-      font-size: var(--text-sm);
-      color: var(--color-muted);
-    }
-
-    .colophon-primary {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      gap: var(--space-sm) var(--space-lg);
-    }
-
-    .colophon-email {
-      font-family: var(--font-outlier);
-      font-size: var(--text-sm);
-      color: var(--color-ink);
-    }
-
-    /* ================= DEDICATED NEWS VIEW ================= */
-    .news-view {
-      padding-block: var(--space-2xl) var(--section-gap);
-    }
-
-    .news-filter-bar {
-      margin-top: var(--space-xl);
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-xs);
-    }
-
-    .full-news-list {
-      margin-top: var(--space-lg);
-      border-top: var(--rule-heavy) solid var(--color-rule);
-    }
-
-    .full-news-row {
-      display: grid;
-      grid-template-columns: 88px 96px minmax(0, 1fr);
-      gap: var(--space-xs) var(--space-md);
-      align-items: baseline;
-      padding-block: var(--space-md);
-      border-bottom: var(--rule-hair) solid var(--color-rule-2);
-      font-size: var(--text-md);
-    }
-
-    .news-cat-label {
-      font-family: var(--font-outlier);
-      font-size: var(--text-xs);
-      font-weight: 500;
-      color: var(--color-ink);
-    }
-
-    /* ================= MODALS ================= */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: var(--z-modal);
-      background-color: var(--color-scrim);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: var(--space-md);
-    }
-
-    .modal-panel {
-      background-color: var(--color-paper-2);
-      border: var(--rule-hair) solid var(--color-rule);
-      width: 100%;
-      max-width: 640px;
-      padding: var(--space-lg);
-      max-height: 90dvh;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .modal-panel--wide {
-      max-width: 960px;
-    }
-
-    .modal-panel--tall {
-      height: 84dvh;
-    }
-
-    .modal-head {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: var(--space-md);
-      padding-bottom: var(--space-md);
-      border-bottom: var(--rule-hair) solid var(--color-rule-2);
-    }
-
-    .modal-close {
-      width: 36px;
-      height: 36px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      border: var(--rule-hair) solid var(--color-rule);
-      font-family: var(--font-display);
-      font-size: 1.25rem;
-      line-height: 1;
-      color: var(--color-ink);
-      flex-shrink: 0;
-    }
-
-    .modal-close:hover {
-      background-color: var(--color-ink);
-      color: var(--color-accent-ink);
-    }
-
-    .bibtex-pre {
-      margin: var(--space-md) 0 0;
-      padding: var(--space-md);
-      background-color: var(--color-paper-3);
-      border: var(--rule-hair) solid var(--color-rule-2);
-      font-family: var(--font-outlier);
-      font-size: var(--text-xs);
-      line-height: 1.55;
-      color: var(--color-ink);
-      overflow-x: auto;
-    }
-
-    .modal-foot {
-      margin-top: var(--space-md);
-      display: flex;
-      justify-content: flex-end;
-      gap: var(--space-sm);
-    }
-
-    .lightbox-stage {
-      margin-top: var(--space-md);
-      background-color: var(--color-plate-light);
-      border: var(--rule-hair) solid var(--color-rule);
-      padding: var(--space-sm);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      max-height: 60dvh;
-      overflow: hidden;
-    }
-
-    .lightbox-stage img {
-      max-height: 56dvh;
-      width: auto;
-      max-width: 100%;
-      object-fit: contain;
-    }
-
-    .lightbox-caption {
-      margin-top: var(--space-md);
-      font-size: var(--text-sm);
-      line-height: 1.55;
-      color: var(--color-ink-2);
-    }
-
-    .poster-scroll {
-      margin-top: var(--space-md);
-      overflow-y: auto;
-      background-color: var(--color-paper-3);
-      border: var(--rule-hair) solid var(--color-rule-2);
-      padding: var(--space-md);
-      display: flex;
-      justify-content: center;
-    }
-
-    .poster-scroll img {
-      width: 100%;
-      max-width: 820px;
-      height: auto;
-      border: var(--rule-hair) solid var(--color-rule);
-    }
-
-    .modal-canvas-wrap {
-      position: relative;
-      flex: 1;
-      min-height: 280px;
-      background-color: var(--color-paper-3);
-      border-bottom: var(--rule-hair) solid var(--color-rule-2);
-    }
-
-    /* ================= TOAST ================= */
-    .toast {
-      position: fixed;
-      right: var(--space-lg);
-      bottom: var(--space-lg);
-      z-index: var(--z-toast);
-      padding: var(--space-sm) var(--space-md);
-      background-color: var(--color-ink);
-      color: var(--color-accent-ink);
-      font-family: var(--font-body);
-      font-size: var(--text-sm);
-      font-weight: 500;
-      border: var(--rule-hair) solid var(--color-ink);
-      pointer-events: none;
-      opacity: 0;
-      transform: translateY(8px);
-      transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
-    }
-
-    .toast.is-visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* ================= RESPONSIVE ================= */
-    @media (max-width: 1080px) {
-      .hero-grid,
-      .section-head,
-      .about-grid,
-      .pillar-sheet__body,
-      .pub-grid,
-      .honors-grid {
-        grid-template-columns: minmax(0, 1fr);
-      }
-
-      .pillars-tabs {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      .structures-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-
-    @media (max-width: 760px) {
-      .primary-nav {
-        display: none;
-      }
-
-      .mobile-menu-btn {
-        display: inline-flex;
-      }
-
-      .dossier-top {
-        grid-template-columns: 96px minmax(0, 1fr);
-      }
-
-      .dossier-portrait {
-        width: 88px;
-        height: 108px;
-      }
-
-      .pillars-tabs,
-      .structures-grid {
-        grid-template-columns: minmax(0, 1fr);
-      }
-
-      .full-news-row {
-        grid-template-columns: minmax(0, 1fr);
-      }
-
-      .section {
-        padding-block: var(--space-2xl);
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
-      .marquee-track {
-        animation: none;
-      }
-      *, *::before, *::after {
-        transition-duration: 0.01ms !important;
-      }
-    }
-  </style>
-  <link rel="stylesheet" href="assets/css/hero-space.css" />
+  <meta name="description" content="Academic homepage of Junkai Kang, a chemistry undergraduate researcher at Tongji University working across optoelectronics, hybrid materials, MOFs, electrochemistry, organic photovoltaics, and materials machine learning.">
+  <meta name="theme-color" content="#080c1a">
+  <meta property="og:title" content="Junkai Kang, Undergraduate Researcher in Chemistry">
+  <meta property="og:description" content="Structure and excited-state engineering across optoelectronics, hybrid metal halides, MOFs, electrochemistry, and organic photovoltaics.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://threek-1.github.io/">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/hero-space.css">
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- Edge-Aligned Single-Row Masthead -->
-  <header class="site-header">
-    <div class="container site-header__inner">
-      <button id="brand-home-btn" type="button" class="wordmark" aria-label="Junkai Kang home">
-        Junkai Kang
+  <header class="site-header" id="site-header">
+    <div class="wrap site-header__inner">
+      <a class="brand" href="#top">Junkai Kang</a>
+      <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 7h14M3 13h14"/></svg>
       </button>
-      <nav aria-label="Primary" class="primary-nav">
-        <a href="#about" class="nav-link" data-nav="about">About</a>
-        <a href="#research" class="nav-link" data-nav="research">Research</a>
-        <a href="#publications" class="nav-link" data-nav="publications">Publications</a>
-        <a href="#structures" class="nav-link" data-nav="structures">Structures</a>
-        <button id="nav-news-btn" type="button" class="nav-link" data-nav="news">News</button>
-        <a href="#honors" class="nav-link" data-nav="honors">Honors</a>
-        <a href="#contact" class="nav-link" data-nav="contact">Contact</a>
+      <nav class="nav" id="primary-nav" aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#research">Research</a>
+        <a href="#publications">Publications</a>
+        <a href="#structures">Structures</a>
+        <a href="#news">News</a>
+        <a href="#honors">Honors</a>
+        <a href="#contact">Contact</a>
       </nav>
-      <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" class="mobile-menu-btn">
-        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
-          <path stroke-linecap="square" d="M4 7h16M4 12h16M4 17h16" />
-        </svg>
-      </button>
-    </div>
-    <div id="mobile-menu" class="hidden mobile-menu">
-      <div class="mobile-menu__list">
-        <a href="#about" class="mobile-menu__link mobile-nav-link">About</a>
-        <a href="#research" class="mobile-menu__link mobile-nav-link">Research</a>
-        <a href="#publications" class="mobile-menu__link mobile-nav-link">Publications</a>
-        <a href="#structures" class="mobile-menu__link mobile-nav-link">Structures</a>
-        <button id="mobile-news-btn" type="button" class="mobile-menu__link">News</button>
-        <a href="#honors" class="mobile-menu__link mobile-nav-link">Honors</a>
-        <a href="#contact" class="mobile-menu__link mobile-nav-link">Contact</a>
-      </div>
     </div>
   </header>
 
-  <!-- ==================== MAIN HOME VIEW ==================== -->
-  <main id="home-view">
+  <main id="main">
 
     <!-- Hero · deep particle space -->
-    <section class="hero-section hero-space" aria-labelledby="hero-title">
+    <section class="hero-section hero-space" id="top" aria-labelledby="hero-title">
       <canvas class="hs-bg" aria-hidden="true"></canvas>
 
-      <p class="hs-tag hs-tag--tl"><span class="hs-dot" aria-hidden="true"></span>Researching <span class="hs-sep">/</span> CO₂ electroreduction, Wang Lab</p>
       <p class="hs-tag hs-tag--tr">Shanghai <span class="hs-sep">UTC+8</span> <time data-hs-clock>--:--:--</time></p>
       <p class="hs-tag hs-tag--bl">Lattice <span class="hs-sep">/</span> PbCu(mna)I, P−1 <span class="hs-sep">/</span> Cu···Cu 2.692 Å</p>
       <button type="button" class="hs-tag hs-tag--br hs-sound" aria-pressed="false">
@@ -1702,426 +51,482 @@
         <span class="hs-sound-label">Sound</span>
       </button>
 
-      <div class="container hs-inner">
+      <div class="wrap hs-inner">
         <div class="hs-title-wrap">
           <h1 id="hero-title" class="hs-title">Junkai Kang</h1>
           <canvas class="hs-title-canvas" aria-hidden="true"></canvas>
         </div>
         <p class="hs-sub hs-reveal hs-reveal--1" aria-hidden="true">Junkai Kang</p>
-        <div class="hs-row">
-          <div class="hs-reveal hs-reveal--2">
-            <p class="hero-lead">
-            Undergraduate researcher in chemistry at Tongji University, working across optoelectronics, hybrid materials, coordination-stabilized metal halides, metal-organic frameworks (MOFs), electrochemistry, organic photovoltaics, and validation-first materials machine learning.
-          </p>
-            <div class="hero-actions">
-            <a href="https://threek-1.github.io/assets/files/Junkai_Kang_CV.pdf" target="_blank" rel="noopener noreferrer" class="btn btn--primary">
-              Curriculum Vitae (PDF)
-            </a>
-            <button id="copy-email-btn" type="button" class="btn">
-              <span>threek@tongji.edu.cn</span>
-              <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
-                <rect x="9" y="9" width="13" height="13"></rect>
-                <path d="M5 15H4V4h11v1"></path>
-              </svg>
-            </button>
-          </div>
-          <div class="hero-links">
-            <button type="button" data-profile-link="GitHub" class="profile-placeholder-btn text-action">GitHub</button>
-          </div>
-          </div>
-          <div class="hs-reveal hs-reveal--3">
-        <!-- Blueprint Double-Keylined Title Block -->
-        <aside class="keyframe dossier-block" aria-label="Academic standing">
-          <div class="dossier-top">
-            <div class="portrait-frame">
-              <img
-                src="assets/images/inline/fe2d37f7b5c9.jpg"
-                alt="Portrait of Junkai Kang"
-                width="108"
-                height="132"
-                fetchpriority="high"
-                class="dossier-portrait"
-              />
-            </div>
-            <div class="dossier-identity">
-              <p class="dossier-role">Basic Sciences Top Talent Program</p>
-              <p class="dossier-inst">School of Chemical Science and Engineering, Tongji University, Class of 2028</p>
-              <div class="dossier-metrics">
-                <div>
-                  <span class="dossier-metric-label">GPA</span>
-                  <span class="dossier-metric-val">4.43/5.00</span>
-                </div>
-                <div>
-                  <span class="dossier-metric-label">WES</span>
-                  <span class="dossier-metric-val">3.77</span>
-                </div>
-                <div>
-                  <span class="dossier-metric-label">Rank</span>
-                  <span class="dossier-metric-val">2/86</span>
-                </div>
-              </div>
-            </div>
-          </div>
-          <table class="dossier-table">
-            <tbody>
-              <tr>
-                <th>Tongji Advisors</th>
-                <td>
-                  <a href="https://scholar.google.com/citations?user=X4yEtpAAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Honghan Fei</a>,
-                  <a href="https://scholar.google.com/citations?user=dC4j6AMAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Haotian Wang</a>
-                </td>
-              </tr>
-              <tr>
-                <th>Summer 2026</th>
-                <td>
-                  <a href="https://scholar.google.com/citations?user=Y91iPNQAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">He Yan</a> (HKUST)
-                </td>
-              </tr>
-              <tr>
-                <th>Publication</th>
-                <td><span class="num">Inorg. Chem. 2026</span></td>
-              </tr>
-            </tbody>
-          </table>
-        </aside>
-          </div>
+        <p class="hs-lead hs-reveal hs-reveal--2">Undergraduate researcher in chemistry at Tongji University, working across optoelectronics, hybrid materials, coordination-stabilized metal halides, metal-organic frameworks (MOFs), electrochemistry, organic photovoltaics, and validation-first materials machine learning.</p>
+        <div class="hs-actions hs-reveal hs-reveal--3">
+          <a class="btn btn--solid" href="assets/files/Junkai_Kang_CV.pdf" target="_blank" rel="noopener noreferrer">Curriculum Vitae (PDF)</a>
+          <button type="button" class="btn" data-copy="threek@tongji.edu.cn" data-copy-label="Copied threek@tongji.edu.cn">threek@tongji.edu.cn <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3V2.5A1 1 0 0 0 9.5 1.5h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1H4"/></svg></button>
+          <a class="btn" href="https://github.com/threek-1" target="_blank" rel="noopener noreferrer">GitHub</a>
         </div>
       </div>
     </section>
 
-    <!-- Photo & Research Figure Strip -->
-    <section class="marquee-band" aria-label="Laboratory photographs and research figures">
-      <div class="marquee-shell">
-        <div id="marquee-track" class="marquee-track"></div>
-      </div>
-      <div class="container marquee-controls">
-        <span>Hover or focus to pause; select any photograph or figure to inspect in full.</span>
-        <button id="marquee-toggle-btn" type="button" class="btn btn--compact">Pause</button>
-      </div>
-    </section>
-
-    <!-- About, Focus Areas, Experience, Education & Latest News -->
-    <section id="about" class="section">
-      <div class="container">
+    <!-- About -->
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="wrap">
         <div class="section-head">
-          <h2>About</h2>
-          <div class="section-head__right">
-            <p class="section-lead">Structure and excited-state engineering across optoelectronics, hybrid metal halides, MOFs, electrochemistry, and organic photovoltaics.</p>
-          </div>
+          <h2 class="section-title" id="about-title">About</h2>
         </div>
-
-        <div class="about-grid">
-          <div class="prose-col">
-            <p>
-              I am a third-year chemistry undergraduate in the Basic Sciences Top Talent Program at Tongji University. Across hybrid metal halides and organic semiconductors, my research centers on rational structure&ndash;excited-state engineering: using coordination chemistry, heterometallic coupling, and conformational control to stabilize functional lattices, suppress non-radiative losses, and steer charge carriers toward selective solar-to-chemical and photovoltaic conversion.
-            </p>
-            <p>
-              At Tongji University, I develop coordination-stabilized metal halides for photocatalysis and luminescence with <a href="https://scholar.google.com/citations?user=X4yEtpAAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" class="advisor-link">Prof. Honghan Fei</a> and recently joined <a href="https://scholar.google.com/citations?user=dC4j6AMAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" class="advisor-link">Prof. Haotian Wang</a>&rsquo;s group to explore electrochemical CO<sub>2</sub> reduction and molecular electrosynthesis, building on Summer 2026 organic photovoltaic acceptor engineering with <a href="https://scholar.google.com/citations?user=Y91iPNQAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" class="advisor-link">Prof. He Yan</a> at HKUST, all anchored by single-crystal crystallography, periodic DFT, and validation-first machine learning.
-            </p>
-          </div>
-
-          <div>
-            <div class="focus-block">
+        <div class="about">
+          <aside class="about__card" aria-label="Academic standing">
+            <div class="about__portrait"><img src="assets/images/inline/fe2d37f7b5c9.jpg" alt="Portrait of Junkai Kang" width="360" height="360"></div>
+            <p class="about__role">Basic Sciences Top Talent Program</p>
+            <p class="about__inst">School of Chemical Science and Engineering, Tongji University, Class of 2028</p>
+            <dl class="metrics">
+              <div><dt>GPA</dt><dd>4.43/5.00</dd></div>
+              <div><dt>WES</dt><dd>3.77</dd></div>
+              <div><dt>Rank</dt><dd>2/86</dd></div>
+            </dl>
+            <dl class="facts">
+              <div><dt>Tongji Advisors</dt><dd><a href="https://scholar.google.com/citations?user=X4yEtpAAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Honghan Fei</a>, <a href="https://scholar.google.com/citations?user=dC4j6AMAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Haotian Wang</a></dd></div>
+              <div><dt>Summer 2026</dt><dd><a href="https://scholar.google.com/citations?user=Y91iPNQAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">He Yan</a> (HKUST)</dd></div>
+              <div><dt>Publication</dt><dd><em>Inorg. Chem.</em> 2026</dd></div>
+            </dl>
+          </aside>
+          <div class="about__body">
+            <p class="statement">Structure and excited-state engineering across optoelectronics, hybrid metal halides, MOFs, electrochemistry, and organic photovoltaics.</p>
+            <div class="prose">
+              <p>I am a third-year chemistry undergraduate in the Basic Sciences Top Talent Program at Tongji University. Across hybrid metal halides and organic semiconductors, my research centers on rational structure&ndash;excited-state engineering: using coordination chemistry, heterometallic coupling, and conformational control to stabilize functional lattices, suppress non-radiative losses, and steer charge carriers toward selective solar-to-chemical and photovoltaic conversion.</p>
+              <p>At Tongji University, I develop coordination-stabilized metal halides for photocatalysis and luminescence with <a href="https://scholar.google.com/citations?user=X4yEtpAAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Prof. Honghan Fei</a> and recently joined <a href="https://scholar.google.com/citations?user=dC4j6AMAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Prof. Haotian Wang</a>&rsquo;s group to explore electrochemical CO<sub>2</sub> reduction and molecular electrosynthesis, building on Summer 2026 organic photovoltaic acceptor engineering with <a href="https://scholar.google.com/citations?user=Y91iPNQAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Prof. He Yan</a> at HKUST, all anchored by single-crystal crystallography, periodic DFT, and validation-first machine learning.</p>
+            </div>
+            <div class="about__focus">
               <h3 class="subhead">Core Research Focus</h3>
-              <ul class="focus-list">
-                <li>Optoelectronics</li>
-                <li>Hybrid Materials</li>
-                <li>Metal-Organic Frameworks</li>
-                <li>Electrochemistry &amp; CO<sub>2</sub>RR</li>
-                <li>Organic Photovoltaics</li>
-                <li>Solar Energy Conversion</li>
-                <li>Single-Crystal XRD</li>
-                <li>Materials ML</li>
+              <ul class="chips">
+                <li class="chip">Optoelectronics</li>
+                <li class="chip">Hybrid Materials</li>
+                <li class="chip">Metal-Organic Frameworks</li>
+                <li class="chip">Electrochemistry &amp; CO<sub>2</sub>RR</li>
+                <li class="chip">Organic Photovoltaics</li>
+                <li class="chip">Solar Energy Conversion</li>
+                <li class="chip">Single-Crystal XRD</li>
+                <li class="chip">Materials ML</li>
               </ul>
             </div>
-
-            <div class="news-preview-block">
-              <div class="news-preview-header">
-                <h3 class="subhead">Latest News</h3>
-                <button id="open-news-from-about" type="button" class="text-action">All 13 news items</button>
-              </div>
-              <div id="latest-news-preview" class="news-preview-list"></div>
-            </div>
           </div>
-        </div>
-
-        <!-- Research Experience Register -->
-        <div class="record-block">
-          <h3 class="subhead">Research Experience</h3>
-          <table class="bp-table">
-            <thead>
-              <tr>
-                <th>Role</th>
-                <th>Institution and Advisor</th>
-                <th class="num-col">Period</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td class="role-col">Undergraduate Researcher</td>
-                <td>Tongji University, with <a href="https://scholar.google.com/citations?user=dC4j6AMAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" class="advisor-link">Prof. Haotian Wang</a></td>
-                <td class="num-col">Nov. 2026 to Present</td>
-              </tr>
-              <tr>
-                <td class="role-col">Summer Research Student</td>
-                <td>Department of Chemistry, HKUST, with <a href="https://scholar.google.com/citations?user=Y91iPNQAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" class="advisor-link">Prof. He Yan</a></td>
-                <td class="num-col">Jul. to Sep. 2026</td>
-              </tr>
-              <tr>
-                <td class="role-col">Undergraduate Researcher</td>
-                <td>Tongji University, with <a href="https://scholar.google.com/citations?user=X4yEtpAAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" class="advisor-link">Prof. Honghan Fei</a></td>
-                <td class="num-col">Oct. 2025 to Present</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <!-- Education Register -->
-        <div class="record-block">
-          <h3 class="subhead">Education</h3>
-          <table class="bp-table">
-            <thead>
-              <tr>
-                <th>Degree</th>
-                <th>Program and Coursework</th>
-                <th class="num-col">Years</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td class="role-col">B.S. in Chemistry (expected)</td>
-                <td>
-                  Tongji University, Basic Sciences Top Talent Program (Honors)
-                  <p class="coursework-note">Selected coursework: Inorganic, Analytical, Organic, and Physical Chemistry (all Honors); Python Programming; Foundations of Artificial Intelligence.</p>
-                </td>
-                <td class="num-col">Sep. 2024 to Jun. 2028</td>
-              </tr>
-            </tbody>
-          </table>
         </div>
       </div>
     </section>
 
-    <!-- Research Directions -->
-    <section id="research" class="section section--paper-2">
-      <div class="container">
+    <!-- Experience & Education -->
+    <section class="section section--alt" id="experience" aria-labelledby="exp-title">
+      <div class="wrap">
         <div class="section-head">
-          <h2>Research</h2>
-          <div class="section-head__right">
-            <p class="section-lead">Five active directions spanning hybrid crystal synthesis, optoelectronic spectroscopy, electrochemistry, and validation-first ML.</p>
-            <button id="toggle-all-pillars-btn" type="button" class="btn btn--compact">Show all 5 themes</button>
+          <h2 class="section-title" id="exp-title">Experience &amp; Education</h2>
+        </div>
+        <div class="timeline__group">
+          <h3 class="subhead">Research Experience</h3>
+          <ol class="timeline">
+            <li class="tl-row"><span class="tl-period"><span class="tl-now">Nov. 2026 to Present</span></span><span class="tl-role">Undergraduate Researcher</span><span class="tl-where prose">Tongji University, with <a href="https://scholar.google.com/citations?user=dC4j6AMAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Prof. Haotian Wang</a></span></li>
+            <li class="tl-row"><span class="tl-period">Jul. to Sep. 2026</span><span class="tl-role">Summer Research Student</span><span class="tl-where prose">Department of Chemistry, HKUST, with <a href="https://scholar.google.com/citations?user=Y91iPNQAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Prof. He Yan</a></span></li>
+            <li class="tl-row"><span class="tl-period"><span class="tl-now">Oct. 2025 to Present</span></span><span class="tl-role">Undergraduate Researcher</span><span class="tl-where prose">Tongji University, with <a href="https://scholar.google.com/citations?user=X4yEtpAAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Prof. Honghan Fei</a></span></li>
+          </ol>
+        </div>
+        <div class="timeline__group">
+          <h3 class="subhead">Education</h3>
+          <ol class="timeline">
+            <li class="tl-row"><span class="tl-period">Sep. 2024 to Jun. 2028</span><span class="tl-role">B.S. in Chemistry (expected)</span><span class="tl-where">Tongji University, Basic Sciences Top Talent Program (Honors)</span><span class="tl-note">Selected coursework: Inorganic, Analytical, Organic, and Physical Chemistry (all Honors); Python Programming; Foundations of Artificial Intelligence.</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Research -->
+    <section class="section" id="research" aria-labelledby="research-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="section-title" id="research-title">Research</h2>
+          <p class="section-lead">Five active directions spanning hybrid crystal synthesis, optoelectronic spectroscopy, electrochemistry, and validation-first ML.</p>
+        </div>
+        <div class="research">
+          <div class="themes" role="tablist" aria-label="Research themes" aria-orientation="vertical">
+          <button type="button" role="tab" class="theme-tab" id="tab-pbcu-pillar" aria-controls="panel-pbcu-pillar" aria-selected="true" tabindex="0">
+            <span class="theme-tab__title">Pb–Cu & Cu Chalcohalides</span>
+            <span class="theme-tab__tag">HSAB assembly & CO₂RR frameworks</span>
+          </button>
+          <button type="button" role="tab" class="theme-tab" id="tab-ic-pillar" aria-controls="panel-ic-pillar" aria-selected="false" tabindex="-1">
+            <span class="theme-tab__title">Acceptor–Linker Lead Halide MOFs</span>
+            <span class="theme-tab__tag">Inorg. Chem. 2026 (TMOF-24)</span>
+          </button>
+          <button type="button" role="tab" class="theme-tab" id="tab-tzpy-pillar" aria-controls="panel-tzpy-pillar" aria-selected="false" tabindex="-1">
+            <span class="theme-tab__title">Isostructural TzPy–PbX₂ Crystals</span>
+            <span class="theme-tab__tag">Fixed P2/c topology across Cl, Br, I</span>
+          </button>
+          <button type="button" role="tab" class="theme-tab" id="tab-osc-pillar" aria-controls="panel-osc-pillar" aria-selected="false" tabindex="-1">
+            <span class="theme-tab__title">Organic Solar Cells & Excited States</span>
+            <span class="theme-tab__tag">o-Me TPE acceptors at HKUST</span>
+          </button>
+          <button type="button" role="tab" class="theme-tab" id="tab-ml-pillar" aria-controls="panel-ml-pillar" aria-selected="false" tabindex="-1">
+            <span class="theme-tab__title">Validation-First Materials ML</span>
+            <span class="theme-tab__tag">2D perovskites & Delaney ESOL</span>
+          </button>
+          </div>
+          <div class="theme-panels">
+          <article class="theme-panel" role="tabpanel" id="panel-pbcu-pillar" aria-labelledby="tab-pbcu-pillar" tabindex="0">
+            <h3 class="theme-panel__title">Pb–Cu & Cu Chalcohalides</h3>
+            <p class="theme-panel__meta">Oct. 2025 – Present, Tongji University, Advisor: <a href="https://scholar.google.com/citations?user=X4yEtpAAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Prof. Honghan Fei</a></p>
+            <div class="prose">
+              <p>Two-dimensional lead-halide perovskites absorb light strongly but degrade rapidly in polar media. Stabilizing them into coordination frameworks solves chemical durability, yet inert linkers tend to localize charge. Using 2-mercaptonicotinic acid (H<sub>2</sub>mna) and hard&ndash;soft acid&ndash;base complementarity, I assembled strictly isostructural triclinic <em>P</em>&minus;1 frameworks of <span class='chem-code'>PbCu(mna)Br</span> and <span class='chem-code'>PbCu(mna)I</span> via a stepwise Cu-precursor route &mdash; where acid addition surprisingly steers Br and I crystallization in opposite directions.</p>
+              <p>Comparing Br to I reveals a remarkably small optical gap shift (~0.06 eV, from 2.41 to 2.35 eV). Quantum ESPRESSO PDOS explains why: Cu 3<em>d</em> and S 3<em>p</em> states pin the valence band maximum while mna (C/N/O 2<em>p</em>) and Pb 6<em>p</em> form the conduction band minimum, buffering the shift from halide substitution. Although average TRPL lifetimes lengthen from 123 to 188 ns, I treat &tau; = 1/(<i>k</i><sub>r</sub> + <i>k</i><sub>nr</sub>) carefully and frame preliminary CO, C<sub>2</sub>H<sub>4</sub>, and C<sub>2</sub>H<sub>6</sub> CO<sub>2</sub>RR signals strictly as leads pending PLQY + TRPL separation, XPS/XANES valence confirmation, and <sup>13</sup>CO<sub>2</sub> blank controls. In parallel, I extended this chemistry to a separate, isostructural lead-free <span class='chem-code'>Cu&ndash;S&ndash;X</span> series (<em>P</em>2<sub>1</sub>/<em>n</em>, X = Cl, Br, I) targeting oxidative H<sub>2</sub>O<sub>2</sub> chemistry.</p>
+            </div>
+            <div class="figs">
+              <figure>
+                <button type="button" class="fig-btn" data-lightbox="assets/images/inline/02ce6f1563f6.jpg" data-lb-tag="Pb–Cu &amp; Cu Chalcohalides" data-lb-title="HSAB assembly &amp; CO₂RR frameworks" data-lb-caption="Tauc optical bandgaps of TJU-88(Br) (2.41 eV) and TJU-88(I) (2.35 eV)." data-lb-figure aria-label="Enlarge figure: Tauc optical bandgaps of TJU-88(Br) (2.41 eV) and TJU-88(I) (2.35 eV).">
+                  <span class="fig-btn__media"><img src="assets/images/inline/02ce6f1563f6.jpg" alt="Tauc optical bandgaps of TJU-88(Br) (2.41 eV) and TJU-88(I) (2.35 eV)." loading="lazy"></span>
+                </button>
+                <figcaption class="fig-cap">Tauc optical bandgaps of TJU-88(Br) (2.41 eV) and TJU-88(I) (2.35 eV).</figcaption>
+              </figure>
+              <figure>
+                <button type="button" class="fig-btn" data-lightbox="assets/images/inline/8dd00626b785.jpg" data-lb-tag="Pb–Cu &amp; Cu Chalcohalides" data-lb-title="HSAB assembly &amp; CO₂RR frameworks" data-lb-caption="Time-resolved photoluminescence (TRPL) decay of TJU-88(I) (average lifetime 187.52 ns)." data-lb-figure aria-label="Enlarge figure: Time-resolved photoluminescence (TRPL) decay of TJU-88(I) (average lifetime 187.52 ns).">
+                  <span class="fig-btn__media"><img src="assets/images/inline/8dd00626b785.jpg" alt="Time-resolved photoluminescence (TRPL) decay of TJU-88(I) (average lifetime 187.52 ns)." loading="lazy"></span>
+                </button>
+                <figcaption class="fig-cap">Time-resolved photoluminescence (TRPL) decay of TJU-88(I) (average lifetime 187.52 ns).</figcaption>
+              </figure>
+            </div>
+          </article>
+          <article class="theme-panel" role="tabpanel" id="panel-ic-pillar" aria-labelledby="tab-ic-pillar" tabindex="0" hidden>
+            <h3 class="theme-panel__title">Acceptor–Linker Lead Halide MOFs</h3>
+            <p class="theme-panel__meta">Oct. 2025 – Aug. 2026, Tongji University, Advisor: <a href="https://scholar.google.com/citations?user=X4yEtpAAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Prof. Honghan Fei</a></p>
+            <div class="prose">
+              <p>Coordination-stabilized lead halide frameworks improve chemical robustness in polar liquid media, but conventional terephthalate linkers offer limited &pi;-electronic interaction with the lead&ndash;halide sublattice, causing charge localization and poor carrier separation. In our <em>Inorganic Chemistry</em> (2026, 2nd author) study, we introduced a fluorenone acceptor&ndash;linker strategy to build an electronically integrated lead-halide MOF, Pb<sub>2</sub>Na<sub>2</sub>Cl<sub>2</sub>(fodc)<sub>2</sub> (<span class='chem-code'>TMOF-24</span>), bridging 1D [Pb<sub>2</sub>Cl<sub>2</sub>]<sup>2+</sup> chains with fluorenone-2,7-dicarboxylate, alongside the isoreticular carbonyl-free control Pb<sub>2</sub>K<sub>2</sub>Cl<sub>2</sub>(fedc)<sub>2</sub> (<span class='chem-code'>TMOF-23</span>).</p>
+              <p>Compared with <span class='chem-code'>TMOF-23</span>, <span class='chem-code'>TMOF-24</span> red-shifts the absorption edge from 450 to 535 nm, lowers exciton binding energy, weakens electron&ndash;phonon coupling, and prolongs carrier lifetime &mdash; enabling visible-light superoxide and singlet-oxygen generation for quantitative aerobic benzylamine oxidative coupling within 2 h while maintaining &gt;95% yield over ten cycles. My personal contributions centered on synthesizing and characterizing both frameworks and running the benzylamine photocatalytic experiments.</p>
+            </div>
+            <div class="figs figs--single">
+              <figure>
+                <button type="button" class="fig-btn" data-lightbox="assets/images/inline/b523a7ba2495.jpg" data-lb-tag="Acceptor–Linker Lead Halide MOFs" data-lb-title="Inorg. Chem. 2026 (TMOF-24)" data-lb-caption="Fluorenone acceptor–linker engineering in TMOF-24 vs. non-functional control TMOF-23 (Inorg. Chem. 2026)." data-lb-figure aria-label="Enlarge figure: Fluorenone acceptor–linker engineering in TMOF-24 vs. non-functional control TMOF-23 (Inorg. Chem. 2026).">
+                  <span class="fig-btn__media"><img src="assets/images/inline/b523a7ba2495.jpg" alt="Fluorenone acceptor–linker engineering in TMOF-24 vs. non-functional control TMOF-23 (Inorg. Chem. 2026)." loading="lazy"></span>
+                </button>
+                <figcaption class="fig-cap">Fluorenone acceptor–linker engineering in TMOF-24 vs. non-functional control TMOF-23 (Inorg. Chem. 2026).</figcaption>
+              </figure>
+            </div>
+          </article>
+          <article class="theme-panel" role="tabpanel" id="panel-tzpy-pillar" aria-labelledby="tab-tzpy-pillar" tabindex="0" hidden>
+            <h3 class="theme-panel__title">Isostructural TzPy–PbX₂ Crystals</h3>
+            <p class="theme-panel__meta">2026, Tongji University, Advisor: <a href="https://scholar.google.com/citations?user=X4yEtpAAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Prof. Honghan Fei</a></p>
+            <div class="prose">
+              <p>In the classic <span class='chem-code'>4,4&prime;-bpy&ndash;PbX<sub>2</sub></span> hybrid halide series, swapping the halide also induces a crystal-symmetry discontinuity &mdash; switching from triclinic <em>P</em>&minus;1 for the chloride to monoclinic <em>C</em>2/<em>m</em> for the bromide and iodide. That lattice-topology jump entangles halide electronic effects with connectivity changes.</p>
+              <p>Using a conjugated thiazolothiazole-cored dipyridyl bridge (TzPy), I synthesized and solved single-crystal structures across the full Cl (pale green), Br (yellow), and I (orange) series alongside UV&ndash;vis diffuse reflectance spectra and PXRD reference screening. All three <span class='chem-code'>TzPy&ndash;PbX<sub>2</sub></span> analogs crystallize isostructurally in monoclinic <em>P</em>2/<em>c</em> with 1D edge-sharing [PbX<sub>2</sub>]<sub><em>n</em></sub> chains along the <em>b</em>-axis, establishing a structurally clean platform to isolate halide-driven optical trends before making mechanistic charge-transfer claims.</p>
+            </div>
+            <div class="figs figs--single">
+              <figure>
+                <button type="button" class="fig-btn" data-lightbox="assets/images/inline/3bcf554c4e07.jpg" data-lb-tag="Isostructural TzPy–PbX₂ Crystals" data-lb-title="Fixed P2/c topology across Cl, Br, I" data-lb-caption="1D edge-sharing [PbI2]n chain and conjugated TzPy bridges in monoclinic P2/c (rendered from experimental SCXRD CIF)." data-lb-figure aria-label="Enlarge figure: 1D edge-sharing [PbI2]n chain and conjugated TzPy bridges in monoclinic P2/c (rendered from experimental SCXRD CIF).">
+                  <span class="fig-btn__media"><img src="assets/images/inline/3bcf554c4e07.jpg" alt="1D edge-sharing [PbI2]n chain and conjugated TzPy bridges in monoclinic P2/c (rendered from experimental SCXRD CIF)." loading="lazy"></span>
+                </button>
+                <figcaption class="fig-cap">1D edge-sharing [PbI2]n chain and conjugated TzPy bridges in monoclinic P2/c (rendered from experimental SCXRD CIF).</figcaption>
+              </figure>
+            </div>
+          </article>
+          <article class="theme-panel" role="tabpanel" id="panel-osc-pillar" aria-labelledby="tab-osc-pillar" tabindex="0" hidden>
+            <h3 class="theme-panel__title">Organic Solar Cells & Excited States</h3>
+            <p class="theme-panel__meta">Jul. – Sep. 2026, HKUST, Advisor: <a href="https://scholar.google.com/citations?user=Y91iPNQAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Prof. He Yan</a></p>
+            <div class="prose">
+              <p>During Summer 2026 in Professor He Yan&rsquo;s group at HKUST, I carried the excited-state decay question into organic photovoltaics. Building on the group&rsquo;s solid-state emissive acceptor strategy (where an energetically matched LE state opens a radiative channel for weakly emissive CT excitons), I participated in designing <em>ortho</em>-methyl-substituted TPE non-fullerene acceptors to restrict phenyl-ring rotation and further suppress intrinsic <i>k</i><sub>nr</sub> &mdash; while staying attentive to the steric trade-off with solid-state &pi;&ndash;&pi; stacking.</p>
+              <p>At the bench, I executed multistep Schlenk synthesis, column purification, and NMR structural confirmation for the dimethyl-TPE building block and target acceptor, diagnosing and resolving a stalled CBr<sub>4</sub>/PPh<sub>3</sub> bromination step traced to reagent quality. Film-level PLQY/TRPL and device &Delta;<i>V</i><sub>nr</sub> measurements are the planned next stage. The project also led me to build a minimal three-state CT/host-LE/guest-LE rate-network prototype (example parameters only, not an experimental fit), confirming that in coupled kinetic networks, absolute <i>k</i><sub>r</sub> and <i>k</i><sub>nr</sub> matter even at identical PLQY.</p>
+            </div>
+            <div class="figs">
+              <figure>
+                <button type="button" class="fig-btn" data-lightbox="assets/images/inline/823554cfac9f.jpg" data-lb-tag="Organic Solar Cells &amp; Excited States" data-lb-title="o-Me TPE acceptors at HKUST" data-lb-caption="Target ortho-methyl TPE-substituted non-fullerene acceptor designed to restrict intramolecular rotation." data-lb-figure aria-label="Enlarge figure: Target ortho-methyl TPE-substituted non-fullerene acceptor designed to restrict intramolecular rotation.">
+                  <span class="fig-btn__media"><img src="assets/images/inline/823554cfac9f.jpg" alt="Target ortho-methyl TPE-substituted non-fullerene acceptor designed to restrict intramolecular rotation." loading="lazy"></span>
+                </button>
+                <figcaption class="fig-cap">Target ortho-methyl TPE-substituted non-fullerene acceptor designed to restrict intramolecular rotation.</figcaption>
+              </figure>
+              <figure>
+                <button type="button" class="fig-btn" data-lightbox="assets/images/inline/c717e8a8ac8a.jpg" data-lb-tag="Organic Solar Cells &amp; Excited States" data-lb-title="o-Me TPE acceptors at HKUST" data-lb-caption="Multistep Schlenk-line synthesis of the target acceptor at HKUST (Summer 2026)." data-lb-figure aria-label="Enlarge figure: Multistep Schlenk-line synthesis of the target acceptor at HKUST (Summer 2026).">
+                  <span class="fig-btn__media"><img src="assets/images/inline/c717e8a8ac8a.jpg" alt="Multistep Schlenk-line synthesis of the target acceptor at HKUST (Summer 2026)." loading="lazy"></span>
+                </button>
+                <figcaption class="fig-cap">Multistep Schlenk-line synthesis of the target acceptor at HKUST (Summer 2026).</figcaption>
+              </figure>
+            </div>
+          </article>
+          <article class="theme-panel" role="tabpanel" id="panel-ml-pillar" aria-labelledby="tab-ml-pillar" tabindex="0" hidden>
+            <h3 class="theme-panel__title">Validation-First Materials ML</h3>
+            <p class="theme-panel__meta">2026, Independent & Coursework Research, Tongji University</p>
+            <div class="prose">
+              <p>At realistic chemistry dataset sizes (10<sup>2</sup>&ndash;10<sup>3</sup> structures), generalization is often governed less by neural architecture than by label physics and split hygiene. In my <strong>2D hybrid perovskite optics</strong> study (168 curated structures, 107 source/structure groups), auditing primary papers showed that PL peaks, absorption maxima, absorption edges, and Tauc gaps are routinely mixed. Under source-grouped nested CV, crystal-graph models did not beat a SOAP + ridge baseline (MAE 0.230 vs. 0.286&ndash;0.291 eV), demonstrating that endpoint consistency and anti-leakage controls outweigh model complexity.</p>
+              <p>I applied the same diagnostic discipline to <strong>Delaney ESOL aqueous solubility</strong> (1,117 deduplicated canonical SMILES, 268 Murcko scaffolds, 98 nested-CV evaluations across random and scaffold splits). Continuous RDKit descriptors + SVR/XGB (random pooled RMSE 0.591) decisively outperformed Morgan fingerprints alone (1.071), while step-by-step decomposition showed that scaffold splitting itself drives the main generalization jump (+0.148 log<em>S</em>, lifting cyclic RMSE to 0.775). Error stratification and outlier analysis further revealed that the hardest failures span opposite error directions across polar phosphates, long-chain alkanes, and polychlorinated aromatics.</p>
+            </div>
+            <div class="figs">
+              <figure>
+                <button type="button" class="fig-btn" data-lightbox="assets/images/inline/d6114f380f7e.jpg" data-lb-tag="Validation-First Materials ML" data-lb-title="2D perovskites &amp; Delaney ESOL" data-lb-caption="Delaney ESOL predicted vs. experimental log10 S (n = 1,117) and residual distribution." data-lb-figure aria-label="Enlarge figure: Delaney ESOL predicted vs. experimental log10 S (n = 1,117) and residual distribution.">
+                  <span class="fig-btn__media"><img src="assets/images/inline/d6114f380f7e.jpg" alt="Delaney ESOL predicted vs. experimental log10 S (n = 1,117) and residual distribution." loading="lazy"></span>
+                </button>
+                <figcaption class="fig-cap">Delaney ESOL predicted vs. experimental log10 S (n = 1,117) and residual distribution.</figcaption>
+              </figure>
+              <figure>
+                <button type="button" class="fig-btn" data-lightbox="assets/images/inline/8f57a20c1714.jpg" data-lb-tag="Validation-First Materials ML" data-lb-title="2D perovskites &amp; Delaney ESOL" data-lb-caption="Step-by-step decomposition of the random-to-scaffold generalization gap (+0.148 logS)." data-lb-figure aria-label="Enlarge figure: Step-by-step decomposition of the random-to-scaffold generalization gap (+0.148 logS).">
+                  <span class="fig-btn__media"><img src="assets/images/inline/8f57a20c1714.jpg" alt="Step-by-step decomposition of the random-to-scaffold generalization gap (+0.148 logS)." loading="lazy"></span>
+                </button>
+                <figcaption class="fig-cap">Step-by-step decomposition of the random-to-scaffold generalization gap (+0.148 logS).</figcaption>
+              </figure>
+            </div>
+          </article>
           </div>
         </div>
-
-        <div id="pillars-grid" class="pillars-tabs" role="tablist" aria-label="Research directions"></div>
-        <div id="pillar-detail-container" class="pillar-detail-wrap"></div>
       </div>
     </section>
 
     <!-- Publications -->
-    <section id="publications" class="section">
-      <div class="container">
+    <section class="section section--alt" id="publications" aria-labelledby="pub-title">
+      <div class="wrap">
         <div class="section-head">
-          <h2>Publications</h2>
-          <div class="section-head__right">
-            <p class="section-lead">Peer-reviewed journal articles with full bibliographic records and BibTeX.</p>
-          </div>
+          <h2 class="section-title" id="pub-title">Publications</h2>
+          <p class="section-lead">Peer-reviewed journal articles with full bibliographic records and BibTeX.</p>
         </div>
-
-        <article class="keyframe pub-sheet">
-          <div class="pub-grid">
-            <div class="pub-venue-col">
-              <p class="pub-journal">Inorganic Chemistry</p>
-              <p class="pub-bib-meta">
-                2026, 65 (35), 20401&ndash;20410<br />
-                Published Aug. 2026
-              </p>
-            </div>
-            <div>
-              <h3 class="pub-title">
-                <a href="https://doi.org/10.1021/acs.inorgchem.6c02797" target="_blank" rel="noopener noreferrer">
-                  Fluorenone Acceptor&ndash;Linker Engineering of Lead Halide MOFs for Aerobic Photocatalytic Oxidative Coupling
-                </a>
-              </h3>
-              <p class="pub-authors">
-                Dongyang Li, <strong>Junkai Kang</strong>, Fanyu Meng, Wenyan Dan*, and <a href="https://scholar.google.com/citations?user=X4yEtpAAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" class="advisor-link">Honghan Fei</a>*
-              </p>
-              <p class="pub-summary">
-                Electronic integration of 1D [Pb<sub>2</sub>Cl<sub>2</sub>]<sup>2+</sup> chains with fluorenone-2,7-dicarboxylate (<span class="chem-code">TMOF-24</span> vs. carbonyl-free <span class="chem-code">TMOF-23</span>) shifts absorption from 450 to 535 nm, lowers exciton binding energy, weakens electron&ndash;phonon coupling, and sustains quantitative aerobic benzylamine oxidation (&gt;95% yield over ten consecutive cycles).
-              </p>
-              <div class="pub-actions">
-                <a href="https://doi.org/10.1021/acs.inorgchem.6c02797" target="_blank" rel="noopener noreferrer" class="btn btn--compact">Read article</a>
-                <a href="https://doi.org/10.1021/acs.inorgchem.6c02797" target="_blank" rel="noopener noreferrer" class="btn btn--compact num">DOI 10.1021/acs.inorgchem.6c02797</a>
-                <button id="open-cite-btn" type="button" class="btn btn--compact">Cite BibTeX</button>
-              </div>
+        <article class="pub">
+          <button type="button" class="pub__toc" data-lightbox="assets/images/inline/b523a7ba2495.jpg" data-lb-tag="Inorg. Chem. 2026" data-lb-title="TMOF-24 Acceptor–Linker MOF" data-lb-caption="Fluorenone acceptor–linker engineering in lead-halide MOFs achieving 99% aerobic benzylamine oxidation (&gt;95% over 10 cycles)." data-lb-figure aria-label="Enlarge graphical abstract">
+            <img src="assets/images/inline/b523a7ba2495.jpg" alt="Graphical abstract: fluorenone acceptor–linker engineering of TMOF-24 versus the non-functional TMOF-23 control" loading="lazy">
+          </button>
+          <div>
+            <p class="pub__venue"><em>Inorganic Chemistry</em> &middot; 2026, 65 (35), 20401&ndash;20410 &middot; Published Aug. 2026</p>
+            <h3 class="pub__title"><a href="https://doi.org/10.1021/acs.inorgchem.6c02797" target="_blank" rel="noopener noreferrer">Fluorenone Acceptor&ndash;Linker Engineering of Lead Halide MOFs for Aerobic Photocatalytic Oxidative Coupling</a></h3>
+            <p class="pub__authors prose">Dongyang Li, <strong>Junkai Kang</strong>, Fanyu Meng, Wenyan Dan*, and <a href="https://scholar.google.com/citations?user=X4yEtpAAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Honghan Fei</a>*</p>
+            <p class="pub__summary">Electronic integration of 1D [Pb<sub>2</sub>Cl<sub>2</sub>]<sup>2+</sup> chains with fluorenone-2,7-dicarboxylate (<span class="chem-code">TMOF-24</span> vs. carbonyl-free <span class="chem-code">TMOF-23</span>) shifts absorption from 450 to 535 nm, lowers exciton binding energy, weakens electron&ndash;phonon coupling, and sustains quantitative aerobic benzylamine oxidation (&gt;95% yield over ten consecutive cycles).</p>
+            <div class="pub__actions">
+              <a class="btn btn--sm btn--solid" href="https://doi.org/10.1021/acs.inorgchem.6c02797" target="_blank" rel="noopener noreferrer">Read article</a>
+              <a class="btn btn--sm" href="https://doi.org/10.1021/acs.inorgchem.6c02797" target="_blank" rel="noopener noreferrer"><span class="mono">DOI 10.1021/acs.inorgchem.6c02797</span></a>
+              <button type="button" class="btn btn--sm" data-open="cite-dialog">Cite BibTeX</button>
             </div>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- Interactive 3D Crystal Structures (Drafting Grid Section) -->
-    <section id="structures" class="section section--drafting">
-      <div class="container">
+    <!-- Crystal structures -->
+    <section class="section" id="structures" aria-labelledby="struct-title">
+      <div class="wrap">
         <div class="section-head">
-          <h2>Crystal Structures</h2>
-          <div class="section-head__right">
+          <h2 class="section-title" id="struct-title">Crystal Structures</h2>
+          <div class="section-head__aside">
             <p class="section-lead">Eight single-crystal structures across three isostructural halide series. Switch halides at a fixed angle, drag to rotate, or scroll to zoom.</p>
-            <label class="btn btn--compact">
+            <label class="btn btn--sm">
               <span>Preview local .cif</span>
-              <input id="cif-upload-input" type="file" accept=".cif" class="sr-only" />
+              <input id="cif-upload-input" type="file" accept=".cif" class="sr-only">
             </label>
           </div>
         </div>
-
-        <div id="structures-grid" class="structures-grid"></div>
-
-        <div class="structures-footer">
-          <div class="element-legend" aria-label="Element color key">
-            <span class="element-key"><span class="element-swatch sw-pb" aria-hidden="true"></span>Pb</span>
-            <span class="element-key"><span class="element-swatch sw-cu" aria-hidden="true"></span>Cu</span>
-            <span class="element-key"><span class="element-swatch sw-i" aria-hidden="true"></span>I</span>
-            <span class="element-key"><span class="element-swatch sw-br" aria-hidden="true"></span>Br</span>
-            <span class="element-key"><span class="element-swatch sw-cl" aria-hidden="true"></span>Cl</span>
-            <span class="element-key"><span class="element-swatch sw-s" aria-hidden="true"></span>S</span>
-            <span class="element-key"><span class="element-swatch sw-n" aria-hidden="true"></span>N</span>
-            <span class="element-key"><span class="element-swatch sw-o" aria-hidden="true"></span>O</span>
-            <span class="element-key"><span class="element-swatch sw-c" aria-hidden="true"></span>C</span>
+        <div class="structures" id="structures-grid"></div>
+        <div class="structures-foot">
+          <div class="legend" aria-label="Element color key">
+            <span><i style="background:#cbd5e1"></i>Pb</span><span><i style="background:#e5945c"></i>Cu</span><span><i style="background:#c084fc"></i>I</span><span><i style="background:#f87171"></i>Br</span><span><i style="background:#4ade80"></i>Cl</span><span><i style="background:#facc15"></i>S</span><span><i style="background:#60a5fa"></i>N</span><span><i style="background:#fb7185"></i>O</span><span><i style="background:#94a3b8"></i>C</span>
           </div>
           <span>Double-click any crystal canvas to reset orientation.</span>
         </div>
       </div>
     </section>
 
-    <!-- Presentations, Honors & Technical Background -->
-    <section id="honors" class="section">
-      <div class="container">
+    <!-- News -->
+    <section class="section section--alt" id="news" aria-labelledby="news-title">
+      <div class="wrap">
         <div class="section-head">
-          <h2>Presentations &amp; Honors</h2>
-          <div class="section-head__right">
-            <p class="section-lead">Conference talks, national scholarships, experimental capabilities, and campus mentorship.</p>
+          <h2 class="section-title" id="news-title">News &amp; Milestones</h2>
+          <div class="section-head__aside">
+            <p class="section-lead">Chronological record of publications, research appointments, conference talks, and honors.</p>
+            <div class="filters" role="group" aria-label="Filter news">
+              <button type="button" data-filter="all" aria-pressed="true">All</button>
+              <button type="button" data-filter="Research" aria-pressed="false">Research</button>
+              <button type="button" data-filter="Paper" aria-pressed="false">Paper</button>
+              <button type="button" data-filter="Talk" aria-pressed="false">Talk</button>
+              <button type="button" data-filter="Award" aria-pressed="false">Awards</button>
+            </div>
           </div>
         </div>
+        <ol class="news" id="news-list">
+          <li class="news-item" data-cat="Research">
+            <span class="news-date">2026.11</span>
+            <span class="news-cat"><span>Research</span></span>
+            <p class="news-text">Joined <a href='https://scholar.google.com/citations?user=dC4j6AMAAAAJ&hl=en' target='_blank' rel='noopener noreferrer'>Prof. Haotian Wang</a>&rsquo;s group at Tongji University as an Undergraduate Researcher.</p>
+          </li>
+          <li class="news-item" data-cat="Talk">
+            <span class="news-date">2026.11</span>
+            <span class="news-cat"><span>Talk</span></span>
+            <p class="news-text">Delivered oral and poster presentation on heterobimetallic Pb&ndash;Cu chalcohalide frameworks at the Undergraduate Academic Exchange Forum, Fudan University.</p>
+            <div class="news-photos"><button type="button" data-lightbox="assets/images/talks/fudan-talk-podium.jpg" data-lb-tag="Fudan University, Nov. 2026" data-lb-title="Undergraduate Academic Exchange Forum" data-lb-caption="Oral presentation at the Undergraduate Academic Exchange Forum, Department of Chemistry, Fudan University (Nov. 2026)." aria-label="Open photo: Undergraduate Academic Exchange Forum"><img src="assets/images/talks/fudan-talk-podium.jpg" alt="Oral presentation at the Undergraduate Academic Exchange Forum, Department of Chemistry, Fudan University (Nov. 2026)." loading="lazy"></button><button type="button" data-lightbox="assets/images/talks/fudan-talk-portrait.jpg" data-lb-tag="Fudan University, Nov. 2026" data-lb-title="Presenting hybrid metal halide photocatalysts" data-lb-caption="Presenting “From Coordination Stabilization to Electronic-Structure Engineering in Hybrid Metal Halide Photocatalysts” at Fudan University." aria-label="Open photo: Presenting hybrid metal halide photocatalysts"><img src="assets/images/talks/fudan-talk-portrait.jpg" alt="Presenting “From Coordination Stabilization to Electronic-Structure Engineering in Hybrid Metal Halide Photocatalysts” at Fudan University." loading="lazy"></button><button type="button" data-lightbox="assets/images/talks/fudan-talk-slide.jpg" data-lb-tag="Fudan University, Nov. 2026" data-lb-title="Discussing lead halide MOF photocatalysis" data-lb-caption="Walking through lead halide MOF photocatalysis results during the oral presentation at Fudan University." aria-label="Open photo: Discussing lead halide MOF photocatalysis"><img src="assets/images/talks/fudan-talk-slide.jpg" alt="Walking through lead halide MOF photocatalysis results during the oral presentation at Fudan University." loading="lazy"></button></div>
+          </li>
+          <li class="news-item" data-cat="Research">
+            <span class="news-date">2026.11</span>
+            <span class="news-cat"><span>Research</span></span>
+            <p class="news-text">Completed the Delaney ESOL aqueous-solubility representation &amp; scaffold-generalization study (98 nested-CV protocols).</p>
+          </li>
+          <li class="news-item" data-cat="Paper">
+            <span class="news-date">2026.08</span>
+            <span class="news-cat"><span>Paper</span></span>
+            <p class="news-text">Published second-author paper on fluorenone acceptor&ndash;linker lead-halide MOFs (TMOF-24) with <a href='https://scholar.google.com/citations?user=X4yEtpAAAAAJ&hl=en' target='_blank' rel='noopener noreferrer'>Prof. Honghan Fei</a> in <em>Inorganic Chemistry</em> (2026, 65, 20401&ndash;20410).</p>
+          </li>
+          <li class="news-item" data-cat="Research">
+            <span class="news-date">2026.07</span>
+            <span class="news-cat"><span>Research</span></span>
+            <p class="news-text">Joined <a href='https://scholar.google.com/citations?user=Y91iPNQAAAAJ&hl=en' target='_blank' rel='noopener noreferrer'>Prof. He Yan</a>&rsquo;s group at HKUST as a Summer Research Student (Jul&ndash;Sep 2026) working on <em>ortho</em>-methyl TPE organic photovoltaic acceptors.</p>
+          </li>
+          <li class="news-item" data-cat="Award">
+            <span class="news-date">2025.12</span>
+            <span class="news-cat"><span>Award</span></span>
+            <p class="news-text">Awarded the Social Activity Scholarship at Tongji University.</p>
+          </li>
+          <li class="news-item" data-cat="Award">
+            <span class="news-date">2025.11</span>
+            <span class="news-cat"><span>Award</span></span>
+            <p class="news-text">Won First Prize (1st Place) at the 19th Shanghai Undergraduate Chemistry Experiment &amp; Innovative Design Competition; Third Prize in China Undergraduate Mathematical Contest in Modeling; Third Prize in the &ldquo;Guoyao Cup&rdquo; Chemistry Competition; Tang Zhongying Scholarship; Outstanding Student &amp; Outstanding Student Leader.</p>
+          </li>
+          <li class="news-item" data-cat="Research">
+            <span class="news-date">2025.10</span>
+            <span class="news-cat"><span>Research</span></span>
+            <p class="news-text">Joined <a href='https://scholar.google.com/citations?user=X4yEtpAAAAAJ&hl=en' target='_blank' rel='noopener noreferrer'>Prof. Honghan Fei</a>&rsquo;s group at Tongji University to study coordination-stabilized hybrid metal halides.</p>
+          </li>
+          <li class="news-item" data-cat="Award">
+            <span class="news-date">2025.09</span>
+            <span class="news-cat"><span>Award</span></span>
+            <p class="news-text">Awarded the 2025 National Scholarship (top 0.2%, Ministry of Education of China).</p>
+          </li>
+          <li class="news-item" data-cat="Award">
+            <span class="news-date">2025.06</span>
+            <span class="news-cat"><span>Award</span></span>
+            <p class="news-text">Won First Prize in the Tongji University Physics Competition.</p>
+          </li>
+          <li class="news-item" data-cat="Award">
+            <span class="news-date">2025.05</span>
+            <span class="news-cat"><span>Award</span></span>
+            <p class="news-text">Won Third Prize in the National College Student Innovation Experience Competition.</p>
+          </li>
+          <li class="news-item" data-cat="Award">
+            <span class="news-date">2024.11</span>
+            <span class="news-cat"><span>Award</span></span>
+            <p class="news-text">Awarded the Tang Zhongying Scholarship and Third Prize in the &ldquo;Guoyao Cup&rdquo; Chemistry Competition.</p>
+          </li>
+          <li class="news-item" data-cat="Milestone">
+            <span class="news-date">2024.09</span>
+            <span class="news-cat"><span>Milestone</span></span>
+            <p class="news-text">Matriculated into the Basic Sciences Top Talent Program (Chemistry Honors), School of Chemical Science and Engineering, Tongji University.</p>
+          </li>
+        </ol>
+        <div class="news-more"><button type="button" class="btn btn--sm" id="news-more" aria-controls="news-list">Show all 13 news items</button></div>
+      </div>
+    </section>
 
-        <div class="honors-grid">
+    <!-- Moments -->
+    <section class="section" id="moments" aria-labelledby="moments-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="section-title" id="moments-title">Moments</h2>
+          <p class="section-lead">Laboratory, conference, and campus photographs. Select any image to view it in full.</p>
+        </div>
+        <div class="moments">
+        <button type="button" class="moment m-a" data-lightbox="assets/images/talks/fudan-talk-podium.jpg" data-lb-tag="Fudan University, Nov. 2026" data-lb-title="Undergraduate Academic Exchange Forum" data-lb-caption="Oral presentation at the Undergraduate Academic Exchange Forum, Department of Chemistry, Fudan University (Nov. 2026).">
+          <img src="assets/images/talks/fudan-talk-podium.jpg" alt="Oral presentation at the Undergraduate Academic Exchange Forum, Department of Chemistry, Fudan University (Nov. 2026)." loading="lazy">
+          <span class="moment__label"><span class="moment__tag">Fudan University, Nov. 2026</span><span class="moment__title">Undergraduate Academic Exchange Forum</span></span>
+        </button>
+        <button type="button" class="moment m-b" data-lightbox="assets/images/talks/fudan-talk-portrait.jpg" data-lb-tag="Fudan University, Nov. 2026" data-lb-title="Presenting hybrid metal halide photocatalysts" data-lb-caption="Presenting “From Coordination Stabilization to Electronic-Structure Engineering in Hybrid Metal Halide Photocatalysts” at Fudan University.">
+          <img src="assets/images/talks/fudan-talk-portrait.jpg" alt="Presenting “From Coordination Stabilization to Electronic-Structure Engineering in Hybrid Metal Halide Photocatalysts” at Fudan University." loading="lazy">
+          <span class="moment__label"><span class="moment__tag">Fudan University, Nov. 2026</span><span class="moment__title">Presenting hybrid metal halide photocatalysts</span></span>
+        </button>
+        <button type="button" class="moment m-b" data-lightbox="assets/images/talks/fudan-talk-slide.jpg" data-lb-tag="Fudan University, Nov. 2026" data-lb-title="Discussing lead halide MOF photocatalysis" data-lb-caption="Walking through lead halide MOF photocatalysis results during the oral presentation at Fudan University.">
+          <img src="assets/images/talks/fudan-talk-slide.jpg" alt="Walking through lead halide MOF photocatalysis results during the oral presentation at Fudan University." loading="lazy">
+          <span class="moment__label"><span class="moment__tag">Fudan University, Nov. 2026</span><span class="moment__title">Discussing lead halide MOF photocatalysis</span></span>
+        </button>
+        <button type="button" class="moment m-c" data-lightbox="assets/images/inline/98c577920b5a.jpg" data-lb-tag="Nov. 2026" data-lb-title="World Laureates Forum 2026" data-lb-caption="Attending the 2026 World Laureates Forum in Shanghai.">
+          <img src="assets/images/inline/98c577920b5a.jpg" alt="Attending the 2026 World Laureates Forum in Shanghai." loading="lazy">
+          <span class="moment__label"><span class="moment__tag">Nov. 2026</span><span class="moment__title">World Laureates Forum 2026</span></span>
+        </button>
+        <button type="button" class="moment m-c" data-lightbox="assets/images/inline/ebd97ccc74fa.jpg" data-lb-tag="Sep. 2025" data-lb-title="National Scholarship Ceremony" data-lb-caption="Representing 2025 National Scholarship recipients (top 0.2%) at Tongji University.">
+          <img src="assets/images/inline/ebd97ccc74fa.jpg" alt="Representing 2025 National Scholarship recipients (top 0.2%) at Tongji University." loading="lazy">
+          <span class="moment__label"><span class="moment__tag">Sep. 2025</span><span class="moment__title">National Scholarship Ceremony</span></span>
+        </button>
+        <button type="button" class="moment m-c" data-lightbox="assets/images/inline/304ea6ef7d78.jpg" data-lb-tag="Nov. 2025" data-lb-title="Shanghai Chem. Experiment Competition" data-lb-caption="First Prize (1st Place) at the 19th Shanghai Undergraduate Chemistry Experiment &amp; Innovative Design Competition.">
+          <img src="assets/images/inline/304ea6ef7d78.jpg" alt="First Prize (1st Place) at the 19th Shanghai Undergraduate Chemistry Experiment &amp; Innovative Design Competition." loading="lazy">
+          <span class="moment__label"><span class="moment__tag">Nov. 2025</span><span class="moment__title">Shanghai Chem. Experiment Competition</span></span>
+        </button>
+        <button type="button" class="moment m-d" data-lightbox="assets/images/inline/c717e8a8ac8a.jpg" data-lb-tag="HKUST Summer 2026" data-lb-title="Organic Synthesis on the Schlenk Line" data-lb-caption="Multistep synthesis and purification of ortho-methyl TPE non-fullerene acceptors in Prof. He Yan&#x27;s lab at HKUST.">
+          <img src="assets/images/inline/c717e8a8ac8a.jpg" alt="Multistep synthesis and purification of ortho-methyl TPE non-fullerene acceptors in Prof. He Yan&#x27;s lab at HKUST." loading="lazy">
+          <span class="moment__label"><span class="moment__tag">HKUST Summer 2026</span><span class="moment__title">Organic Synthesis on the Schlenk Line</span></span>
+        </button>
+        <button type="button" class="moment m-b" data-lightbox="assets/images/inline/505587366dba.jpg" data-lb-tag="HKUST 2026" data-lb-title="With Prof. He Yan&#x27;s Group" data-lb-caption="Summer research group photo with Prof. He Yan and colleagues at the Hong Kong University of Science and Technology.">
+          <img src="assets/images/inline/505587366dba.jpg" alt="Summer research group photo with Prof. He Yan and colleagues at the Hong Kong University of Science and Technology." loading="lazy">
+          <span class="moment__label"><span class="moment__tag">HKUST 2026</span><span class="moment__title">With Prof. He Yan&#x27;s Group</span></span>
+        </button>
+        <button type="button" class="moment m-b m-poster" data-lightbox="assets/images/inline/290c52e68898.jpg" data-lb-tag="Fudan Chem. Forum" data-lb-title="Fudan Forum Poster (Full)" data-lb-caption="Original poster presented at the Undergraduate Sci-Mix Forum, Department of Chemistry, Fudan University (Nov. 2026).">
+          <img src="assets/images/inline/290c52e68898.jpg" alt="Original poster presented at the Undergraduate Sci-Mix Forum, Department of Chemistry, Fudan University (Nov. 2026)." loading="lazy">
+          <span class="moment__label"><span class="moment__tag">Fudan Chem. Forum</span><span class="moment__title">Fudan Forum Poster (Full)</span></span>
+        </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Presentations & Honors -->
+    <section class="section section--alt" id="honors" aria-labelledby="honors-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="section-title" id="honors-title">Presentations &amp; Honors</h2>
+          <p class="section-lead">Conference talks, national scholarships, experimental capabilities, and campus mentorship.</p>
+        </div>
+        <div class="honors">
           <div>
-            <div class="keyframe presentation-sheet">
-              <h3 class="presentation-title">From Coordination Stabilization to Electronic-Structure Engineering in Hybrid Metal Halide Photocatalysts</h3>
-              <p class="presentation-meta">
-                Oral and poster presentation, Undergraduate Academic Exchange Forum, Department of Chemistry, Fudan University, Nov. 2026.
-              </p>
-              <div class="presentation-actions">
-                <button id="open-poster-btn" type="button" class="btn btn--compact">View full poster</button>
+            <article class="talk">
+              <h3 class="talk__title">From Coordination Stabilization to Electronic-Structure Engineering in Hybrid Metal Halide Photocatalysts</h3>
+              <p class="talk__meta">Oral and poster presentation, Undergraduate Academic Exchange Forum, Department of Chemistry, Fudan University, Nov. 2026.</p>
+              <div class="talk__actions">
+                <button type="button" class="btn btn--sm" data-open="poster-dialog">View full poster</button>
+                <a class="btn btn--sm" href="#moments">Photos</a>
               </div>
-            </div>
-
+            </article>
             <h3 class="subhead">Selected Honors</h3>
-            <table class="bp-table">
-              <thead>
-                <tr>
-                  <th>Honor and Distinction</th>
-                  <th class="num-col">Date</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>National Scholarship</strong> (top 0.2%), Ministry of Education</td>
-                  <td class="num-col">2025.09</td>
-                </tr>
-                <tr>
-                  <td><strong>First Prize, 1st Place</strong>, 19th Shanghai Chem. Experiment &amp; Innovative Design Competition</td>
-                  <td class="num-col">2025.11</td>
-                </tr>
-                <tr>
-                  <td><strong>Tang Zhongying Scholarship</strong> (20 / 5,000), Tongji University</td>
-                  <td class="num-col">2024&ndash;25</td>
-                </tr>
-                <tr>
-                  <td><strong>First Prize</strong>, Tongji University Physics Competition</td>
-                  <td class="num-col">2025.06</td>
-                </tr>
-                <tr>
-                  <td><strong>Third Prize</strong>, China Undergraduate Mathematical Contest in Modeling</td>
-                  <td class="num-col">2025.11</td>
-                </tr>
-                <tr>
-                  <td><strong>Gold Award</strong>, China International College Students&rsquo; Innovation Competition (Tongji)</td>
-                  <td class="num-col">2026</td>
-                </tr>
-              </tbody>
-            </table>
+            <ul class="honor-list">
+              <li><span><strong>National Scholarship</strong> (top 0.2%), Ministry of Education</span><span class="num">2025.09</span></li>
+              <li><span><strong>First Prize, 1st Place</strong>, 19th Shanghai Chem. Experiment &amp; Innovative Design Competition</span><span class="num">2025.11</span></li>
+              <li><span><strong>Tang Zhongying Scholarship</strong> (20 / 5,000), Tongji University</span><span class="num">2024&ndash;25</span></li>
+              <li><span><strong>First Prize</strong>, Tongji University Physics Competition</span><span class="num">2025.06</span></li>
+              <li><span><strong>Third Prize</strong>, China Undergraduate Mathematical Contest in Modeling</span><span class="num">2025.11</span></li>
+              <li><span><strong>Gold Award</strong>, China International College Students&rsquo; Innovation Competition (Tongji)</span><span class="num">2026</span></li>
+            </ul>
           </div>
-
           <div>
             <h3 class="subhead">Technical Background</h3>
-            <dl class="tech-dl">
-              <div class="tech-row">
-                <dt>Synthesis</dt>
-                <dd>Schlenk-line and inert-atmosphere techniques; solvothermal and multistep organic synthesis; column chromatography; single-crystal growth.</dd>
-              </div>
-              <div class="tech-row">
-                <dt>Characterization</dt>
-                <dd>Single-crystal XRD (collection, solution, and refinement in Olex2/SHELX), PXRD, NMR, UV&ndash;vis and diffuse reflectance, SEM&ndash;EDS, enzyme-mimetic kinetics.</dd>
-              </div>
-              <div class="tech-row">
-                <dt>Computation &amp; Data</dt>
-                <dd>Quantum ESPRESSO (band structures, DOS/PDOS); Python scientific and ML workflows (RDKit, scikit-learn, PyTorch, pandas, NumPy, SciPy); OriginPro, Mercury, ChemDraw, LaTeX.</dd>
-              </div>
-              <div class="tech-row">
-                <dt>Academic Community &amp; Service</dt>
-                <dd>Peer Mentor at Qidi College supporting junior undergraduates in academic planning and early research onboarding, and Class President of the Chemistry Honors Cohort organizing interdisciplinary student seminars (~200 hours of science outreach and campus service).</dd>
-              </div>
+            <dl class="skills">
+              <div><dt>Synthesis</dt><dd>Schlenk-line and inert-atmosphere techniques; solvothermal and multistep organic synthesis; column chromatography; single-crystal growth.</dd></div>
+              <div><dt>Characterization</dt><dd>Single-crystal XRD (collection, solution, and refinement in Olex2/SHELX), PXRD, NMR, UV&ndash;vis and diffuse reflectance, SEM&ndash;EDS, enzyme-mimetic kinetics.</dd></div>
+              <div><dt>Computation &amp; Data</dt><dd>Quantum ESPRESSO (band structures, DOS/PDOS); Python scientific and ML workflows (RDKit, scikit-learn, PyTorch, pandas, NumPy, SciPy); OriginPro, Mercury, ChemDraw, LaTeX.</dd></div>
+              <div><dt>Academic Community &amp; Service</dt><dd>Peer Mentor at Qidi College supporting junior undergraduates in academic planning and early research onboarding, and Class President of the Chemistry Honors Cohort organizing interdisciplinary student seminars (~200 hours of science outreach and campus service).</dd></div>
             </dl>
           </div>
         </div>
       </div>
     </section>
-
-    <!-- Colophon Footer -->
-    <footer id="contact" class="site-footer">
-      <div class="container colophon-grid">
-        <div class="colophon-primary">
-          <a href="mailto:threek@tongji.edu.cn" class="colophon-email">threek@tongji.edu.cn</a>
-          <span>School of Chemical Science and Engineering, Tongji University, Shanghai</span>
-        </div>
-        <div class="num">Last updated Nov. 2026</div>
-      </div>
-    </footer>
   </main>
 
-  <!-- ==================== DEDICATED NEWS VIEW ==================== -->
-  <section id="news-view" class="hidden news-view">
-    <div class="container">
-      <div class="section-head">
-        <div>
-          <h1>News &amp; Milestones</h1>
-        </div>
-        <div class="section-head__right">
-          <p class="section-lead">Chronological record of publications, research appointments, conference talks, and honors.</p>
-          <button id="back-to-home-btn" type="button" class="btn btn--compact">Back to home</button>
-        </div>
+  <!-- Contact -->
+  <footer class="contact" id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <h2 class="sr-only" id="contact-title">Contact</h2>
+      <p class="contact__lead">School of Chemical Science and Engineering, Tongji University, Shanghai</p>
+      <a class="contact__mail" href="mailto:threek@tongji.edu.cn">threek@tongji.edu.cn</a>
+      <div class="contact__row">
+        <span class="num">Last updated Nov. 2026</span>
+        <a href="#top" class="link">Back to top</a>
       </div>
-
-      <div id="news-filter-bar" class="news-filter-bar" role="group" aria-label="Filter news by category">
-        <button type="button" class="pill-btn active" data-news-cat="all">All</button>
-        <button type="button" class="pill-btn" data-news-cat="Research">Research</button>
-        <button type="button" class="pill-btn" data-news-cat="Paper">Paper</button>
-        <button type="button" class="pill-btn" data-news-cat="Talk">Talk</button>
-        <button type="button" class="pill-btn" data-news-cat="Award">Awards</button>
-      </div>
-
-      <div id="full-news-list" class="full-news-list"></div>
     </div>
-  </section>
+  </footer>
 
-  <!-- BibTeX Citation Modal -->
-  <div id="cite-modal" class="hidden modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="cite-modal-title">
-    <div class="modal-panel">
-      <div class="modal-head">
-        <h3 id="cite-modal-title">BibTeX Citation</h3>
-        <button id="close-cite-btn" type="button" aria-label="Close citation dialog" class="modal-close">&times;</button>
-      </div>
-      <pre id="bibtex-content" class="bibtex-pre">@article{li2026fluorenone,
+  <!-- Dialogs -->
+  <dialog id="lightbox-dialog" aria-labelledby="lb-title">
+    <div class="dlg__head">
+      <div><p class="dlg__sub" id="lb-tag"></p><h2 class="dlg__title" id="lb-title"></h2></div>
+      <button type="button" class="icon-btn" data-close aria-label="Close"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m3.5 3.5 9 9M12.5 3.5l-9 9"/></svg></button>
+    </div>
+    <div class="dlg__body">
+      <img class="lightbox__img" id="lb-img" src="data:," alt="">
+      <p class="lightbox__cap" id="lb-caption"></p>
+    </div>
+  </dialog>
+
+  <dialog id="cite-dialog" class="dlg--narrow" aria-labelledby="cite-title">
+    <div class="dlg__head">
+      <h2 class="dlg__title" id="cite-title">BibTeX Citation</h2>
+      <button type="button" class="icon-btn" data-close aria-label="Close citation dialog"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m3.5 3.5 9 9M12.5 3.5l-9 9"/></svg></button>
+    </div>
+    <div class="dlg__body">
+<pre class="bibtex" id="bibtex-content">@article{li2026fluorenone,
   title   = {Fluorenone Acceptor--Linker Engineering of Lead Halide MOFs for Aerobic Photocatalytic Oxidative Coupling},
   author  = {Li, Dongyang and Kang, Junkai and Meng, Fanyu and Dan, Wenyan and Fei, Honghan},
   journal = {Inorganic Chemistry},
@@ -2131,740 +536,34 @@
   pages   = {20401--20410},
   doi     = {10.1021/acs.inorgchem.6c02797}
 }</pre>
-      <div class="modal-foot">
-        <button id="copy-bibtex-btn" type="button" class="btn btn--primary btn--compact">Copy BibTeX</button>
-      </div>
     </div>
-  </div>
+    <div class="dlg__foot"><button type="button" class="btn btn--sm btn--solid" data-copy-from="bibtex-content" data-copy-label="BibTeX copied">Copy BibTeX</button></div>
+  </dialog>
 
-  <!-- Photo / Figure Lightbox Modal -->
-  <div id="lightbox-modal" class="hidden modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
-    <div class="modal-panel modal-panel--wide">
-      <div class="modal-head">
-        <div>
-          <h3 id="lightbox-title"></h3>
-          <p id="lightbox-tag" class="presentation-meta"></p>
-        </div>
-        <button id="close-lightbox-btn" type="button" aria-label="Close preview" class="modal-close">&times;</button>
-      </div>
-      <div class="lightbox-stage">
-        <img id="lightbox-img" src="" alt="" />
-      </div>
-      <p id="lightbox-caption" class="lightbox-caption"></p>
+  <dialog id="poster-dialog" aria-labelledby="poster-title">
+    <div class="dlg__head">
+      <div><h2 class="dlg__title" id="poster-title">Original Conference Poster</h2><p class="dlg__sub">Fudan University Undergraduate Sci-Mix Forum, Nov. 2026</p></div>
+      <button type="button" class="icon-btn" data-close aria-label="Close poster viewer"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m3.5 3.5 9 9M12.5 3.5l-9 9"/></svg></button>
     </div>
-  </div>
+    <div class="dlg__body"><img class="poster-img" src="assets/images/inline/290c52e68898.jpg" alt="Fudan University Chemistry Exchange Forum Poster by Junkai Kang" loading="lazy"></div>
+  </dialog>
 
-  <!-- Fullscreen 3D Structure Modal -->
-  <div id="structure-modal" class="hidden modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-struct-title">
-    <div class="modal-panel modal-panel--wide modal-panel--tall">
-      <div class="modal-head">
-        <div>
-          <h3 id="modal-struct-title"></h3>
-          <p id="modal-struct-sub" class="crystal-plate__sub"></p>
-        </div>
-        <div class="crystal-plate__tools">
-          <div id="modal-halide-switcher" class="halide-strip"></div>
-          <button id="close-struct-modal" type="button" aria-label="Close 3D viewer" class="modal-close">&times;</button>
-        </div>
-      </div>
-      <div class="modal-canvas-wrap">
-        <canvas id="modal-struct-canvas" class="crystal-canvas" aria-label="Interactive 3D crystal structure"></canvas>
-      </div>
-      <div id="modal-struct-controls" class="controls-bar"></div>
+  <dialog id="struct-dialog" class="struct-dlg" aria-labelledby="struct-dlg-title">
+    <div class="dlg__head">
+      <div><h2 class="dlg__title" id="struct-dlg-title"></h2><p class="crystal__sub" id="struct-dlg-sub"></p></div>
+      <div class="crystal__tools"><div class="ctrl-group" id="struct-dlg-halides"></div><button type="button" class="icon-btn" data-close aria-label="Close 3D viewer"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m3.5 3.5 9 9M12.5 3.5l-9 9"/></svg></button></div>
     </div>
-  </div>
-
-  <!-- Full Original Poster Modal -->
-  <div id="poster-modal" class="hidden modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="poster-modal-title">
-    <div class="modal-panel modal-panel--wide">
-      <div class="modal-head">
-        <div>
-          <h3 id="poster-modal-title">Original Conference Poster</h3>
-          <p class="presentation-meta">Fudan University Undergraduate Sci-Mix Forum, Nov. 2026</p>
-        </div>
-        <button id="close-poster-btn" type="button" aria-label="Close poster viewer" class="modal-close">&times;</button>
-      </div>
-      <div class="poster-scroll">
-        <img src="assets/images/inline/290c52e68898.jpg" alt="Fudan University Chemistry Exchange Forum Poster by Junkai Kang" />
-      </div>
+    <div class="dlg__body">
+      <div class="crystal__view"><canvas id="struct-dlg-canvas" aria-label="Interactive 3D crystal structure"></canvas></div>
+      <div class="crystal__controls" id="struct-dlg-controls"></div>
     </div>
-  </div>
+  </dialog>
 
-  <!-- Toast -->
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script>
-    const STRUCTURE_SERIES = [{"id": "pbcu", "title": "PbCu(mna)X", "tag": "P−1, Z=2", "badge": "32 atoms/cell", "packing": [3, 1, 1], "packingLabel": "3×1×1", "hasH": true, "caption": "HSAB orthogonal Pb–Cu framework. Switch I ↔ Br at a fixed angle (Cu···Cu 2.692 vs. 2.684 Å).", "defaultVariant": "I", "variants": {"I": {"label": "I", "subtitle": "PbCu(mna)I, V = 458.4 Å³", "cell": [[3.9768, 0.0, 0.0], [0.1074, 10.6816, 0.0], [1.2412, 4.1467, 10.7913]], "atoms": [["Pb", 0.3038, 0.3522, 0.1694], ["Pb", 0.6962, 0.6478, 0.8306], ["I", 0.7905, 0.1568, 0.3575], ["I", 0.2095, 0.8432, 0.6425], ["Cu", 0.6451, 0.4041, 0.4633], ["Cu", 0.3549, 0.5959, 0.5367], ["S", 0.1895, 0.4681, 0.3594], ["S", 0.8105, 0.5319, 0.6406], ["O", 0.878, 0.5435, 0.1182], ["O", 0.122, 0.4565, 0.8818], ["O", 0.047, 0.7275, 0.9673], ["O", 0.953, 0.2725, 0.0327], ["N", 0.677, 0.2901, 0.643], ["N", 0.323, 0.7099, 0.357], ["C", 0.016, 0.656, 0.08], ["C", 0.984, 0.344, 0.92], ["C", 0.145, 0.7151, 0.1649], ["C", 0.855, 0.2849, 0.8351], ["C", 0.215, 0.853, 0.118], ["C", 0.785, 0.147, 0.882], ["H", 0.1939, 0.9014, 0.0355], ["H", 0.8061, 0.0986, 0.9645], ["C", 0.314, 0.92, 0.192], ["C", 0.686, 0.08, 0.808], ["H", 0.3515, 0.0124, 0.1613], ["H", 0.6485, 0.9876, 0.8387], ["C", 0.78, 0.3576, 0.7127], ["C", 0.22, 0.6424, 0.2873], ["C", 0.644, 0.157, 0.687], ["C", 0.356, 0.843, 0.313], ["H", 0.5905, 0.114, 0.6343], ["H", 0.4095, 0.886, 0.3657]]}, "Br": {"label": "Br", "subtitle": "PbCu(mna)Br, V = 441.9 Å³", "cell": [[3.8961, 0.0, 0.0], [-0.2775, 10.4785, 0.0], [-1.1117, -4.0661, 10.8234]], "atoms": [["Pb", 0.2218, 0.6529, 0.6715], ["Pb", 0.7782, 0.3471, 0.3285], ["Br", 0.7381, 0.8291, 0.8485], ["Br", 0.2619, 0.1709, 0.1515], ["Cu", 0.8573, 0.5963, 0.9628], ["Cu", 0.1427, 0.4037, 0.0372], ["S", 0.6912, 0.4708, 0.1437], ["S", 0.3088, 0.5292, 0.8563], ["O", 0.378, 0.5472, 0.3867], ["O", 0.622, 0.4528, 0.6133], ["O", 0.611, 0.7337, 0.5379], ["O", 0.389, 0.2663, 0.4621], ["C", 0.541, 0.6637, 0.4267], ["C", 0.459, 0.3363, 0.5733], ["N", 0.826, 0.715, 0.1372], ["N", 0.174, 0.285, 0.8628], ["C", 0.671, 0.7214, 0.3352], ["C", 0.329, 0.2786, 0.6648], ["C", 0.734, 0.653, 0.2131], ["C", 0.266, 0.347, 0.7869], ["C", 0.734, 0.8668, 0.3779], ["C", 0.266, 0.1332, 0.6221], ["H", 0.7045, 0.9177, 0.4593], ["H", 0.2955, 0.0823, 0.5407], ["C", 0.871, 0.8504, 0.1812], ["C", 0.129, 0.1496, 0.8188], ["H", 0.9293, 0.8938, 0.1276], ["H", 0.0707, 0.1062, 0.8724], ["C", 0.834, 0.9318, 0.304], ["C", 0.166, 0.0682, 0.696], ["H", 0.8762, 0.0259, 0.3326], ["H", 0.1238, 0.9741, 0.6674]]}}}, {"id": "cusx", "title": "Cu–S–X Hybrids", "tag": "P2₁/n, Z=4", "badge": "72 atoms/cell", "packing": [2, 1, 1], "packingLabel": "2×1×1", "hasH": false, "caption": "Lead-free Cu₃-thiolate halide series. Toggle I / Br / Cl as cell volume spans 1,499 → 1,323 Å³.", "defaultVariant": "I", "variants": {"I": {"label": "I", "subtitle": "CuSI, V = 1498.9 Å³", "cell": [[9.4517, 0.0, 0.0], [0.0, 9.9623, 0.0], [0.0, 0.0, 15.918]], "atoms": [["I", 0.4921, 0.7863, 0.3336], ["I", 0.0079, 0.2864, 0.1664], ["I", 0.5079, 0.2137, 0.6664], ["I", 0.9921, 0.7136, 0.8336], ["Cu", 0.4528, 0.5488, 0.4006], ["Cu", 0.0472, 0.0488, 0.0994], ["Cu", 0.5472, 0.4512, 0.5995], ["Cu", 0.9528, 0.9512, 0.9005], ["Cu", 0.2792, 0.3556, 0.1578], ["Cu", 0.2208, 0.8556, 0.3422], ["Cu", 0.7208, 0.6444, 0.8422], ["Cu", 0.7792, 0.1444, 0.6578], ["Cu", 0.2298, 0.5949, 0.2983], ["Cu", 0.2702, 0.0949, 0.2017], ["Cu", 0.7702, 0.4051, 0.7017], ["Cu", 0.7298, 0.9051, 0.7983], ["S", 0.1404, 0.8943, 0.2028], ["S", 0.3596, 0.3943, 0.2973], ["S", 0.8596, 0.1057, 0.7973], ["S", 0.6404, 0.6057, 0.7027], ["S", 0.0964, 0.6796, 0.4023], ["S", 0.4036, 0.1796, 0.0977], ["S", 0.9036, 0.3204, 0.5977], ["S", 0.5964, 0.8204, 0.9023], ["S", 0.1074, 0.6349, 0.5898], ["S", 0.3926, 0.1349, 0.9102], ["S", 0.8926, 0.3651, 0.4102], ["S", 0.6074, 0.8651, 0.0898], ["S", 0.224, 0.7648, 0.0362], ["S", 0.276, 0.2648, 0.4638], ["S", 0.776, 0.2352, 0.9638], ["S", 0.724, 0.7352, 0.5362], ["N", 0.3157, 0.5751, 0.4956], ["N", 0.1843, 0.0751, 0.0044], ["N", 0.6843, 0.4249, 0.5044], ["N", 0.8157, 0.9249, 0.9956], ["N", 0.2322, 0.643, 0.1762], ["N", 0.2678, 0.143, 0.3238], ["N", 0.7678, 0.357, 0.8238], ["N", 0.7322, 0.857, 0.6762], ["N", 0.353, 0.535, 0.5768], ["N", 0.147, 0.035, 0.9232], ["N", 0.647, 0.465, 0.4232], ["N", 0.853, 0.965, 0.0768], ["N", 0.2698, 0.5492, 0.1154], ["N", 0.2302, 0.0492, 0.3846], ["N", 0.7302, 0.4508, 0.8846], ["N", 0.7698, 0.9508, 0.6154], ["C", 0.202, 0.761, 0.1438], ["C", 0.298, 0.261, 0.3562], ["C", 0.798, 0.239, 0.8562], ["C", 0.702, 0.739, 0.6438], ["C", 0.2576, 0.5591, 0.6322], ["C", 0.2424, 0.0591, 0.8678], ["C", 0.7424, 0.4409, 0.3678], ["C", 0.7576, 0.9409, 0.1322], ["C", 0.1866, 0.6274, 0.492], ["C", 0.3134, 0.1274, 0.008], ["C", 0.8134, 0.3726, 0.508], ["C", 0.6866, 0.8726, 0.992], ["C", 0.2717, 0.5967, 0.0397], ["C", 0.2283, 0.0967, 0.4603], ["C", 0.7283, 0.4033, 0.9603], ["C", 0.7717, 0.9033, 0.5397], ["C", 0.3062, 0.5181, 0.963], ["C", 0.1938, 0.0181, 0.537], ["C", 0.6938, 0.4819, 0.037], ["C", 0.8062, 0.9819, 0.463], ["C", 0.2693, 0.5196, 0.7229], ["C", 0.2307, 0.0196, 0.7771], ["C", 0.7307, 0.4804, 0.2771], ["C", 0.7693, 0.9804, 0.2229]]}, "Br": {"label": "Br", "subtitle": "CuSBr, V = 1394.5 Å³", "cell": [[8.759, 0.0, 0.0], [0.0, 10.059, 0.0], [-0.3896, 0.0, 15.8272]], "atoms": [["Br", 0.5043, 0.2331, 0.332], ["Br", 0.9957, 0.733, 0.168], ["Br", 0.4957, 0.767, 0.668], ["Br", 0.0043, 0.267, 0.832], ["Cu", 0.547, 0.4504, 0.4002], ["Cu", 0.953, 0.9504, 0.0998], ["Cu", 0.453, 0.5496, 0.5998], ["Cu", 0.047, 0.0496, 0.9002], ["Cu", 0.729, 0.6425, 0.1577], ["Cu", 0.771, 0.1425, 0.3423], ["Cu", 0.271, 0.3575, 0.8423], ["Cu", 0.229, 0.8575, 0.6577], ["Cu", 0.7821, 0.4023, 0.3006], ["Cu", 0.7179, 0.9023, 0.1994], ["Cu", 0.2179, 0.5977, 0.6994], ["Cu", 0.2821, 0.0977, 0.8006], ["S", 0.9217, 0.3075, 0.4055], ["S", 0.5783, 0.8075, 0.0945], ["S", 0.0783, 0.6925, 0.5945], ["S", 0.4217, 0.1925, 0.9055], ["S", 0.8597, 0.1015, 0.2056], ["S", 0.6403, 0.6015, 0.2944], ["S", 0.1403, 0.8985, 0.7944], ["S", 0.3597, 0.3985, 0.7056], ["S", 0.9215, 0.3581, 0.5939], ["S", 0.5785, 0.8581, 0.9061], ["S", 0.0785, 0.6419, 0.4061], ["S", 0.4215, 0.1419, 0.0939], ["S", 0.8086, 0.2403, 0.0366], ["S", 0.6914, 0.7403, 0.4634], ["S", 0.1914, 0.7597, 0.9634], ["S", 0.3086, 0.2597, 0.5366], ["N", 0.6589, 0.4678, 0.5781], ["N", 0.8411, 0.9678, 0.9219], ["N", 0.3411, 0.5322, 0.4219], ["N", 0.1589, 0.0322, 0.0781], ["N", 0.7818, 0.3579, 0.1768], ["N", 0.7182, 0.8579, 0.3232], ["N", 0.2182, 0.6421, 0.8232], ["N", 0.2818, 0.1421, 0.6768], ["N", 0.6969, 0.4225, 0.4962], ["N", 0.8031, 0.9225, 0.0038], ["N", 0.3031, 0.5775, 0.5038], ["N", 0.1969, 0.0775, 0.9962], ["N", 0.7522, 0.4539, 0.1163], ["N", 0.7478, 0.9539, 0.3837], ["N", 0.2478, 0.5461, 0.8837], ["N", 0.2522, 0.0461, 0.6163], ["C", 0.8112, 0.2394, 0.1443], ["C", 0.6888, 0.7394, 0.3557], ["C", 0.1888, 0.7606, 0.8557], ["C", 0.3112, 0.2606, 0.6443], ["C", 0.7665, 0.4455, 0.6346], ["C", 0.7335, 0.9455, 0.8654], ["C", 0.2335, 0.5545, 0.3654], ["C", 0.2665, 0.0545, 0.1346], ["C", 0.7627, 0.4912, 0.7213], ["C", 0.7373, 0.9912, 0.7787], ["C", 0.2373, 0.5088, 0.2787], ["C", 0.2627, 0.0088, 0.2213], ["C", 0.759, 0.4117, 0.0365], ["C", 0.741, 0.9117, 0.4635], ["C", 0.241, 0.5883, 0.9635], ["C", 0.259, 0.0883, 0.5365], ["C", 0.831, 0.3669, 0.4948], ["C", 0.669, 0.8669, 0.0052], ["C", 0.169, 0.6331, 0.5052], ["C", 0.331, 0.1331, 0.9948], ["C", 0.74, 0.4914, 0.9604], ["C", 0.76, 0.9914, 0.5396], ["C", 0.26, 0.5086, 0.0396], ["C", 0.24, 0.0086, 0.4604]]}, "Cl": {"label": "Cl", "subtitle": "CuSCl, V = 1322.8 Å³", "cell": [[8.4188, 0.0, 0.0], [0.0, 10.0131, 0.0], [-0.6643, 0.0, 15.692]], "atoms": [["Cu", 0.548, 0.4472, 0.3992], ["Cu", 0.952, 0.9472, 0.1008], ["Cu", 0.452, 0.5528, 0.6008], ["Cu", 0.048, 0.0528, 0.8992], ["Cu", 0.7917, 0.4029, 0.3023], ["Cu", 0.7083, 0.9029, 0.1977], ["Cu", 0.2083, 0.5971, 0.6977], ["Cu", 0.2917, 0.0971, 0.8023], ["Cu", 0.7398, 0.6449, 0.1574], ["Cu", 0.7602, 0.1449, 0.3426], ["Cu", 0.2602, 0.3551, 0.8426], ["Cu", 0.2398, 0.8551, 0.6574], ["Cl", 0.5038, 0.2409, 0.3326], ["Cl", 0.9962, 0.7409, 0.1674], ["Cl", 0.4962, 0.7591, 0.6674], ["Cl", 0.0038, 0.2591, 0.8326], ["S", 0.9306, 0.3, 0.409], ["S", 0.5694, 0.8, 0.091], ["S", 0.0694, 0.7, 0.591], ["S", 0.4306, 0.2, 0.909], ["S", 0.8598, 0.0991, 0.2079], ["S", 0.6402, 0.5991, 0.2921], ["S", 0.1402, 0.9009, 0.7921], ["S", 0.3598, 0.4009, 0.7079], ["S", 0.8227, 0.2403, 0.0361], ["S", 0.6773, 0.7403, 0.4639], ["S", 0.1773, 0.7597, 0.9639], ["S", 0.3227, 0.2597, 0.5361], ["S", 0.9329, 0.3522, 0.5991], ["S", 0.5671, 0.8522, 0.9009], ["S", 0.0671, 0.6478, 0.4009], ["S", 0.4329, 0.1478, 0.0991], ["N", 0.7022, 0.4231, 0.4994], ["N", 0.7978, 0.9231, 0.0006], ["N", 0.2978, 0.5769, 0.5006], ["N", 0.2022, 0.0769, 0.9994], ["N", 0.6667, 0.4685, 0.5798], ["N", 0.8333, 0.9685, 0.9202], ["N", 0.3333, 0.5315, 0.4202], ["N", 0.1667, 0.0315, 0.0798], ["N", 0.7933, 0.3579, 0.1782], ["N", 0.7067, 0.8579, 0.3218], ["N", 0.2067, 0.6421, 0.8218], ["N", 0.2933, 0.1421, 0.6782], ["N", 0.7708, 0.4554, 0.1157], ["N", 0.7292, 0.9554, 0.3843], ["N", 0.2292, 0.5446, 0.8843], ["N", 0.2708, 0.0446, 0.6157], ["C", 0.8398, 0.3611, 0.4984], ["C", 0.6602, 0.8611, 0.0016], ["C", 0.1602, 0.6389, 0.5016], ["C", 0.3398, 0.1389, 0.9984], ["C", 0.8208, 0.2388, 0.146], ["C", 0.6792, 0.7388, 0.354], ["C", 0.1792, 0.7612, 0.854], ["C", 0.3208, 0.2612, 0.646], ["C", 0.7756, 0.4417, 0.6382], ["C", 0.7244, 0.9417, 0.8618], ["C", 0.2244, 0.5583, 0.3618], ["C", 0.2756, 0.0583, 0.1382], ["C", 0.772, 0.487, 0.7293], ["C", 0.728, 0.987, 0.7707], ["C", 0.228, 0.513, 0.2707], ["C", 0.272, 0.013, 0.2293], ["C", 0.7819, 0.4089, 0.0387], ["C", 0.7181, 0.9089, 0.4613], ["C", 0.2181, 0.5911, 0.9613], ["C", 0.2819, 0.0911, 0.5387], ["C", 0.7611, 0.4934, 0.9605], ["C", 0.7389, 0.9934, 0.5395], ["C", 0.2389, 0.5066, 0.0395], ["C", 0.2611, 0.0066, 0.4605]]}}}, {"id": "tzpy", "title": "TzPy–PbX₂", "tag": "P2/c, Z=2", "badge": "62 atoms/cell", "packing": [1, 3, 1], "packingLabel": "1×3×1", "hasH": true, "caption": "Isostructural Cl / Br / I series with 1D edge-sharing [PbX₂]n chains along b, removing the 4,4′-bpy topology jump.", "defaultVariant": "I", "variants": {"I": {"label": "I", "subtitle": "TzPy–PbI₂, V = 935.1 Å³", "cell": [[13.6966, 0.0, 0.0], [0.0, 4.4036, 0.0], [-4.0721, 0.0, 15.5033]], "atoms": [["Pb", 0.0, 0.0059, 0.75], ["Pb", 0.0, 0.9941, 0.25], ["I", 0.915, 0.5227, 0.6061], ["I", 0.0851, 0.5227, 0.8939], ["I", 0.0851, 0.4773, 0.3939], ["I", 0.915, 0.4773, 0.1061], ["S", 0.627, 0.2389, 0.5417], ["S", 0.373, 0.2389, 0.9583], ["S", 0.373, 0.7611, 0.4583], ["S", 0.627, 0.7611, 0.0417], ["C", 0.3194, 0.788, 0.6146], ["C", 0.6806, 0.788, 0.8854], ["C", 0.6806, 0.212, 0.3854], ["C", 0.3194, 0.212, 0.1146], ["N", 0.4713, 0.5115, 0.6023], ["N", 0.5287, 0.5115, 0.8977], ["N", 0.5287, 0.4885, 0.3977], ["N", 0.4713, 0.4885, 0.1023], ["C", 0.3919, 0.679, 0.5676], ["C", 0.6081, 0.679, 0.9324], ["C", 0.6081, 0.321, 0.4324], ["C", 0.3919, 0.321, 0.0676], ["N", 0.1746, 0.9554, 0.7008], ["N", 0.8254, 0.9554, 0.7992], ["N", 0.8254, 0.0446, 0.2992], ["N", 0.1746, 0.0446, 0.2008], ["C", 0.2369, 0.9669, 0.5751], ["C", 0.7631, 0.9669, 0.9249], ["C", 0.7631, 0.0331, 0.4249], ["C", 0.2369, 0.0331, 0.0751], ["H", 0.2294, 0.0344, 0.5189], ["H", 0.7706, 0.0344, 0.9811], ["H", 0.7706, 0.9656, 0.4811], ["H", 0.2294, 0.9656, 0.0189], ["C", 0.1678, 0.043, 0.6185], ["C", 0.8322, 0.043, 0.8815], ["C", 0.8322, 0.957, 0.3815], ["C", 0.1678, 0.957, 0.1185], ["H", 0.1129, 0.1606, 0.5905], ["H", 0.8871, 0.1606, 0.9095], ["H", 0.8871, 0.8394, 0.4095], ["H", 0.1129, 0.8394, 0.0905], ["C", 0.3286, 0.699, 0.6986], ["C", 0.6714, 0.699, 0.8014], ["C", 0.6714, 0.301, 0.3014], ["C", 0.3286, 0.301, 0.1986], ["H", 0.383, 0.5808, 0.7273], ["H", 0.617, 0.5808, 0.7727], ["H", 0.617, 0.4192, 0.2727], ["H", 0.383, 0.4192, 0.2273], ["C", 0.2553, 0.789, 0.74], ["C", 0.7447, 0.789, 0.76], ["C", 0.7447, 0.211, 0.26], ["C", 0.2553, 0.211, 0.24], ["H", 0.2627, 0.7315, 0.7971], ["H", 0.7373, 0.7315, 0.7029], ["H", 0.7373, 0.2685, 0.2029], ["H", 0.2627, 0.2685, 0.2971], ["C", 0.5199, 0.443, 0.5398], ["C", 0.4801, 0.443, 0.9602], ["C", 0.4801, 0.557, 0.4602], ["C", 0.5199, 0.557, 0.0398]]}, "Br": {"label": "Br", "subtitle": "TzPy–PbBr₂, V = 872.0 Å³", "cell": [[13.632, 0.0, 0.0], [0.0, 4.171, 0.0], [-4.4507, 0.0, 15.3363]], "atoms": [["Pb", 0.0, 0.0222, 0.75], ["Pb", 0.0, 0.9778, 0.25], ["Br", 0.9132, 0.539, 0.6154], ["Br", 0.0868, 0.539, 0.8846], ["Br", 0.0868, 0.461, 0.3846], ["Br", 0.9132, 0.461, 0.1154], ["S", 0.634, 0.2507, 0.547], ["S", 0.366, 0.2507, 0.953], ["S", 0.366, 0.7493, 0.453], ["S", 0.634, 0.7493, 0.047], ["N", 0.1674, 0.957, 0.6938], ["N", 0.8326, 0.957, 0.8062], ["N", 0.8326, 0.043, 0.3062], ["N", 0.1674, 0.043, 0.1938], ["N", 0.4726, 0.5168, 0.6033], ["N", 0.5274, 0.5168, 0.8967], ["N", 0.5274, 0.4832, 0.3967], ["N", 0.4726, 0.4832, 0.1033], ["C", 0.521, 0.449, 0.5417], ["C", 0.479, 0.449, 0.9583], ["C", 0.479, 0.551, 0.4583], ["C", 0.521, 0.551, 0.0417], ["C", 0.1564, 0.034, 0.6122], ["C", 0.8436, 0.034, 0.8878], ["C", 0.8436, 0.966, 0.3878], ["C", 0.1564, 0.966, 0.1122], ["H", 0.0986, 0.1497, 0.5828], ["H", 0.9014, 0.1497, 0.9172], ["H", 0.9014, 0.8503, 0.4172], ["H", 0.0986, 0.8503, 0.0828], ["C", 0.3141, 0.784, 0.6113], ["C", 0.6859, 0.784, 0.8887], ["C", 0.6859, 0.216, 0.3887], ["C", 0.3141, 0.216, 0.1113], ["C", 0.2265, 0.953, 0.5673], ["C", 0.7735, 0.953, 0.9327], ["C", 0.7735, 0.047, 0.4327], ["C", 0.2265, 0.047, 0.0673], ["H", 0.2153, 0.0099, 0.5091], ["H", 0.7847, 0.0099, 0.9909], ["H", 0.7847, 0.9901, 0.4909], ["H", 0.2153, 0.9901, 0.0091], ["C", 0.3883, 0.676, 0.5644], ["C", 0.6117, 0.676, 0.9356], ["C", 0.6117, 0.324, 0.4356], ["C", 0.3883, 0.324, 0.0644], ["C", 0.2525, 0.795, 0.7362], ["C", 0.7475, 0.795, 0.7638], ["C", 0.7475, 0.205, 0.2638], ["C", 0.2525, 0.205, 0.2362], ["H", 0.2609, 0.7422, 0.7944], ["H", 0.7391, 0.7422, 0.7056], ["H", 0.7391, 0.2578, 0.2056], ["H", 0.2609, 0.2578, 0.2944], ["C", 0.3273, 0.705, 0.6988], ["C", 0.6727, 0.705, 0.8012], ["C", 0.6727, 0.295, 0.3012], ["C", 0.3273, 0.295, 0.1988], ["H", 0.3849, 0.5937, 0.7305], ["H", 0.6151, 0.5937, 0.7695], ["H", 0.6151, 0.4063, 0.2695], ["H", 0.3849, 0.4063, 0.2305]]}, "Cl": {"label": "Cl", "subtitle": "TzPy–PbCl₂, V = 839.9 Å³", "cell": [[13.485, 0.0, 0.0], [0.0, 4.0629, 0.0], [-4.8738, 0.0, 15.3299]], "atoms": [["Pb", 0.0, 0.0395, 0.25], ["Pb", 0.0, 0.9605, 0.75], ["Cl", 0.911, 0.5617, 0.1237], ["Cl", 0.089, 0.5617, 0.3763], ["Cl", 0.089, 0.4383, 0.8763], ["Cl", 0.911, 0.4383, 0.6237], ["S", 0.6391, 0.745, 0.5494], ["S", 0.3609, 0.745, 0.9506], ["S", 0.3609, 0.255, 0.4506], ["S", 0.6391, 0.255, 0.0494], ["N", 0.8351, 0.956, 0.3093], ["N", 0.1649, 0.956, 0.1907], ["N", 0.1649, 0.044, 0.6907], ["N", 0.8351, 0.044, 0.8093], ["N", 0.5272, 0.515, 0.397], ["N", 0.4728, 0.515, 0.103], ["N", 0.4728, 0.485, 0.603], ["N", 0.5272, 0.485, 0.897], ["C", 0.7481, 0.799, 0.2666], ["C", 0.2519, 0.799, 0.2334], ["C", 0.2519, 0.201, 0.7334], ["C", 0.7481, 0.201, 0.7666], ["H", 0.737, 0.7462, 0.2082], ["H", 0.263, 0.7462, 0.2918], ["H", 0.263, 0.2538, 0.7918], ["H", 0.737, 0.2538, 0.7082], ["C", 0.6731, 0.709, 0.3056], ["C", 0.3269, 0.709, 0.1944], ["C", 0.3269, 0.291, 0.6944], ["C", 0.6731, 0.291, 0.8056], ["H", 0.6124, 0.6037, 0.2734], ["H", 0.3876, 0.6037, 0.2266], ["H", 0.3876, 0.3963, 0.7266], ["H", 0.6124, 0.3963, 0.7734], ["C", 0.6906, 0.779, 0.3941], ["C", 0.3094, 0.779, 0.1059], ["C", 0.3094, 0.221, 0.6059], ["C", 0.6906, 0.221, 0.8941], ["C", 0.7799, 0.946, 0.4358], ["C", 0.2201, 0.946, 0.0642], ["C", 0.2201, 0.054, 0.5642], ["C", 0.7799, 0.054, 0.9358], ["H", 0.7931, 0.0052, 0.494], ["H", 0.2069, 0.0052, 0.006], ["H", 0.2069, 0.9948, 0.506], ["H", 0.7931, 0.9948, 0.994], ["C", 0.8504, 0.026, 0.3929], ["C", 0.1496, 0.026, 0.1071], ["C", 0.1496, 0.974, 0.6071], ["C", 0.8504, 0.974, 0.8929], ["H", 0.9113, 0.1343, 0.4236], ["H", 0.0887, 0.1343, 0.0764], ["H", 0.0887, 0.8657, 0.5764], ["H", 0.9113, 0.8657, 0.9236], ["C", 0.6153, 0.669, 0.4385], ["C", 0.3847, 0.669, 0.0615], ["C", 0.3847, 0.331, 0.5615], ["C", 0.6153, 0.331, 0.9385], ["C", 0.4771, 0.446, 0.4573], ["C", 0.5229, 0.446, 0.0427], ["C", 0.5229, 0.554, 0.5427], ["C", 0.4771, 0.554, 0.9573]]}}}];
-    const MARQUEE_ITEMS = [{"tag": "HKUST Summer 2026", "title": "Organic Synthesis on the Schlenk Line", "caption": "Multistep synthesis and purification of ortho-methyl TPE non-fullerene acceptors in Prof. He Yan's lab at HKUST.", "src": "assets/images/inline/c717e8a8ac8a.jpg"}, {"tag": "Inorg. Chem. 2026", "title": "TMOF-24 Acceptor–Linker MOF", "caption": "Fluorenone acceptor–linker engineering in lead-halide MOFs achieving 99% aerobic benzylamine oxidation (>95% over 10 cycles).", "src": "assets/images/inline/b523a7ba2495.jpg"}, {"tag": "Fudan Chem. Forum", "title": "Pb–Cu(mna)X Crystal Framework", "caption": "HSAB orthogonal assembly of heterobimetallic Pb–Cu sulfur-halide frameworks (TJU-88) presented at Fudan University.", "src": "assets/images/inline/02a75e85b1e7.jpg"}, {"tag": "HKUST 2026", "title": "With Prof. He Yan's Group", "caption": "Summer research group photo with Prof. He Yan and colleagues at the Hong Kong University of Science and Technology.", "src": "assets/images/inline/505587366dba.jpg"}, {"tag": "Nov. 2026", "title": "World Laureates Forum 2026", "caption": "Attending the 2026 World Laureates Forum in Shanghai.", "src": "assets/images/inline/98c577920b5a.jpg"}, {"tag": "Sep. 2025", "title": "National Scholarship Ceremony", "caption": "Representing 2025 National Scholarship recipients (top 0.2%) at Tongji University.", "src": "assets/images/inline/ebd97ccc74fa.jpg"}, {"tag": "Nov. 2025", "title": "Shanghai Chem. Experiment Competition", "caption": "First Prize (1st Place) at the 19th Shanghai Undergraduate Chemistry Experiment & Innovative Design Competition.", "src": "assets/images/inline/304ea6ef7d78.jpg"}, {"tag": "Molecular Design", "title": "Ortho-Methyl TPE Acceptor", "caption": "Target ortho-methyl TPE non-fullerene acceptor designed at HKUST to lock phenyl-ring rotation and reduce non-radiative loss.", "src": "assets/images/inline/823554cfac9f.jpg"}, {"tag": "Fudan Chem. Forum", "title": "Fudan Forum Poster (Full)", "caption": "Original poster presented at the Undergraduate Sci-Mix Forum, Department of Chemistry, Fudan University (Nov. 2026).", "src": "assets/images/inline/290c52e68898.jpg"}];
-    const RESEARCH_PILLARS = [{"id": "pbcu-pillar", "num": "01", "shortTitle": "Pb–Cu & Cu Chalcohalides", "tagline": "HSAB assembly & CO₂RR frameworks", "cover": "assets/images/inline/02a75e85b1e7.jpg", "meta": "Oct. 2025 – Present, Tongji University, Advisor: Prof. Honghan Fei", "advisorName": "Prof. Honghan Fei", "advisorUrl": "https://scholar.google.com/citations?user=X4yEtpAAAAAJ&hl=en", "paragraphs": ["Two-dimensional lead-halide perovskites absorb light strongly but degrade rapidly in polar media. Stabilizing them into coordination frameworks solves chemical durability, yet inert linkers tend to localize charge. Using 2-mercaptonicotinic acid (H<sub>2</sub>mna) and hard&ndash;soft acid&ndash;base complementarity, I assembled strictly isostructural triclinic <em>P</em>&minus;1 frameworks of <span class='chem-code'>PbCu(mna)Br</span> and <span class='chem-code'>PbCu(mna)I</span> via a stepwise Cu-precursor route &mdash; where acid addition surprisingly steers Br and I crystallization in opposite directions.", "Comparing Br to I reveals a remarkably small optical gap shift (~0.06 eV, from 2.41 to 2.35 eV). Quantum ESPRESSO PDOS explains why: Cu 3<em>d</em> and S 3<em>p</em> states pin the valence band maximum while mna (C/N/O 2<em>p</em>) and Pb 6<em>p</em> form the conduction band minimum, buffering the shift from halide substitution. Although average TRPL lifetimes lengthen from 123 to 188 ns, I treat &tau; = 1/(<i>k</i><sub>r</sub> + <i>k</i><sub>nr</sub>) carefully and frame preliminary CO, C<sub>2</sub>H<sub>4</sub>, and C<sub>2</sub>H<sub>6</sub> CO<sub>2</sub>RR signals strictly as leads pending PLQY + TRPL separation, XPS/XANES valence confirmation, and <sup>13</sup>CO<sub>2</sub> blank controls. In parallel, I extended this chemistry to a separate, isostructural lead-free <span class='chem-code'>Cu&ndash;S&ndash;X</span> series (<em>P</em>2<sub>1</sub>/<em>n</em>, X = Cl, Br, I) targeting oxidative H<sub>2</sub>O<sub>2</sub> chemistry."], "figures": [{"src": "assets/images/inline/02ce6f1563f6.jpg", "cap": "Tauc optical bandgaps of TJU-88(Br) (2.41 eV) and TJU-88(I) (2.35 eV)."}, {"src": "assets/images/inline/8dd00626b785.jpg", "cap": "Time-resolved photoluminescence (TRPL) decay of TJU-88(I) (average lifetime 187.52 ns)."}]}, {"id": "ic-pillar", "num": "02", "shortTitle": "Acceptor–Linker Lead Halide MOFs", "tagline": "Inorg. Chem. 2026 (TMOF-24)", "cover": "assets/images/inline/b523a7ba2495.jpg", "meta": "Oct. 2025 – Aug. 2026, Tongji University, Advisor: Prof. Honghan Fei", "advisorName": "Prof. Honghan Fei", "advisorUrl": "https://scholar.google.com/citations?user=X4yEtpAAAAAJ&hl=en", "paragraphs": ["Coordination-stabilized lead halide frameworks improve chemical robustness in polar liquid media, but conventional terephthalate linkers offer limited &pi;-electronic interaction with the lead&ndash;halide sublattice, causing charge localization and poor carrier separation. In our <em>Inorganic Chemistry</em> (2026, 2nd author) study, we introduced a fluorenone acceptor&ndash;linker strategy to build an electronically integrated lead-halide MOF, Pb<sub>2</sub>Na<sub>2</sub>Cl<sub>2</sub>(fodc)<sub>2</sub> (<span class='chem-code'>TMOF-24</span>), bridging 1D [Pb<sub>2</sub>Cl<sub>2</sub>]<sup>2+</sup> chains with fluorenone-2,7-dicarboxylate, alongside the isoreticular carbonyl-free control Pb<sub>2</sub>K<sub>2</sub>Cl<sub>2</sub>(fedc)<sub>2</sub> (<span class='chem-code'>TMOF-23</span>).", "Compared with <span class='chem-code'>TMOF-23</span>, <span class='chem-code'>TMOF-24</span> red-shifts the absorption edge from 450 to 535 nm, lowers exciton binding energy, weakens electron&ndash;phonon coupling, and prolongs carrier lifetime &mdash; enabling visible-light superoxide and singlet-oxygen generation for quantitative aerobic benzylamine oxidative coupling within 2 h while maintaining &gt;95% yield over ten cycles. My personal contributions centered on synthesizing and characterizing both frameworks and running the benzylamine photocatalytic experiments."], "figures": [{"src": "assets/images/inline/b523a7ba2495.jpg", "cap": "Fluorenone acceptor–linker engineering in TMOF-24 vs. non-functional control TMOF-23 (Inorg. Chem. 2026)."}]}, {"id": "tzpy-pillar", "num": "03", "shortTitle": "Isostructural TzPy–PbX₂ Crystals", "tagline": "Fixed P2/c topology across Cl, Br, I", "cover": "assets/images/inline/3bcf554c4e07.jpg", "meta": "2026, Tongji University, Advisor: Prof. Honghan Fei", "advisorName": "Prof. Honghan Fei", "advisorUrl": "https://scholar.google.com/citations?user=X4yEtpAAAAAJ&hl=en", "paragraphs": ["In the classic <span class='chem-code'>4,4&prime;-bpy&ndash;PbX<sub>2</sub></span> hybrid halide series, swapping the halide also induces a crystal-symmetry discontinuity &mdash; switching from triclinic <em>P</em>&minus;1 for the chloride to monoclinic <em>C</em>2/<em>m</em> for the bromide and iodide. That lattice-topology jump entangles halide electronic effects with connectivity changes.", "Using a conjugated thiazolothiazole-cored dipyridyl bridge (TzPy), I synthesized and solved single-crystal structures across the full Cl (pale green), Br (yellow), and I (orange) series alongside UV&ndash;vis diffuse reflectance spectra and PXRD reference screening. All three <span class='chem-code'>TzPy&ndash;PbX<sub>2</sub></span> analogs crystallize isostructurally in monoclinic <em>P</em>2/<em>c</em> with 1D edge-sharing [PbX<sub>2</sub>]<sub><em>n</em></sub> chains along the <em>b</em>-axis, establishing a structurally clean platform to isolate halide-driven optical trends before making mechanistic charge-transfer claims."], "figures": [{"src": "assets/images/inline/3bcf554c4e07.jpg", "cap": "1D edge-sharing [PbI2]n chain and conjugated TzPy bridges in monoclinic P2/c (rendered from experimental SCXRD CIF)."}]}, {"id": "osc-pillar", "num": "04", "shortTitle": "Organic Solar Cells & Excited States", "tagline": "o-Me TPE acceptors at HKUST", "cover": "assets/images/inline/823554cfac9f.jpg", "meta": "Jul. – Sep. 2026, HKUST, Advisor: Prof. He Yan", "advisorName": "Prof. He Yan", "advisorUrl": "https://scholar.google.com/citations?user=Y91iPNQAAAAJ&hl=en", "paragraphs": ["During Summer 2026 in Professor He Yan&rsquo;s group at HKUST, I carried the excited-state decay question into organic photovoltaics. Building on the group&rsquo;s solid-state emissive acceptor strategy (where an energetically matched LE state opens a radiative channel for weakly emissive CT excitons), I participated in designing <em>ortho</em>-methyl-substituted TPE non-fullerene acceptors to restrict phenyl-ring rotation and further suppress intrinsic <i>k</i><sub>nr</sub> &mdash; while staying attentive to the steric trade-off with solid-state &pi;&ndash;&pi; stacking.", "At the bench, I executed multistep Schlenk synthesis, column purification, and NMR structural confirmation for the dimethyl-TPE building block and target acceptor, diagnosing and resolving a stalled CBr<sub>4</sub>/PPh<sub>3</sub> bromination step traced to reagent quality. Film-level PLQY/TRPL and device &Delta;<i>V</i><sub>nr</sub> measurements are the planned next stage. The project also led me to build a minimal three-state CT/host-LE/guest-LE rate-network prototype (example parameters only, not an experimental fit), confirming that in coupled kinetic networks, absolute <i>k</i><sub>r</sub> and <i>k</i><sub>nr</sub> matter even at identical PLQY."], "figures": [{"src": "assets/images/inline/823554cfac9f.jpg", "cap": "Target ortho-methyl TPE-substituted non-fullerene acceptor designed to restrict intramolecular rotation."}, {"src": "assets/images/inline/c717e8a8ac8a.jpg", "cap": "Multistep Schlenk-line synthesis of the target acceptor at HKUST (Summer 2026)."}]}, {"id": "ml-pillar", "num": "05", "shortTitle": "Validation-First Materials ML", "tagline": "2D perovskites & Delaney ESOL", "cover": "assets/images/inline/d6114f380f7e.jpg", "meta": "2026, Independent & Coursework Research, Tongji University", "advisorName": "", "advisorUrl": "", "paragraphs": ["At realistic chemistry dataset sizes (10<sup>2</sup>&ndash;10<sup>3</sup> structures), generalization is often governed less by neural architecture than by label physics and split hygiene. In my <strong>2D hybrid perovskite optics</strong> study (168 curated structures, 107 source/structure groups), auditing primary papers showed that PL peaks, absorption maxima, absorption edges, and Tauc gaps are routinely mixed. Under source-grouped nested CV, crystal-graph models did not beat a SOAP + ridge baseline (MAE 0.230 vs. 0.286&ndash;0.291 eV), demonstrating that endpoint consistency and anti-leakage controls outweigh model complexity.", "I applied the same diagnostic discipline to <strong>Delaney ESOL aqueous solubility</strong> (1,117 deduplicated canonical SMILES, 268 Murcko scaffolds, 98 nested-CV evaluations across random and scaffold splits). Continuous RDKit descriptors + SVR/XGB (random pooled RMSE 0.591) decisively outperformed Morgan fingerprints alone (1.071), while step-by-step decomposition showed that scaffold splitting itself drives the main generalization jump (+0.148 log<em>S</em>, lifting cyclic RMSE to 0.775). Error stratification and outlier analysis further revealed that the hardest failures span opposite error directions across polar phosphates, long-chain alkanes, and polychlorinated aromatics."], "figures": [{"src": "assets/images/inline/d6114f380f7e.jpg", "cap": "Delaney ESOL predicted vs. experimental log10 S (n = 1,117) and residual distribution."}, {"src": "assets/images/inline/8f57a20c1714.jpg", "cap": "Step-by-step decomposition of the random-to-scaffold generalization gap (+0.148 logS)."}]}];
-    const NEWS_ITEMS = [{"date": "2026.11", "cat": "Research", "text": "Joined <a href='https://scholar.google.com/citations?user=dC4j6AMAAAAJ&hl=en' target='_blank' rel='noopener noreferrer' class='advisor-link'>Prof. Haotian Wang</a>&rsquo;s group at Tongji University as an Undergraduate Researcher."}, {"date": "2026.11", "cat": "Talk", "text": "Delivered oral and poster presentation on heterobimetallic Pb&ndash;Cu chalcohalide frameworks at the Undergraduate Academic Exchange Forum, Fudan University."}, {"date": "2026.11", "cat": "Research", "text": "Completed the Delaney ESOL aqueous-solubility representation &amp; scaffold-generalization study (98 nested-CV protocols)."}, {"date": "2026.08", "cat": "Paper", "text": "Published second-author paper on fluorenone acceptor&ndash;linker lead-halide MOFs (TMOF-24) with <a href='https://scholar.google.com/citations?user=X4yEtpAAAAAJ&hl=en' target='_blank' rel='noopener noreferrer' class='advisor-link'>Prof. Honghan Fei</a> in <em>Inorganic Chemistry</em> (2026, 65, 20401&ndash;20410)."}, {"date": "2026.07", "cat": "Research", "text": "Joined <a href='https://scholar.google.com/citations?user=Y91iPNQAAAAJ&hl=en' target='_blank' rel='noopener noreferrer' class='advisor-link'>Prof. He Yan</a>&rsquo;s group at HKUST as a Summer Research Student (Jul&ndash;Sep 2026) working on <em>ortho</em>-methyl TPE organic photovoltaic acceptors."}, {"date": "2025.12", "cat": "Award", "text": "Awarded the Social Activity Scholarship at Tongji University."}, {"date": "2025.11", "cat": "Award", "text": "Won First Prize (1st Place) at the 19th Shanghai Undergraduate Chemistry Experiment &amp; Innovative Design Competition; Third Prize in China Undergraduate Mathematical Contest in Modeling; Third Prize in the &ldquo;Guoyao Cup&rdquo; Chemistry Competition; Tang Zhongying Scholarship; Outstanding Student &amp; Outstanding Student Leader."}, {"date": "2025.10", "cat": "Research", "text": "Joined <a href='https://scholar.google.com/citations?user=X4yEtpAAAAAJ&hl=en' target='_blank' rel='noopener noreferrer' class='advisor-link'>Prof. Honghan Fei</a>&rsquo;s group at Tongji University to study coordination-stabilized hybrid metal halides."}, {"date": "2025.09", "cat": "Award", "text": "Awarded the 2025 National Scholarship (top 0.2%, Ministry of Education of China)."}, {"date": "2025.06", "cat": "Award", "text": "Won First Prize in the Tongji University Physics Competition."}, {"date": "2025.05", "cat": "Award", "text": "Won Third Prize in the National College Student Innovation Experience Competition."}, {"date": "2024.11", "cat": "Award", "text": "Awarded the Tang Zhongying Scholarship and Third Prize in the &ldquo;Guoyao Cup&rdquo; Chemistry Competition."}, {"date": "2024.09", "cat": "Milestone", "text": "Matriculated into the Basic Sciences Top Talent Program (Chemistry Honors), School of Chemical Science and Engineering, Tongji University."}];
-
-    /* ================= TOAST & CLIPBOARD ================= */
-    const toastEl = document.getElementById('toast');
-    let toastTimer = null;
-    function showToast(msg) {
-      toastEl.textContent = msg;
-      toastEl.classList.add('is-visible');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toastEl.classList.remove('is-visible');
-      }, 2400);
-    }
-    function copyText(text, label) {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => showToast(label)).catch(() => fallbackCopy(text, label));
-      } else { fallbackCopy(text, label); }
-    }
-    function fallbackCopy(text, label) {
-      const ta = document.createElement('textarea');
-      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
-      document.body.appendChild(ta); ta.select();
-      try { document.execCommand('copy'); showToast(label); } catch (e) { showToast('Copy unavailable'); }
-      document.body.removeChild(ta);
-    }
-
-    document.getElementById('copy-email-btn').addEventListener('click', () => copyText('threek@tongji.edu.cn', 'Copied threek@tongji.edu.cn'));
-    document.querySelectorAll('.profile-placeholder-btn').forEach(btn => {
-      btn.addEventListener('click', () => showToast(`Add your ${btn.dataset.profileLink} URL before deploying.`));
-    });
-
-    /* ================= VIEW SWITCHING (HOME <-> NEWS) ================= */
-    const homeView = document.getElementById('home-view');
-    const newsView = document.getElementById('news-view');
-    const navLinks = document.querySelectorAll('.nav-link');
-    const mobileMenu = document.getElementById('mobile-menu');
-
-    function showNewsView() {
-      homeView.classList.add('hidden');
-      newsView.classList.remove('hidden');
-      mobileMenu.classList.add('hidden');
-      navLinks.forEach(l => l.classList.toggle('active', l.dataset.nav === 'news'));
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-    function showHomeView(scrollTargetId) {
-      newsView.classList.add('hidden');
-      homeView.classList.remove('hidden');
-      mobileMenu.classList.add('hidden');
-      if (scrollTargetId) {
-        requestAnimationFrame(() => {
-          const el = document.getElementById(scrollTargetId);
-          if (el) el.scrollIntoView({ behavior: 'smooth' });
-        });
-      } else {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
-    }
-
-    document.getElementById('brand-home-btn').addEventListener('click', () => showHomeView(null));
-    document.getElementById('nav-news-btn').addEventListener('click', showNewsView);
-    document.getElementById('mobile-news-btn').addEventListener('click', showNewsView);
-    document.getElementById('open-news-from-about').addEventListener('click', showNewsView);
-    document.getElementById('back-to-home-btn').addEventListener('click', () => showHomeView(null));
-
-    document.querySelectorAll('a.nav-link, a.mobile-nav-link').forEach(a => {
-      a.addEventListener('click', (e) => {
-        if (!newsView.classList.contains('hidden')) {
-          e.preventDefault();
-          const targetId = a.getAttribute('href').replace('#', '');
-          showHomeView(targetId);
-        } else {
-          mobileMenu.classList.add('hidden');
-        }
-      });
-    });
-    document.getElementById('mobile-menu-btn').addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
-
-    const homeSections = ['about', 'research', 'publications', 'structures', 'honors', 'contact']
-      .map(id => document.getElementById(id)).filter(Boolean);
-    const spy = new IntersectionObserver((entries) => {
-      if (!newsView.classList.contains('hidden')) return;
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          navLinks.forEach(l => l.classList.toggle('active', l.dataset.nav === entry.target.id));
-        }
-      });
-    }, { rootMargin: '-22% 0px -65% 0px' });
-    homeSections.forEach(s => spy.observe(s));
-
-    /* ================= LIGHTBOX & MARQUEE ================= */
-    const lightboxModal = document.getElementById('lightbox-modal');
-    function openLightbox(tag, title, src, caption) {
-      document.getElementById('lightbox-tag').textContent = tag;
-      document.getElementById('lightbox-title').textContent = title;
-      const img = document.getElementById('lightbox-img');
-      img.src = src;
-      img.alt = title;
-      document.getElementById('lightbox-caption').textContent = caption;
-      lightboxModal.classList.remove('hidden');
-    }
-    document.getElementById('close-lightbox-btn').addEventListener('click', () => lightboxModal.classList.add('hidden'));
-    lightboxModal.addEventListener('click', (e) => { if (e.target === lightboxModal) lightboxModal.classList.add('hidden'); });
-
-    const marqueeTrack = document.getElementById('marquee-track');
-    [...MARQUEE_ITEMS, ...MARQUEE_ITEMS].forEach((item, i) => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'marquee-item';
-      if (i >= MARQUEE_ITEMS.length) btn.setAttribute('tabindex', '-1');
-      btn.innerHTML = `
-        <div class="marquee-item__media">
-          <img src="${item.src}" alt="${item.title}" width="268" height="150" />
-        </div>
-        <div class="marquee-item__body">
-          <p class="marquee-item__tag">${item.tag}</p>
-          <p class="marquee-item__title">${item.title}</p>
-        </div>
-      `;
-      btn.addEventListener('click', () => openLightbox(item.tag, item.title, item.src, item.caption));
-      marqueeTrack.appendChild(btn);
-    });
-
-    const marqueeToggleBtn = document.getElementById('marquee-toggle-btn');
-    marqueeToggleBtn.addEventListener('click', () => {
-      const paused = marqueeTrack.classList.toggle('paused');
-      marqueeToggleBtn.textContent = paused ? 'Resume' : 'Pause';
-    });
-
-    /* ================= RESEARCH PILLARS ================= */
-    const pillarsGrid = document.getElementById('pillars-grid');
-    const pillarDetail = document.getElementById('pillar-detail-container');
-    const toggleAllBtn = document.getElementById('toggle-all-pillars-btn');
-    let activePillarId = RESEARCH_PILLARS[0].id;
-    let showAllPillars = false;
-
-    function renderPillarCardMarkup(p) {
-      const figsHtml = (p.figures && p.figures.length)
-        ? `<div class="pillar-figures">` +
-          p.figures.map((f, idx) => `
-            <figure class="pillar-figure">
-              <button type="button" class="fig-zoom-btn" data-pid="${p.id}" data-fidx="${idx}" aria-label="Enlarge figure: ${f.cap}">
-                <img src="${f.src}" alt="${f.cap}" />
-              </button>
-              <figcaption>${f.cap}</figcaption>
-            </figure>
-          `).join('') + `</div>`
-        : '';
-
-      const metaLine = p.advisorUrl
-        ? p.meta.replace(p.advisorName, `<a href="${p.advisorUrl}" target="_blank" rel="noopener noreferrer" class="advisor-link">${p.advisorName}</a>`)
-        : p.meta;
-
-      return `
-        <article class="pillar-sheet">
-          <div class="pillar-sheet__header">
-            <div class="pillar-sheet__title-group">
-              <span class="pillar-sheet__num">${p.num}</span>
-              <h3>${p.shortTitle}</h3>
-            </div>
-            <span class="pillar-sheet__meta">${metaLine}</span>
-          </div>
-          <div class="pillar-sheet__body">
-            <div class="pillar-sheet__prose">
-              ${p.paragraphs.map(par => `<p>${par}</p>`).join('')}
-            </div>
-            ${figsHtml}
-          </div>
-        </article>
-      `;
-    }
-
-    function renderPillarsUI() {
-      pillarsGrid.innerHTML = '';
-      RESEARCH_PILLARS.forEach(p => {
-        const isActive = !showAllPillars && p.id === activePillarId;
-        const tab = document.createElement('button');
-        tab.type = 'button';
-        tab.setAttribute('role', 'tab');
-        tab.setAttribute('aria-selected', String(isActive));
-        tab.className = 'pillar-tab' + (isActive ? ' active' : '');
-        tab.innerHTML = `
-          <span class="pillar-tab__num">${p.num}</span>
-          <span class="pillar-tab__title">${p.shortTitle}</span>
-          <span class="pillar-tab__tag">${p.tagline}</span>
-        `;
-        tab.addEventListener('click', () => {
-          showAllPillars = false;
-          activePillarId = p.id;
-          toggleAllBtn.textContent = 'Show all 5 themes';
-          renderPillarsUI();
-        });
-        pillarsGrid.appendChild(tab);
-      });
-
-      if (showAllPillars) {
-        pillarDetail.innerHTML = RESEARCH_PILLARS.map(renderPillarCardMarkup).join('');
-      } else {
-        const current = RESEARCH_PILLARS.find(p => p.id === activePillarId) || RESEARCH_PILLARS[0];
-        pillarDetail.innerHTML = renderPillarCardMarkup(current);
-      }
-
-      pillarDetail.querySelectorAll('.fig-zoom-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const p = RESEARCH_PILLARS.find(x => x.id === btn.dataset.pid);
-          const f = p && p.figures[Number(btn.dataset.fidx)];
-          if (f) openLightbox(p.shortTitle, p.tagline, f.src, f.cap);
-        });
-      });
-    }
-
-    toggleAllBtn.addEventListener('click', () => {
-      showAllPillars = !showAllPillars;
-      toggleAllBtn.textContent = showAllPillars ? 'Focus single theme' : 'Show all 5 themes';
-      renderPillarsUI();
-    });
-    renderPillarsUI();
-
-    /* ================= NEWS RENDERING ================= */
-    const latestNewsEl = document.getElementById('latest-news-preview');
-    NEWS_ITEMS.slice(0, 4).forEach(n => {
-      const row = document.createElement('div');
-      row.className = 'news-preview-row';
-      row.innerHTML = `<span class="news-preview-date">${n.date}</span><p>${n.text}</p>`;
-      latestNewsEl.appendChild(row);
-    });
-
-    const fullNewsList = document.getElementById('full-news-list');
-    function renderFullNews(cat) {
-      fullNewsList.innerHTML = '';
-      const filtered = cat === 'all' ? NEWS_ITEMS : NEWS_ITEMS.filter(n => n.cat === cat);
-      filtered.forEach(n => {
-        const row = document.createElement('div');
-        row.className = 'full-news-row';
-        row.innerHTML = `
-          <span class="news-preview-date">${n.date}</span>
-          <span class="news-cat-label">${n.cat}</span>
-          <p>${n.text}</p>
-        `;
-        fullNewsList.appendChild(row);
-      });
-    }
-    renderFullNews('all');
-
-    const newsFilterBtns = document.querySelectorAll('#news-filter-bar button');
-    newsFilterBtns.forEach(b => {
-      b.addEventListener('click', () => {
-        newsFilterBtns.forEach(x => x.classList.remove('active'));
-        b.classList.add('active');
-        renderFullNews(b.dataset.newsCat);
-      });
-    });
-
-    /* ================= BIBTEX & POSTER MODALS ================= */
-    const citeModal = document.getElementById('cite-modal');
-    document.getElementById('open-cite-btn').addEventListener('click', () => citeModal.classList.remove('hidden'));
-    document.getElementById('close-cite-btn').addEventListener('click', () => citeModal.classList.add('hidden'));
-    citeModal.addEventListener('click', (e) => { if (e.target === citeModal) citeModal.classList.add('hidden'); });
-
-    const posterModal = document.getElementById('poster-modal');
-    document.getElementById('open-poster-btn').addEventListener('click', () => posterModal.classList.remove('hidden'));
-    document.getElementById('close-poster-btn').addEventListener('click', () => posterModal.classList.add('hidden'));
-    posterModal.addEventListener('click', (e) => { if (e.target === posterModal) posterModal.classList.add('hidden'); });
-    document.getElementById('copy-bibtex-btn').addEventListener('click', () => copyText(document.getElementById('bibtex-content').textContent, 'BibTeX copied'));
-
-    /* ================= PURE-JS 3D CRYSTAL ENGINE (CYANOTYPE CAD VIEWPORT) ================= */
-    const ELEMENT_STYLE = {
-      Pb: { color: '#cbd5e1', r: 1.54, cov: 1.46 },
-      Cu: { color: '#e5945c', r: 1.32, cov: 1.32 },
-      I:  { color: '#c084fc', r: 1.45, cov: 1.39 },
-      Br: { color: '#f87171', r: 1.32, cov: 1.20 },
-      Cl: { color: '#4ade80', r: 1.18, cov: 1.02 },
-      S:  { color: '#facc15', r: 1.15, cov: 1.05 },
-      N:  { color: '#60a5fa', r: 0.92, cov: 0.71 },
-      O:  { color: '#fb7185', r: 0.88, cov: 0.66 },
-      C:  { color: '#94a3b8', r: 0.92, cov: 0.76 },
-      H:  { color: '#e2e8f0', r: 0.56, cov: 0.31 }
-    };
-
-    function getBlueprintCanvasBg() {
-      const v = getComputedStyle(document.documentElement).getPropertyValue('--color-paper-3').trim();
-      return v || '#16305c';
-    }
-
-    function fracToCart(f, cell) {
-      return [
-        f[0]*cell[0][0] + f[1]*cell[1][0] + f[2]*cell[2][0],
-        f[0]*cell[0][1] + f[1]*cell[1][1] + f[2]*cell[2][1],
-        f[0]*cell[0][2] + f[1]*cell[1][2] + f[2]*cell[2][2]
-      ];
-    }
-
-    function buildCrystalGeometry(variant, packingVec, packingMode, showH) {
-      const rep = packingMode ? (packingVec || [2, 1, 1]) : [1, 1, 1];
-      const atoms = [];
-      for (let ix = 0; ix < rep[0]; ix++) {
-        for (let iy = 0; iy < rep[1]; iy++) {
-          for (let iz = 0; iz < rep[2]; iz++) {
-            for (const a of variant.atoms) {
-              const sym = a[0];
-              if (!showH && sym === 'H') continue;
-              const p = fracToCart([a[1] + ix, a[2] + iy, a[3] + iz], variant.cell);
-              atoms.push({ sym, x: p[0], y: p[1], z: p[2] });
-            }
-          }
-        }
-      }
-      let cx = 0, cy = 0, cz = 0;
-      for (const a of atoms) { cx += a.x; cy += a.y; cz += a.z; }
-      const n = Math.max(1, atoms.length);
-      cx /= n; cy /= n; cz /= n;
-      for (const a of atoms) { a.x -= cx; a.y -= cy; a.z -= cz; }
-
-      const bonds = [];
-      for (let i = 0; i < atoms.length; i++) {
-        const ai = atoms[i];
-        const ci = (ELEMENT_STYLE[ai.sym] || { cov: 0.9 }).cov;
-        for (let j = i + 1; j < atoms.length; j++) {
-          const aj = atoms[j];
-          const dx = ai.x - aj.x, dy = ai.y - aj.y, dz = ai.z - aj.z;
-          const d2 = dx*dx + dy*dy + dz*dz;
-          if (d2 > 11.4 || d2 < 0.25) continue;
-          const d = Math.sqrt(d2);
-          const cj = (ELEMENT_STYLE[aj.sym] || { cov: 0.9 }).cov;
-          const isCuCu = ai.sym === 'Cu' && aj.sym === 'Cu' && d < 2.85;
-          const isPbLig = ((ai.sym === 'Pb' && 'IBrClSON'.includes(aj.sym)) || (aj.sym === 'Pb' && 'IBrClSON'.includes(ai.sym))) && d < 3.32;
-          const isCuLig = ((ai.sym === 'Cu' && 'IBrClSN'.includes(aj.sym)) || (aj.sym === 'Cu' && 'IBrClSN'.includes(ai.sym))) && d < 2.75;
-          if (isCuCu) bonds.push({ i, j, dashed: true });
-          else if (d <= (ci + cj) * 1.24 || isPbLig || isCuLig) bonds.push({ i, j, dashed: false });
-        }
-      }
-
-      const corners = [[0,0,0],[1,0,0],[0,1,0],[0,0,1],[1,1,0],[1,0,1],[0,1,1],[1,1,1]].map(f => {
-        const p = fracToCart(f, variant.cell);
-        return [p[0] - cx, p[1] - cy, p[2] - cz];
-      });
-      const edges = [
-        [0,1,'#f87171'],[0,2,'#4ade80'],[0,3,'#93c5fd'],
-        [1,4,'rgba(226,232,240,0.42)'],[1,5,'rgba(226,232,240,0.42)'],[2,4,'rgba(226,232,240,0.42)'],
-        [2,6,'rgba(226,232,240,0.42)'],[3,5,'rgba(226,232,240,0.42)'],[3,6,'rgba(226,232,240,0.42)'],
-        [4,7,'rgba(226,232,240,0.42)'],[5,7,'rgba(226,232,240,0.42)'],[6,7,'rgba(226,232,240,0.42)']
-      ];
-      let maxR = 1;
-      for (const a of atoms) { const r = Math.hypot(a.x, a.y, a.z); if (r > maxR) maxR = r; }
-      return { atoms, bonds, corners, edges, maxR };
-    }
-
-    function createSeriesViewer(canvas, series, initialState) {
-      const state = Object.assign({
-        variantKey: series.defaultVariant,
-        style: 'ball-stick',
-        packing: false,
-        showH: false,
-        showCell: true,
-        rotX: 0.38,
-        rotY: -0.58,
-        zoom: 1.0
-      }, initialState || {});
-
-      let geom = buildCrystalGeometry(series.variants[state.variantKey], series.packing, state.packing, state.showH);
-      let dragging = false, lastX = 0, lastY = 0;
-
-      function rotatePt(x, y, z) {
-        const cy = Math.cos(state.rotY), sy = Math.sin(state.rotY);
-        const x1 = x * cy + z * sy, z1 = -x * sy + z * cy;
-        const cx = Math.cos(state.rotX), sx = Math.sin(state.rotX);
-        return [x1, y * cx - z1 * sx, y * sx + z1 * cx];
-      }
-
-      function render() {
-        const rect = canvas.getBoundingClientRect();
-        if (rect.width < 10 || rect.height < 10) return;
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        const w = Math.round(rect.width * dpr), h = Math.round(rect.height * dpr);
-        if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
-        const ctx = canvas.getContext('2d');
-        ctx.save(); ctx.scale(dpr, dpr);
-        const W = rect.width, H = rect.height;
-        ctx.fillStyle = getBlueprintCanvasBg();
-        ctx.fillRect(0, 0, W, H);
-
-        // Subtle cyanotype crosshair grid inside viewport
-        ctx.strokeStyle = 'rgba(240,246,255,0.06)';
-        ctx.lineWidth = 1;
-        for (let gx = 24; gx < W; gx += 24) {
-          ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke();
-        }
-        for (let gy = 24; gy < H; gy += 24) {
-          ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke();
-        }
-
-        const baseScale = (Math.min(W, H) * 0.43 / geom.maxR) * state.zoom;
-        const proj = (pt) => {
-          const r = rotatePt(pt[0], pt[1], pt[2]);
-          const persp = 1 / (1 - r[2] * 0.015);
-          return { x: W/2 + r[0]*baseScale*persp, y: H/2 - r[1]*baseScale*persp, z: r[2], s: persp };
-        };
-
-        if (state.showCell) {
-          const pc = geom.corners.map(proj);
-          for (const [u, v, col] of geom.edges) {
-            ctx.beginPath(); ctx.moveTo(pc[u].x, pc[u].y); ctx.lineTo(pc[v].x, pc[v].y);
-            ctx.strokeStyle = col; ctx.lineWidth = col.startsWith('rgba') ? 0.9 : 1.5;
-            ctx.setLineDash(col.startsWith('rgba') ? [3, 3] : []); ctx.stroke();
-          }
-          ctx.setLineDash([]);
-        }
-
-        const pAtoms = geom.atoms.map((a, idx) => {
-          const p = proj([a.x, a.y, a.z]);
-          const st = ELEMENT_STYLE[a.sym] || { color: '#cbd5e1', r: 0.9 };
-          return { idx, sym: a.sym, color: st.color, rBase: st.r, ...p };
-        });
-
-        const items = [];
-        if (state.style !== 'space') {
-          for (const b of geom.bonds) {
-            const a1 = pAtoms[b.i], a2 = pAtoms[b.j];
-            items.push({ type: 'bond', z: (a1.z + a2.z)*0.5, a1, a2, dashed: b.dashed });
-          }
-        }
-        if (state.style !== 'wire') {
-          for (const a of pAtoms) items.push({ type: 'atom', z: a.z, a });
-        }
-        items.sort((u, v) => u.z - v.z);
-
-        for (const it of items) {
-          if (it.type === 'bond') {
-            const { a1, a2, dashed } = it;
-            const mx = (a1.x + a2.x)*0.5, my = (a1.y + a2.y)*0.5;
-            const lw = state.style === 'wire' ? 1.2 : (state.style === 'stick' ? Math.max(1.9, baseScale*0.18*a1.s) : Math.max(1.5, baseScale*0.12*a1.s));
-            ctx.lineCap = 'round';
-            if (dashed) {
-              ctx.beginPath(); ctx.moveTo(a1.x, a1.y); ctx.lineTo(a2.x, a2.y);
-              ctx.strokeStyle = '#e5945c'; ctx.lineWidth = Math.max(1.2, lw*0.75);
-              ctx.setLineDash([4, 4]); ctx.stroke(); ctx.setLineDash([]);
-            } else {
-              ctx.beginPath(); ctx.moveTo(a1.x, a1.y); ctx.lineTo(mx, my); ctx.strokeStyle = a1.color; ctx.lineWidth = lw; ctx.stroke();
-              ctx.beginPath(); ctx.moveTo(mx, my); ctx.lineTo(a2.x, a2.y); ctx.strokeStyle = a2.color; ctx.lineWidth = lw; ctx.stroke();
-            }
-          } else {
-            const a = it.a;
-            const mult = state.style === 'space' ? 0.90 : (state.style === 'stick' ? 0.16 : 0.33);
-            const rad = Math.max(1.8, a.rBase * baseScale * mult * a.s);
-            const grad = ctx.createRadialGradient(a.x - rad*0.32, a.y - rad*0.32, rad*0.08, a.x, a.y, rad);
-            grad.addColorStop(0, '#f8fafc'); grad.addColorStop(0.32, a.color); grad.addColorStop(1, '#0f172a');
-            ctx.beginPath(); ctx.arc(a.x, a.y, rad, 0, Math.PI*2); ctx.fillStyle = grad; ctx.fill();
-          }
-        }
-        ctx.restore();
-      }
-
-      function rebuild() {
-        geom = buildCrystalGeometry(series.variants[state.variantKey], series.packing, state.packing, state.showH);
-        render();
-      }
-
-      canvas.addEventListener('pointerdown', (e) => { dragging = true; lastX = e.clientX; lastY = e.clientY; canvas.setPointerCapture(e.pointerId); });
-      canvas.addEventListener('pointermove', (e) => {
-        if (!dragging) return;
-        state.rotY += (e.clientX - lastX) * 0.011; state.rotX += (e.clientY - lastY) * 0.011;
-        lastX = e.clientX; lastY = e.clientY; render();
-      });
-      canvas.addEventListener('pointerup', () => { dragging = false; });
-      canvas.addEventListener('pointercancel', () => { dragging = false; });
-      canvas.addEventListener('wheel', (e) => {
-        e.preventDefault();
-        state.zoom = Math.min(2.8, Math.max(0.45, state.zoom * (e.deltaY > 0 ? 0.92 : 1.08)));
-        render();
-      }, { passive: false });
-      canvas.addEventListener('dblclick', () => { state.rotX = 0.38; state.rotY = -0.58; state.zoom = 1.0; render(); });
-
-      const ro = new ResizeObserver(() => render());
-      ro.observe(canvas);
-      render();
-      return { state, render, rebuild, destroy: () => ro.disconnect() };
-    }
-
-    function parseUploadedCIF(text, fileName) {
-      const getNum = (k) => { const m = text.match(new RegExp('^' + k + '\\s+([\\d.\\-]+)', 'm')); return m ? parseFloat(m[1]) : null; };
-      const a = getNum('_cell_length_a'), b = getNum('_cell_length_b'), c = getNum('_cell_length_c');
-      const al = (getNum('_cell_angle_alpha') || 90)*Math.PI/180, be = (getNum('_cell_angle_beta') || 90)*Math.PI/180, ga = (getNum('_cell_angle_gamma') || 90)*Math.PI/180;
-      if (!a || !b || !c) return null;
-      const va = [a,0,0], vb = [b*Math.cos(ga), b*Math.sin(ga), 0];
-      const cx = c*Math.cos(be), cy = c*(Math.cos(al) - Math.cos(be)*Math.cos(ga))/Math.sin(ga), cz = Math.sqrt(Math.max(0, c*c - cx*cx - cy*cy));
-      const loopMatch = text.match(/loop_\s+_atom_site_[\s\S]*?(?=\n\s*\n|\nloop_|\n_[a-z]|$)/i);
-      if (!loopMatch) return null;
-      const lines = loopMatch[0].split(/\r?\n/).map(l => l.trim()).filter(Boolean);
-      const cols = lines.filter(l => l.startsWith('_atom_site_'));
-      const data = lines.filter(l => !l.startsWith('_') && l !== 'loop_');
-      const iSym = cols.indexOf('_atom_site_type_symbol'), iLab = cols.indexOf('_atom_site_label');
-      const iX = cols.indexOf('_atom_site_fract_x'), iY = cols.indexOf('_atom_site_fract_y'), iZ = cols.indexOf('_atom_site_fract_z');
-      if (iX < 0 || iY < 0 || iZ < 0) return null;
-      const atoms = []; let hasH = false;
-      for (const row of data) {
-        const p = row.split(/\s+/); if (p.length < cols.length) continue;
-        const sym = (iSym >= 0 ? p[iSym] : p[iLab]).replace(/[^A-Za-z]/g, '').slice(0, 2);
-        if (sym === 'H') hasH = true;
-        const fx = parseFloat(p[iX].replace(/\(.*\)/, '')), fy = parseFloat(p[iY].replace(/\(.*\)/, '')), fz = parseFloat(p[iZ].replace(/\(.*\)/, ''));
-        if (!Number.isNaN(fx) && !Number.isNaN(fy) && !Number.isNaN(fz)) atoms.push([sym, fx, fy, fz]);
-      }
-      if (!atoms.length) return null;
-      return {
-        id: 'custom-' + Date.now(), title: fileName.replace(/\.cif$/i, ''), tag: 'Local CIF', badge: `${atoms.length} sites`,
-        packing: [2,1,1], packingLabel: '2×1×1', hasH,
-        caption: 'Loaded locally in your browser. Drag to rotate, scroll to zoom.', defaultVariant: 'CIF',
-        variants: { CIF: { label: 'CIF', subtitle: `a=${a.toFixed(2)}, b=${b.toFixed(2)}, c=${c.toFixed(2)} Å`, cell: [va, vb, [cx,cy,cz]], atoms } }
-      };
-    }
-
-    const structGrid = document.getElementById('structures-grid');
-    const structModal = document.getElementById('structure-modal');
-    const modalCanvas = document.getElementById('modal-struct-canvas');
-    const modalControls = document.getElementById('modal-struct-controls');
-    const modalHalides = document.getElementById('modal-halide-switcher');
-    let modalViewer = null;
-
-    function buildControlStrip(container, series, viewer, compact) {
-      container.innerHTML = '';
-      const left = document.createElement('div'); left.className = 'controls-group';
-      const right = document.createElement('div'); right.className = 'controls-group';
-
-      const packBtn = document.createElement('button'); packBtn.type = 'button';
-      packBtn.className = 'pill-btn' + (viewer.state.packing ? ' toggle-on' : '');
-      packBtn.textContent = viewer.state.packing ? series.packingLabel : 'Cell 1×1';
-      packBtn.addEventListener('click', () => {
-        viewer.state.packing = !viewer.state.packing;
-        packBtn.textContent = viewer.state.packing ? series.packingLabel : 'Cell 1×1';
-        packBtn.classList.toggle('toggle-on', viewer.state.packing);
-        viewer.rebuild();
-      });
-      left.appendChild(packBtn);
-
-      const styles = compact
-        ? [['ball-stick', 'Ball'], ['stick', 'Stick'], ['space', 'VDW']]
-        : [['ball-stick', 'Ball & stick'], ['stick', 'Stick'], ['space', 'Space-filling'], ['wire', 'Wireframe']];
-      const styleBtns = [];
-      styles.forEach(([key, label]) => {
-        const b = document.createElement('button'); b.type = 'button';
-        b.className = 'pill-btn' + (viewer.state.style === key ? ' active' : '');
-        b.textContent = label;
-        b.addEventListener('click', () => {
-          viewer.state.style = key;
-          styleBtns.forEach(x => x.classList.toggle('active', x === b));
-          viewer.render();
-        });
-        styleBtns.push(b); left.appendChild(b);
-      });
-
-      if (!compact && series.hasH) {
-        const hBtn = document.createElement('button'); hBtn.type = 'button';
-        hBtn.className = 'pill-btn' + (viewer.state.showH ? ' toggle-on' : '');
-        hBtn.textContent = 'H';
-        hBtn.addEventListener('click', () => { viewer.state.showH = !viewer.state.showH; hBtn.classList.toggle('toggle-on', viewer.state.showH); viewer.rebuild(); });
-        right.appendChild(hBtn);
-      }
-
-      const cellBtn = document.createElement('button'); cellBtn.type = 'button';
-      cellBtn.className = 'pill-btn' + (viewer.state.showCell ? ' toggle-on' : '');
-      cellBtn.textContent = 'Box';
-      cellBtn.addEventListener('click', () => { viewer.state.showCell = !viewer.state.showCell; cellBtn.classList.toggle('toggle-on', viewer.state.showCell); viewer.render(); });
-      right.appendChild(cellBtn);
-
-      container.appendChild(left); container.appendChild(right);
-    }
-
-    function buildHalideButtons(container, series, viewer, subEl) {
-      container.innerHTML = '';
-      const keys = Object.keys(series.variants);
-      if (keys.length <= 1) return;
-      const btns = [];
-      keys.forEach(k => {
-        const b = document.createElement('button'); b.type = 'button';
-        b.className = 'halide-btn' + (viewer.state.variantKey === k ? ' active' : '');
-        b.textContent = series.variants[k].label;
-        b.addEventListener('click', () => {
-          viewer.state.variantKey = k;
-          btns.forEach(x => x.classList.toggle('active', x === b));
-          if (subEl) subEl.textContent = series.variants[k].subtitle;
-          viewer.rebuild();
-        });
-        btns.push(b); container.appendChild(b);
-      });
-    }
-
-    function openStructureModal(series, sourceState) {
-      const titleEl = document.getElementById('modal-struct-title');
-      const subEl = document.getElementById('modal-struct-sub');
-      titleEl.textContent = series.title;
-      subEl.textContent = series.variants[sourceState.variantKey].subtitle;
-      structModal.classList.remove('hidden');
-      if (modalViewer) modalViewer.destroy();
-      modalViewer = createSeriesViewer(modalCanvas, series, { ...sourceState });
-      buildHalideButtons(modalHalides, series, modalViewer, subEl);
-      buildControlStrip(modalControls, series, modalViewer, false);
-      requestAnimationFrame(() => modalViewer.render());
-    }
-
-    document.getElementById('close-struct-modal').addEventListener('click', () => {
-      structModal.classList.add('hidden');
-      if (modalViewer) { modalViewer.destroy(); modalViewer = null; }
-    });
-    structModal.addEventListener('click', (e) => {
-      if (e.target === structModal) {
-        structModal.classList.add('hidden');
-        if (modalViewer) { modalViewer.destroy(); modalViewer = null; }
-      }
-    });
-
-    function addSeriesCard(series) {
-      const card = document.createElement('article');
-      card.className = 'crystal-plate';
-      const initSub = series.variants[series.defaultVariant].subtitle;
-      card.innerHTML = `
-        <div class="crystal-plate__head">
-          <div style="min-width:0">
-            <h3 class="crystal-plate__title">${series.title}</h3>
-            <p class="series-sub crystal-plate__sub">${initSub}</p>
-          </div>
-          <div class="crystal-plate__tools">
-            <div class="halide-strip"></div>
-            <button type="button" class="enlarge-btn" title="Fullscreen 3D" aria-label="Enlarge ${series.title}">&#10530;</button>
-          </div>
-        </div>
-        <div class="crystal-viewport">
-          <canvas class="crystal-canvas" aria-label="Interactive 3D view of ${series.title}"></canvas>
-        </div>
-        <div class="controls-bar"></div>
-        <div class="crystal-plate__caption">${series.caption}</div>
-      `;
-      structGrid.appendChild(card);
-      const canvas = card.querySelector('canvas');
-      const controls = card.querySelector('.controls-bar');
-      const halideStrip = card.querySelector('.halide-strip');
-      const subEl = card.querySelector('.series-sub');
-      const viewer = createSeriesViewer(canvas, series);
-      buildHalideButtons(halideStrip, series, viewer, subEl);
-      buildControlStrip(controls, series, viewer, true);
-      card.querySelector('.enlarge-btn').addEventListener('click', () => openStructureModal(series, viewer.state));
-    }
-
-    STRUCTURE_SERIES.forEach(addSeriesCard);
-
-    document.getElementById('cif-upload-input').addEventListener('change', (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        const parsed = parseUploadedCIF(String(reader.result || ''), file.name);
-        if (!parsed) { showToast('Could not parse fractional coordinates from this CIF.'); return; }
-        addSeriesCard(parsed);
-        showToast(`Added ${parsed.title} to Crystal Structures`);
-      };
-      reader.readAsText(file);
-      e.target.value = '';
-    });
-
-    window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        citeModal.classList.add('hidden');
-        lightboxModal.classList.add('hidden');
-        posterModal.classList.add('hidden');
-        if (!structModal.classList.contains('hidden')) {
-          structModal.classList.add('hidden');
-          if (modalViewer) { modalViewer.destroy(); modalViewer = null; }
-        }
-      }
-    });
-  </script>
+  <script src="assets/js/structures-data.js" defer></script>
+  <script src="assets/js/crystal-viewer.js" defer></script>
+  <script src="assets/js/site.js" defer></script>
   <script src="assets/js/hero-space.js" defer></script>
 </body>
 </html>
