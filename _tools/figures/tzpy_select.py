@@ -5,7 +5,8 @@ viewed perpendicular to both the chain axis and the ligand long axis. Only compl
 and only I atoms bonded to a kept Pb. H atoms are not in the data set.
 Run: python3 _tools/figures/render_tzpy.py   (needs ase, networkx, povray)
 """
-import json, os
+import json, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np
 import networkx as nx
 from ase import Atoms
@@ -70,41 +71,19 @@ remap = {o: n for n, o in enumerate(idx)}
 bonds = [(remap[a], remap[b]) for a, b in bonds if a in keep and b in keep]
 at = at[idx]
 
-col = {'Pb': (0.33, 0.37, 0.43), 'I': (0.50, 0.27, 0.66), 'N': (0.20, 0.36, 0.90),
-       'C': (0.45, 0.45, 0.45), 'S': (0.93, 0.74, 0.16)}
-rad = {'Pb': 0.60, 'I': 0.56, 'N': 0.27, 'C': 0.25, 'S': 0.36}
-s2 = at.get_chemical_symbols()
-R = np.array([axis, bvec, view])
-at.positions = (at.positions - at.positions.mean(0)) @ R.T
-at.set_cell(np.zeros((3, 3)))
-os.makedirs('/tmp/prev/pov', exist_ok=True)
-cwd = os.getcwd(); os.chdir('/tmp/prev/pov')
-r = write('tzpy_i.pov', at, format='pov', rotation='0x', radii=[rad[s] for s in s2], colors=[col[s] for s in s2],
-          povray_settings=dict(canvas_width=1800, celllinewidth=0, background='White', camera_type='orthographic',
-                               textures=['jmol'] * len(at), bondatoms=[(a, b, (0, 0, 0)) for a, b in bonds],
-                               bondlinewidth=0.15, area_light=[(2., 3., 40.), 'White', .7, .7, 3, 3]))
-r.render()
-os.chdir(cwd)
-im0 = Image.open('/tmp/prev/pov/tzpy_i.png').convert('RGBA')
-im = Image.new('RGB', im0.size, 'white'); im.paste(im0, mask=im0.split()[3])
-bb = ImageChops.difference(im, Image.new('RGB', im.size, 'white')).getbbox()
-im = im.crop((max(bb[0] - 40, 0), max(bb[1] - 40, 0), min(bb[2] + 40, im.width), min(bb[3] + 40, im.height)))
-im.save('/tmp/prev/pov/tzpy_crop.png')
-
-# compose a single-column (89 mm) panel with element key and chain-axis arrow
-import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
-plt.rcParams.update({'font.family': 'sans-serif', 'font.sans-serif': ['Arial', 'Helvetica', 'Liberation Sans'], 'font.size': 6.5})
-MM = 1 / 25.4
-w, h = im.size
-fig = plt.figure(figsize=(89 * MM, 89 * MM * (h / w) * 0.86 + 10 * MM))
-ax = fig.add_axes([0.04, 0.1, 0.84, 0.88]); ax.imshow(im); ax.axis('off')
-leg = fig.add_axes([0.0, 0.0, 1, 0.08]); leg.axis('off'); leg.set_xlim(0, 1); leg.set_ylim(0, 1)
-for k, (el, c) in enumerate([('Pb', col['Pb']), ('I', col['I']), ('S', col['S']), ('N', col['N']), ('C', col['C'])]):
-    x = 0.2 + k * 0.13
-    leg.scatter([x], [0.5], s=40, color=c, edgecolors='none'); leg.text(x + 0.03, 0.5, el, va='center', fontsize=8.5)
-arr = fig.add_axes([0.89, 0.42, 0.1, 0.2]); arr.axis('off'); arr.set_xlim(0, 1); arr.set_ylim(0, 1)
-arr.annotate('', xy=(0.3, 1.0), xytext=(0.3, 0.0), arrowprops=dict(arrowstyle='-|>', lw=0.7, color='black', mutation_scale=6))
-arr.text(0.5, 0.5, 'b', fontsize=9, style='italic', va='center')
-fig.savefig(os.path.join(OUT, 'tzpy_i_render.png'), dpi=450, facecolor='white')
-fig.savefig('/tmp/prev/tzpy_panel.png', dpi=200, facecolor='white')
-print(im.size, len(at), len(bonds), len(keepL), 'ligands', chainx)
+# full PbX4N2 coordination for the polyhedra (vertices from the whole supercell, not only the shown ligands)
+_full_pos = pos; _full_sym = sym
+POLYV = {}
+_nb = {}
+for a_, b_, d_ in zip(i, j, d):
+    if _full_sym[a_] == 'Pb' and _full_sym[b_] in ('I', 'N') and d_ < (3.7 if _full_sym[b_] == 'I' else 2.95):
+        _nb.setdefault(a_, []).append(_full_pos[b_])
+for n_new, o in enumerate(idx):
+    if _full_sym[o] == 'Pb' and len(_nb.get(o, [])) >= 6:
+        POLYV[n_new] = _nb[o]
+ATOMS = [(e, p) for e, p in zip(at.get_chemical_symbols(), at.get_positions())]
+BONDS = [(a, b) for a, b in bonds]
+VIEW, UP = view, bvec
+if __name__ == '__main__':
+    from povrender import render
+    render(ATOMS, BONDS, VIEW, UP, '/tmp/toc/tzpy.png', width=1800, poly={'Pb': {'I', 'N'}}, poly_col={'Pb': (0.55, 0.45, 0.70)}, poly_alpha=0.55)
