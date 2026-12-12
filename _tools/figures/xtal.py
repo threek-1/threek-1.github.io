@@ -5,8 +5,8 @@ import numpy as np
 S = json.load(open('/tmp/claude-0/s/946667750021/scratchpad/fig/structures.json'))
 SER = {s['id']: s for s in S}
 
-COL = {'Pb': '#a3adc2', 'Cu': '#dc8a52', 'Na': '#c3a2ea', 'I': '#9061cf', 'Br': '#c0583f',
-       'Cl': '#5cc07c', 'S': '#e7c64a', 'N': '#5584e6', 'O': '#e3584d', 'C': '#838c9e', 'H': '#e9ebf0'}
+COL = {'Pb': '#5d6675', 'Cu': '#d07b3e', 'Na': '#9b7fd1', 'I': '#7a3fa3', 'Br': '#a8322d',
+       'Cl': '#2fa35a', 'S': '#e1b927', 'N': '#2f5fdc', 'O': '#e0352b', 'C': '#7d7d7d', 'H': '#f0f0f0'}
 RAD = {'Pb': .62, 'Cu': .50, 'Na': .46, 'I': .60, 'Br': .54, 'Cl': .48, 'S': .44,
        'N': .30, 'O': .30, 'C': .28, 'H': .17}
 ORG = set('C H N O S'.split())
@@ -52,7 +52,7 @@ def unit_cell(var):
     return at
 
 
-def build(sid, vid, window, hideH=True, keep=None, completion=True):
+def build(sid, vid, window, hideH=True, keep=None, completion=True, shell=False):
     s = SER[sid]; var = s['variants'][vid]
     M = np.array(var['cell'], float)  # rows a,b,c
     uc = unit_cell(var)
@@ -65,6 +65,8 @@ def build(sid, vid, window, hideH=True, keep=None, completion=True):
             if hideH and el == 'H': continue
             if keep and el not in keep: continue
             pool.append((el, g))
+    marg = np.array([8.5 / np.linalg.norm(M[k]) for k in range(3)])
+    pool = [p for p in pool if np.all((p[1] >= lo - marg) & (p[1] <= hi + marg))]
     els = [p[0] for p in pool]; F = np.array([p[1] for p in pool]); X = F @ M
     inwin = np.all((F >= lo - 1e-6) & (F <= hi + 1e-6), axis=1)
     N = len(pool)
@@ -92,6 +94,16 @@ def build(sid, vid, window, hideH=True, keep=None, completion=True):
             if np.all((cen >= lo - 1e-6) & (cen <= hi + 1e-6)): sel[idx] = True
         else:
             sel[idx] = inwin[idx]
+    if shell:
+        METAL = {'Pb', 'Cu', 'Na'}
+        add = []
+        for i in np.where(sel)[0]:
+            if els[i] not in METAL: continue
+            for j in range(N):
+                if sel[j] or els[j] in METAL: continue
+                m = BMAX.get(frozenset((els[i], els[j])))
+                if m and D[i, j] < m: add.append(j)
+        sel[add] = True
     idx = np.where(sel)[0]
     atoms = [(els[i], X[i]) for i in idx]
     bonds = []
@@ -121,7 +133,7 @@ def rot(vec, axis, ang):
 
 
 def render(atoms, bonds, view, up, box, scale=None, pad=10, rscale=1.0, bw=None, fog=0.45,
-           cell=None, cell_origin=None, ghost=None):
+           cell=None, cell_origin=None, ghost=None, poly=None, poly_op=0.34):
     """box = (x, y, w, h) in svg units. Returns svg string fragment."""
     r_, u_, v_ = basis(view, up)
     P = np.array([[a[1] @ r_, -(a[1] @ u_), a[1] @ v_] for a in atoms])
@@ -138,15 +150,40 @@ def render(atoms, bonds, view, up, box, scale=None, pad=10, rscale=1.0, bw=None,
         return fog * (z - zmin) / (zmax - zmin)
     bw = bw or max(1.1, scale * 0.16)
     items = []
+    hide = set()
+    if poly:
+        nb = {}
+        for a, b, kind in bonds:
+            if kind != 'solid': continue
+            for c_, l_ in ((a, b), (b, a)):
+                if atoms[c_][0] in poly and atoms[l_][0] in poly[atoms[c_][0]]:
+                    nb.setdefault(c_, []).append(l_)
+        for c_, ls in nb.items():
+            if len(ls) < 4: continue
+            P3 = np.array([atoms[l][1] for l in ls]); n = len(ls)
+            faces = []
+            for i, j, k in itertools.combinations(range(n), 3):
+                nrm = np.cross(P3[j] - P3[i], P3[k] - P3[i])
+                if np.linalg.norm(nrm) < 1e-6: continue
+                sd = (P3 - P3[i]) @ nrm
+                if np.all(sd <= 1e-3) or np.all(sd >= -1e-3): faces.append((i, j, k))
+            col = COL[atoms[c_][0]]
+            for f in faces:
+                q = Q[[ls[t] for t in f]]
+                z = q[:, 2].mean()
+                pts = ' '.join(f'{x:.1f},{y:.1f}' for x, y, _ in q)
+                items.append((z + 0.05, f'<polygon points="{pts}" fill="{col}" fill-opacity="{poly_op}" class="xg-poly"{op(fogv(z))}/>'))
+            for l in ls: hide.add(frozenset((c_, l)))
     for a, b, kind in bonds:
+        if frozenset((a, b)) in hide: continue
         A, B = Q[a], Q[b]; ea, eb = atoms[a][0], atoms[b][0]
         M = (A + B) / 2
         if kind == 'dash':
             items.append((M[2] + 0.01, f'<line x1="{A[0]:.1f}" y1="{A[1]:.1f}" x2="{B[0]:.1f}" y2="{B[1]:.1f}" stroke="{COL["Cu"]}" stroke-width="{bw*0.7:.2f}" stroke-dasharray="{bw*1.2:.1f} {bw*1.1:.1f}" stroke-linecap="round" opacity="{1-fogv(M[2]):.2f}"/>'))
             continue
-        for S_, E_, el in ((A, M, ea), (M, B, eb)):
-            z = (S_[2] + E_[2]) / 2
-            items.append((z + 0.02, f'<path d="M{S_[0]:.1f} {S_[1]:.1f}L{E_[0]:.1f} {E_[1]:.1f}" class="xb-{el}"{op(fogv(z))}/>'))
+        z = M[2]
+        items.append((z + 0.02, f'<g{op(fogv(z))}><path d="M{A[0]:.1f} {A[1]:.1f}L{B[0]:.1f} {B[1]:.1f}" class="xo" style="stroke-width:{bw+1.0:.2f}"/>'
+                      f'<path d="M{A[0]:.1f} {A[1]:.1f}L{M[0]:.1f} {M[1]:.1f}" class="xb-{ea}"/><path d="M{M[0]:.1f} {M[1]:.1f}L{B[0]:.1f} {B[1]:.1f}" class="xb-{eb}"/></g>'))
     for i, (el, _) in enumerate(atoms):
         q = Q[i]; rr = RAD[el] * scale * rscale
         items.append((q[2], f'<circle cx="{q[0]:.1f}" cy="{q[1]:.1f}" r="{rr:.1f}" class="xa-{el}"{op(fogv(q[2]))}/>'))
@@ -189,7 +226,7 @@ def axes_glyph(info, cell, x, y, L=16, labels='abc'):
 def defs():
     g = []
     for el, c in COL.items():
-        g.append(f'<radialGradient id="xg-{el}" cx="0.36" cy="0.32" r="0.75"><stop offset="0" stop-color="{mix(c, "#ffffff", .55)}"/><stop offset="0.45" stop-color="{c}"/><stop offset="1" stop-color="{mix(c, "#000000", .55)}"/></radialGradient>')
+        g.append(f'<radialGradient id="xg-{el}" cx="0.36" cy="0.32" r="0.75"><stop offset="0" stop-color="{mix(c, "#ffffff", .62)}"/><stop offset="0.5" stop-color="{c}"/><stop offset="1" stop-color="{mix(c, "#000000", .42)}"/></radialGradient>')
     return ''.join(g)
 
 

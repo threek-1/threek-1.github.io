@@ -6,8 +6,8 @@ from xtal import SER, build, render, axes_glyph, rot, COL, defs as xdefs
 
 OUT = '/home/user/threek-1.github.io/assets/figures'; os.makedirs(OUT, exist_ok=True)
 DIG = json.load(open('/tmp/claude-0/s/946667750021/scratchpad/digitized.json'))
-CBR, CI = '#e8916b', '#a68cf0'     # series colours: Br warm, I violet (match element hues, lifted for dark ground)
-CACC = '#dc9d6e'
+CBR, CI = '#d1495b', '#5e3c99'     # series colours: Br warm, I violet (match element hues, lifted for dark ground)
+CACC = '#c8692c'
 
 def esc(s): return s.replace('&', '&amp;').replace('<', '&lt;')
 
@@ -165,29 +165,30 @@ def fig_pc():
 # ------------------------------------------------------------------ band-edge schematic
 def fig_bands():
     w, h = 340, 250
-    o = []
-    o.append('<text x="4" y="13" class="fg-lt">f</text>')
-    # VB block
-    def block(x, y0, y1, label, sub, col):
-        o.append(f'<rect x="{x}" y="{y0}" width="96" height="{y1-y0}" rx="3" fill="{col}" opacity=".16"/>'
-                 f'<path d="M{x} {y0}h96" stroke="{col}" stroke-width="1.6"/>')
-    # left: Br, right: I
-    for i, (lab, eg, xc) in enumerate((('TJU-88(Br)', 2.41, 60), ('TJU-88(I)', 2.35, 196))):
-        top = 70; vbm = top + eg * 50
-        # CB
-        o.append(f'<rect x="{xc}" y="28" width="96" height="{top-28}" rx="3" fill="#6f8fb8" opacity=".18"/><path d="M{xc} {top}h96" stroke="#8fb0db" stroke-width="1.6"/>')
-        o.append(f'<rect x="{xc}" y="{vbm:.1f}" width="96" height="{214-vbm:.1f}" rx="3" fill="{CACC}" opacity=".18"/><path d="M{xc} {vbm:.1f}h96" stroke="{CACC}" stroke-width="1.6"/>')
-        col = CBR if i == 0 else CI
-        o.append(f'<path d="M{xc+48} {vbm-4:.1f}V{top+7}" stroke="{col}" stroke-width="1.4" marker-end="url(#fg-arr)"/>')
-        o.append(f'<text x="{xc+54}" y="{(top+vbm)/2+4:.1f}" class="fg-note fg-strong" style="fill:{col}">{eg:.2f} eV</text>')
-        o.append(f'<text x="{xc+48}" y="232" class="fg-lg" text-anchor="middle">{lab}</text>')
-    o.append('<text x="170" y="48" class="fg-note" text-anchor="middle">CBM · mna π* (C/N/O 2p) + Pb 6p</text>')
-    o.append('<text x="170" y="203" class="fg-note" text-anchor="middle">VBM · Cu 3d + S 3p</text>')
-    o.append(f'<text x="170" y="140" class="fg-note fg-dim" text-anchor="middle">MLCT</text>')
-    o.append('<path d="M14 214V30" class="fg-tick" marker-end="url(#fg-arr2)"/><text transform="translate(10 120) rotate(-90)" class="fg-tl" text-anchor="middle">E</text>')
-    body = ('<defs><marker id="fg-arr" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="context-stroke"/></marker>'
-            '<marker id="fg-arr2" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8z" class="fg-arrfill"/></marker></defs>') + ''.join(o)
-    return svg(w, h, body, 'Band-edge schematic from PDOS: Cu 3d and S 3p valence band, ligand pi-star conduction band')
+    o = ['<defs>'
+         '<linearGradient id="bd-cb" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#5b8bd9" stop-opacity=".55"/><stop offset="1" stop-color="#5b8bd9" stop-opacity=".04"/></linearGradient>'
+         '<linearGradient id="bd-vb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d07b3e" stop-opacity=".6"/><stop offset="1" stop-color="#d07b3e" stop-opacity=".04"/></linearGradient>'
+         + ''.join(f'<marker id="bd-{k}" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="{c}"/></marker>' for k, c in (('br', CBR), ('i', CI), ('k', '#222')))
+         + '</defs>']
+    o.append('<text x="4" y="13" class="fg-lt">f</text><text x="18" y="13" class="fg-st">Band-edge character (from PDOS)</text>')
+    o.append('<path d="M26 222V34" stroke="#222" stroke-width="1" marker-end="url(#bd-k)"/><text transform="translate(18 128) rotate(-90)" class="fg-at" text-anchor="middle">Energy</text>')
+    for i_, (lab, eg, xc, col, mk) in enumerate((('TJU-88(Br)', 2.41, 70, CBR, 'br'), ('TJU-88(I)', 2.35, 200, CI, 'i'))):
+        cbm = 74; vbm = cbm + eg * 44
+        o.append(f'<rect x="{xc}" y="30" width="92" height="{cbm-30}" fill="url(#bd-cb)"/><path d="M{xc} {cbm}h92" stroke="#2f5fb8" stroke-width="1.6"/>')
+        o.append(f'<rect x="{xc}" y="{vbm:.1f}" width="92" height="{214-vbm:.1f}" fill="url(#bd-vb)"/><path d="M{xc} {vbm:.1f}h92" stroke="#b5642a" stroke-width="1.6"/>')
+        # electron transfer arrow (MLCT) slightly slanted from Cu/S to ligand
+        o.append(f'<path d="M{xc+34} {vbm-3:.1f}L{xc+58} {cbm+4}" stroke="{col}" stroke-width="1.7" marker-end="url(#bd-{mk})"/>')
+        o.append(f'<circle cx="{xc+34}" cy="{vbm+6:.1f}" r="3.6" fill="#fff" stroke="{col}" stroke-width="1.2"/><circle cx="{xc+58}" cy="{cbm-6}" r="3.6" fill="{col}"/>')
+        o.append(f'<text x="{xc+62}" y="{(cbm+vbm)/2+4:.1f}" class="fg-note fg-strong" style="fill:{col}">{eg:.2f} eV</text>')
+        # photon squiggle
+        sx, sy = xc + 4, (cbm + vbm) / 2 - 18
+        d = f'M{sx} {sy}' + ''.join(f' q3 {-4 if t%2==0 else 4} 6 0' for t in range(4))
+        o.append(f'<path d="{d}" fill="none" stroke="#c8a400" stroke-width="1.3"/><path d="M{sx+24} {sy}l-4 -3v6z" fill="#c8a400"/><text x="{sx+6}" y="{sy-7}" class="fg-note" style="fill:#a88a00">hν</text>')
+        o.append(f'<text x="{xc+46}" y="234" class="fg-lg fg-strong" text-anchor="middle" style="fill:{col}">{lab}</text>')
+    o.append('<text x="181" y="46" class="fg-note" text-anchor="middle">CB: mna π* (C/N/O 2p) + Pb 6p</text>')
+    o.append('<text x="181" y="206" class="fg-note" text-anchor="middle">VB: Cu 3d + S 3p</text>')
+    o.append('<text x="181" y="140" class="fg-note fg-dim" text-anchor="middle">MLCT</text>')
+    return svg(w, h, ''.join(o), 'Band-edge schematic from PDOS: Cu 3d and S 3p valence band, ligand pi-star conduction band, MLCT excitation')
 
 # ------------------------------------------------------------------ synthesis route
 def mna_skeleton(x, y, s=1.0):
@@ -218,42 +219,51 @@ def mna_skeleton(x, y, s=1.0):
 
 def fig_route():
     w, h = 340, 250
-    o = ['<text x="4" y="13" class="fg-lt">a</text>']
-    # step boxes
-    o.append(mna_skeleton(46, 80, 1.0))
-    o.append('<text x="50" y="128" class="fg-lg" text-anchor="middle">H₂mna</text>')
-    o.append('<text x="50" y="141" class="fg-note fg-dim" text-anchor="middle">N, S, O donors</text>')
-    # arrow 1
-    def arrow(x1, x2, y, top, bot):
-        o.append(f'<path d="M{x1} {y}H{x2}" class="fg-flow" marker-end="url(#fg-arr3)"/>'
-                 f'<text x="{(x1+x2)/2}" y="{y-7}" class="fg-note fg-strong" text-anchor="middle">{top}</text>'
-                 f'<text x="{(x1+x2)/2}" y="{y+14}" class="fg-note fg-dim" text-anchor="middle">{bot}</text>')
-    arrow(108, 152, 82, '+ Cu', 'solvoth.')
-    # Cu-mna node
-    o.append(f'<rect x="156" y="56" width="62" height="54" rx="8" class="fg-box"/>'
-             f'<circle cx="187" cy="76" r="10" fill="{COL["Cu"]}" opacity=".9"/><text x="187" y="79.5" class="fg-atom" text-anchor="middle" style="fill:#1a1310">Cu</text>'
-             f'<text x="187" y="102" class="fg-lg" text-anchor="middle">Cu–mna</text>')
-    o.append('<text x="187" y="128" class="fg-note fg-dim" text-anchor="middle">pre-assembled</text><text x="187" y="140" class="fg-note fg-dim" text-anchor="middle">Cu–S/N units</text>')
-    arrow(224, 274, 82, '+ PbX₂', 'solvoth.')
-    # product node: mini layer glyph
-    o.append('<rect x="280" y="50" width="52" height="66" rx="8" class="fg-box"/>')
-    for r_ in range(3):
-        yy = 62 + r_ * 18
-        o.append(f'<path d="M288 {yy}l9 6l9 -6l9 6l9 -6" fill="none" stroke="{COL["Pb"]}" stroke-width="1.3"/>')
-        for k in range(5):
-            cc = COL['Pb'] if k % 2 == 0 else COL['Cu']
-            o.append(f'<circle cx="{288+k*9}" cy="{yy + (0 if k%2==0 else 6)}" r="2.3" fill="{cc}"/>')
-    o.append('<text x="306" y="128" class="fg-lg" text-anchor="middle">TJU-88(X)</text><text x="306" y="140" class="fg-note fg-dim" text-anchor="middle">X = Br, I</text>')
-    # bottom notes: HSAB logic
-    o.append('<path d="M16 162H324" class="fg-rule"/>')
-    rows = [('soft–soft', 'Cu⁺ ← S (thiolate), N (pyridyl)', COL['Cu']),
-            ('borderline', 'Pb²⁺ ← O (carboxylate), X⁻', COL['Pb']),
-            ('result', 'P−1 layers; Br and I strictly isostructural', CACC)]
-    for k, (a, b, c) in enumerate(rows):
-        yy = 184 + k * 20
-        o.append(f'<circle cx="22" cy="{yy-3.5}" r="3" fill="{c}"/><text x="32" y="{yy}" class="fg-note fg-strong">{a}</text><text x="104" y="{yy}" class="fg-note">{b}</text>')
-    body = ('<defs><marker id="fg-arr3" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" class="fg-arrfill"/></marker></defs>') + ''.join(o)
-    return svg(w, h, body, 'Stepwise synthesis: H2mna plus Cu gives a Cu–mna precursor, which with PbX2 gives TJU-88(X)')
+    M = np.array(SER['pbcu']['variants']['I']['cell']); a, b, c = M
+    n = np.cross(c, a)
+    o = ['<defs>'
+         '<radialGradient id="rt-g1" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#f3c39b" stop-opacity=".75"/><stop offset=".6" stop-color="#f7dcc4" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>'
+         '<radialGradient id="rt-g2" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#c9d3e6" stop-opacity=".8"/><stop offset=".6" stop-color="#e2e8f3" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>'
+         '<linearGradient id="rt-ar" x1="0" x2="1"><stop offset="0" stop-color="#b9b9b9"/><stop offset="1" stop-color="#4a4a4a"/></linearGradient>'
+         '<marker id="rt-head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1L10 5L0 9z" fill="#4a4a4a"/></marker>'
+         '</defs>']
+    o.append('<text x="4" y="13" class="fg-lt">a</text><text x="18" y="13" class="fg-st">Stepwise assembly</text>')
+    # ligand
+    o.append(mna_skeleton(36, 94, 0.9))
+    o.append('<text x="42" y="140" class="fg-lg fg-strong" text-anchor="middle">H₂mna</text>')
+    # Cu-mna unit rendered from the crystal: Cu2S2 core with two mna ligands
+    at, bo, _ = build('pbcu', 'I', [(0, 1), (0, 1), (0, 1)], keep=set('Cu S N O C'.split()))
+    X = np.array([p[1] for p in at])
+    cu = [i for i, p in enumerate(at) if p[0] == 'Cu']
+    cen = X[cu].mean(0)
+    # keep the connected unit around the Cu pair
+    keepi = [i for i in range(len(at)) if np.linalg.norm(X[i] - cen) < 6.2]
+    remap = {k: t for t, k in enumerate(keepi)}
+    at2 = [at[k] for k in keepi]; bo2 = [(remap[x], remap[y], z) for x, y, z in bo if x in remap and y in remap]
+    o.append('<circle cx="170" cy="92" r="52" fill="url(#rt-g1)"/>')
+    frag, _ = render(at2, bo2, rot(a, n, 0.35), n, (126, 52, 88, 80), pad=2, fog=.2)
+    o.append(frag)
+    o.append('<text x="170" y="140" class="fg-lg fg-strong" text-anchor="middle">Cu₂(mna)₂ unit</text>')
+    # framework
+    at3, bo3, _ = build('pbcu', 'I', [(0, 1), (0.02, 1.98), (0, 2)])
+    o.append('<circle cx="292" cy="92" r="54" fill="url(#rt-g2)"/>')
+    frag3, _ = render(at3, bo3, rot(a, n, 0.12), n, (252, 46, 80, 92), pad=1, fog=.25)
+    o.append(frag3)
+    o.append('<text x="292" y="140" class="fg-lg fg-strong" text-anchor="middle">TJU-88(X)</text>')
+    for x1, x2, top, bot in ((92, 118, 'Cu', 'Δ'), (218, 246, 'PbX₂', 'Δ')):
+        o.append(f'<path d="M{x1} 92H{x2}" stroke="#4a4a4a" stroke-width="1.3" marker-end="url(#rt-head)"/>'
+                 f'<text x="{(x1+x2)/2}" y="84" class="fg-note fg-strong" text-anchor="middle">{top}</text>'
+                 f'<text x="{(x1+x2)/2}" y="106" class="fg-note fg-dim" text-anchor="middle">{bot}</text>')
+    o.append('<text x="170" y="153" class="fg-note fg-dim" text-anchor="middle">Δ = solvothermal</text>')
+    o.append('<path d="M16 164H324" class="fg-rule"/>')
+    rows = [('soft–soft', 'Cu⁺ binds thiolate S and pyridyl N', COL['Cu']),
+            ('hard–borderline', 'Pb²⁺ binds carboxylate O and X⁻', COL['Pb']),
+            ('outcome', 'isostructural P−1 layers for X = Br, I', CACC)]
+    for k, (t1, t2, col) in enumerate(rows):
+        yy = 186 + k * 20
+        o.append(f'<rect x="16" y="{yy-10}" width="96" height="14" rx="7" fill="{col}" fill-opacity=".14"/><circle cx="25" cy="{yy-3}" r="3" fill="{col}"/>'
+                 f'<text x="32" y="{yy}" class="fg-note fg-strong">{t1}</text><text x="122" y="{yy}" class="fg-note">{t2}</text>')
+    return svg(w, h, ''.join(o), 'Stepwise assembly: H2mna and Cu form a Cu2(mna)2 unit, which with PbX2 builds TJU-88(X)')
 
 # ------------------------------------------------------------------ structures
 def legend_elems(els, x, y, step=None):
@@ -267,16 +277,18 @@ def struct_panel(letter, frag, glyph, title, w=340, h=250, leg=None, label=''):
     body = frag + glyph + f'<text x="4" y="13" class="fg-lt">{letter}</text><text x="18" y="13" class="fg-st">{title}</text>' + (leg or '')
     return svg(w, h, body, label or title)
 
+PPB = {'Pb': {'I', 'S', 'O'}}
+
 def pbcu_structs():
     M = np.array(SER['pbcu']['variants']['I']['cell']); a, b, c = M
     n = np.cross(c, a)
     out = []
-    at, bo, _ = build('pbcu', 'I', [(0, 1), (-0.05, 2.95), (0, 2)])
-    f, info = render(at, bo, rot(a, n, 0.12), n, (0, 18, 340, 214), pad=8)
+    at, bo, _ = build('pbcu', 'I', [(0, 1), (-0.05, 2.95), (0, 3)])
+    f, info = render(at, bo, rot(a, n, 0.12), n, (0, 18, 340, 210), pad=6, fog=.3)
     out.append(struct_panel('b', f, axes_glyph(info, M, 30, 232), 'Layer stacking, view ≈ a',
                             leg=legend_elems(['Pb', 'Cu', 'I', 'S', 'O', 'N', 'C'], 70, 240, 34), label='TJU-88(I) packing: Pb–Cu layers stacked with mna ligands'))
     at, bo, _ = build('pbcu', 'I', [(0, 4), (0.08, 0.92), (0, 1.6)])
-    f, info = render(at, bo, rot(-n, a, 0.18), np.cross(n, a), (0, 18, 340, 222), pad=6)
+    f, info = render(at, bo, rot(-n, a, 0.18), np.cross(n, a), (0, 18, 340, 222), pad=6, fog=.3)
     out.append(struct_panel('c', f, axes_glyph(info, M, 30, 232), 'One layer, face-on', label='One TJU-88(I) layer viewed face-on'))
     at, bo, _ = build('pbcu', 'I', [(0, 5), (0, 1), (0, 1)], keep=set('Pb Cu S I'.split()))
     upv = np.cross(rot(c, a, 0.4), a)
@@ -288,20 +300,20 @@ def pbcu_structs():
 def tmof_structs():
     M = np.array(SER['tmof24']['variants']['Cl']['cell'])
     out = []
-    at, bo, _ = build('tmof24', 'Cl', [(-0.02, 1.02), (-0.02, 1.02), (0, 1)])
-    f, info = render(at, bo, -rot(M[2], [1, 0, 0], 0.08), M[1], (0, 18, 340, 210), cell=M, rscale=1.05, pad=4)
+    at, bo, _ = build('tmof24', 'Cl', [(-0.02, 2.02), (-0.02, 2.02), (0, 1)], shell=True)
+    f, info = render(at, bo, -rot(M[2], [1, 0, 0], 0.06), M[1], (0, 18, 340, 214), rscale=1.15, pad=2, fog=.2, poly={'Pb': {'Cl', 'O'}}, poly_op=.5)
     out.append(struct_panel('a', f, axes_glyph(info, M, 30, 232), 'TMOF-24, view down c',
-                            leg=legend_elems(['Pb', 'Na', 'Cl', 'O', 'C'], 200, 240, 28), label='TMOF-24 viewed down c showing channels'))
+                            leg=legend_elems(['Pb', 'Na', 'Cl', 'O', 'C'], 196, 244, 28), label='TMOF-24 viewed down c showing channels'))
     return out
 
 def tzpy_structs():
     out = []
     for L, v, vol in (('a', 'Cl', '839.9'), ('b', 'Br', '872.0'), ('c', 'I', '935.1')):
         M = np.array(SER['tzpy']['variants'][v]['cell'])
-        at, bo, _ = build('tzpy', v, [(0, 1), (0, 3), (0, 1)])
+        at, bo, _ = build('tzpy', v, [(0, 1), (0, 3), (0, 1)], shell=True)
         view = rot(np.cross(M[1], M[0]), M[1], 0.22)
-        f, info = render(at, bo, view, M[1], (0, 20, 240, 224), pad=6)
-        out.append(struct_panel(L, f, axes_glyph(info, M, 30, 232), f'TzPy–PbX₂, X = {v}', w=240, h=250,
+        f, info = render(at, bo, view, M[1], (0, 20, 240, 224), pad=6, fog=.28, poly={'Pb': {'Cl', 'Br', 'I', 'N'}}, poly_op=.42)
+        out.append(struct_panel(L, f, axes_glyph(info, M, 24, 236, L=12), f'TzPy–PbX₂, X = {v}', w=240, h=250,
                                 leg=f'<text x="232" y="244" class="fg-note fg-dim" text-anchor="end">V = {vol} Å³</text>',
                                 label=f'TzPy–Pb{v}2 chain structure'))
     return out

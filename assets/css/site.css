@@ -536,7 +536,7 @@ dialog[open] { animation: dlg-in .45s var(--ease); }
 .xg-ax-l { stroke: var(--ink-2); stroke-width: 1; }
 .xg-ax-dot { fill: var(--ink-2); }
 /* crystal atoms and half-bonds */
-.xa-Pb{fill:url(#xg-Pb)}.xb-Pb{stroke:#a3adc2;stroke-linecap:round}.xa-Cu{fill:url(#xg-Cu)}.xb-Cu{stroke:#dc8a52;stroke-linecap:round}.xa-Na{fill:url(#xg-Na)}.xb-Na{stroke:#c3a2ea;stroke-linecap:round}.xa-I{fill:url(#xg-I)}.xb-I{stroke:#9061cf;stroke-linecap:round}.xa-Br{fill:url(#xg-Br)}.xb-Br{stroke:#c0583f;stroke-linecap:round}.xa-Cl{fill:url(#xg-Cl)}.xb-Cl{stroke:#5cc07c;stroke-linecap:round}.xa-S{fill:url(#xg-S)}.xb-S{stroke:#e7c64a;stroke-linecap:round}.xa-N{fill:url(#xg-N)}.xb-N{stroke:#5584e6;stroke-linecap:round}.xa-O{fill:url(#xg-O)}.xb-O{stroke:#e3584d;stroke-linecap:round}.xa-C{fill:url(#xg-C)}.xb-C{stroke:#838c9e;stroke-linecap:round}.xa-H{fill:url(#xg-H)}.xb-H{stroke:#e9ebf0;stroke-linecap:round}
+.xa-Pb{fill:url(#xg-Pb)}.xb-Pb{stroke:#5d6675;stroke-linecap:round}.xa-Cu{fill:url(#xg-Cu)}.xb-Cu{stroke:#d07b3e;stroke-linecap:round}.xa-Na{fill:url(#xg-Na)}.xb-Na{stroke:#9b7fd1;stroke-linecap:round}.xa-I{fill:url(#xg-I)}.xb-I{stroke:#7a3fa3;stroke-linecap:round}.xa-Br{fill:url(#xg-Br)}.xb-Br{stroke:#a8322d;stroke-linecap:round}.xa-Cl{fill:url(#xg-Cl)}.xb-Cl{stroke:#2fa35a;stroke-linecap:round}.xa-S{fill:url(#xg-S)}.xb-S{stroke:#e1b927;stroke-linecap:round}.xa-N{fill:url(#xg-N)}.xb-N{stroke:#2f5fdc;stroke-linecap:round}.xa-O{fill:url(#xg-O)}.xb-O{stroke:#e0352b;stroke-linecap:round}.xa-C{fill:url(#xg-C)}.xb-C{stroke:#7d7d7d;stroke-linecap:round}.xa-H{fill:url(#xg-H)}.xb-H{stroke:#f0f0f0;stroke-linecap:round}
 .figset__svg { display: block; width: 100%; }
 .xg-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
 
@@ -562,3 +562,15 @@ dialog[open] { animation: dlg-in .45s var(--ease); }
 .fg-lead { stroke: rgba(var(--ink-rgb), .35); stroke-width: .8; fill: none; }
 .fg-keep .fg-bond { stroke: #7fa6e8; }
 .fg-blue { stroke: #7fa6e8; }
+
+/* figures are typeset as publication panels: white ground, near-black type */
+.fg { --ink: #141414; --ink-2: #333; --ink-3: #6a6a6a; --ink-rgb: 20, 20, 20; --surface: #fff; --cu: #c8692c; --line-2: rgba(0,0,0,.2); }
+.figset__panel { background: #fff; border-color: rgba(255,255,255,.06); }
+.figset__panel:hover { border-color: rgba(255,255,255,.3); }
+.lightbox__svg { background: #fff; }
+.fg-frame, .fg-tick { stroke: #1a1a1a; stroke-width: .8; }
+.fg-tl { fill: #3a3a3a; }
+.xa-H { stroke: rgba(0,0,0,.3); }
+[class^="xa-"] { stroke: rgba(0,0,0,.42); stroke-width: .4; }
+.xo { stroke: rgba(0,0,0,.55); stroke-linecap: round; fill: none; }
+.xg-poly { stroke: rgba(0,0,0,.45); stroke-width: .45; stroke-linejoin: round; }
