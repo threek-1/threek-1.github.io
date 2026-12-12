@@ -1,0 +1,205 @@
+/* Hero · deep particle space
+   Quiet, slow, layered: star dust + PbCu(mna)I lattice in the background,
+   a particle-built title in front, floating status tags in the corners. */
+
+.hero-section.hero-space {
+  --hs-ground-1: #0d1530;
+  --hs-ground-2: #070b1b;
+  --hs-ground-3: #04060d;
+  --hs-ink: oklch(96% 0.015 255);
+  --hs-muted: oklch(78% 0.035 260);
+  --hs-faint: oklch(70% 0.03 262 / 0.75);
+  --hs-line: oklch(85% 0.03 260 / 0.18);
+  --hs-glow: oklch(80% 0.09 290);
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  min-height: calc(100svh - 66px);
+  padding-block: clamp(5.5rem, 13vh, 8.5rem) clamp(5rem, 12vh, 8rem);
+  background:
+    radial-gradient(110% 85% at 72% 42%, var(--hs-ground-1) 0%, var(--hs-ground-2) 52%, var(--hs-ground-3) 100%);
+  color: var(--hs-ink);
+}
+
+/* hand the deep ground back to the page's navy below */
+.hero-space::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 160px;
+  background: linear-gradient(to bottom, transparent, var(--color-paper));
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hs-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  display: block;
+}
+
+.hs-inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+}
+
+.hs-title-wrap {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+}
+
+.hs-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2.6rem, 10.4vw, 10.25rem);
+  line-height: 1;
+  letter-spacing: 0.012em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--hs-ink);
+  transition: color 1.2s ease;
+}
+
+/* once the particle canvas is running, the real heading stays for
+   screen readers and layout but hands its glyphs to the particles */
+.hero-space.is-live .hs-title {
+  color: transparent;
+}
+
+.hs-title-canvas {
+  position: absolute;
+  pointer-events: none;
+  display: block;
+}
+
+.hs-sub {
+  margin-top: clamp(0.75rem, 1.6vw, 1.25rem);
+  font-family: var(--font-body);
+  font-size: clamp(1.05rem, 1.6vw, 1.4rem);
+  letter-spacing: 0.32em;
+  color: var(--hs-muted);
+}
+
+.hs-row {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(2rem, 4vw, 4.5rem);
+  align-items: start;
+  margin-top: clamp(2.25rem, 5vh, 3.5rem);
+}
+
+.hero-space .hero-lead {
+  margin-top: 0;
+  color: var(--hs-muted);
+}
+
+.hero-space .dossier-block {
+  background: oklch(20% 0.05 264 / 0.5);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+/* entrance: one slow, orchestrated reveal */
+.hs-reveal {
+  opacity: 0;
+  transform: translate3d(0, 10px, 0);
+  animation: hs-rise 1.8s cubic-bezier(.22, .7, .2, 1) forwards;
+}
+.hs-reveal--1 { animation-delay: 1.4s; }
+.hs-reveal--2 { animation-delay: 1.75s; }
+.hs-reveal--3 { animation-delay: 2.1s; }
+
+@keyframes hs-rise {
+  to { opacity: 1; transform: none; }
+}
+
+/* ---------- floating system-status tags ---------- */
+.hs-tag {
+  position: absolute;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  font-family: var(--font-outlier);
+  font-size: 0.75rem;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  color: var(--hs-faint);
+  white-space: nowrap;
+  opacity: 0;
+  animation:
+    hs-fade 2.4s ease forwards,
+    hs-float var(--hs-float-dur, 11s) ease-in-out infinite;
+  animation-delay: var(--hs-delay, 2.4s), 0s;
+}
+.hs-tag--tl { top: clamp(1.25rem, 3vh, 2rem); left: clamp(1.25rem, 3vw, 2.5rem); --hs-float-dur: 12s; --hs-delay: 2.6s; }
+.hs-tag--tr { top: clamp(1.25rem, 3vh, 2rem); right: clamp(1.25rem, 3vw, 2.5rem); --hs-float-dur: 14s; --hs-delay: 3s; }
+.hs-tag--bl { bottom: clamp(1.5rem, 4vh, 2.5rem); left: clamp(1.25rem, 3vw, 2.5rem); --hs-float-dur: 13s; --hs-delay: 3.4s; }
+.hs-tag--br { bottom: clamp(1.25rem, 3.6vh, 2.25rem); right: clamp(1rem, 2.6vw, 2.25rem); --hs-float-dur: 10s; --hs-delay: 3.8s; }
+
+.hs-tag .hs-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: oklch(82% 0.11 160);
+  box-shadow: 0 0 10px oklch(82% 0.11 160 / 0.7);
+  animation: hs-pulse 3.6s ease-in-out infinite;
+}
+
+.hs-tag .hs-sep { opacity: 0.45; }
+
+.hs-sound {
+  min-height: 44px;
+  padding: 0 0.9rem;
+  border: 1px solid var(--hs-line);
+  border-radius: 999px;
+  color: var(--hs-faint);
+  transition: color .6s ease, border-color .6s ease, background-color .6s ease;
+}
+.hs-sound:hover { color: var(--hs-ink); border-color: oklch(85% 0.03 260 / 0.4); }
+.hs-sound[aria-pressed="true"] { color: var(--hs-ink); }
+.hs-sound svg { width: 16px; height: 16px; flex: none; }
+.hs-sound .hs-bars rect { transform-origin: center bottom; transform-box: fill-box; }
+.hs-sound[aria-pressed="true"] .hs-bars rect { animation: hs-eq 2.8s ease-in-out infinite; }
+.hs-sound[aria-pressed="true"] .hs-bars rect:nth-child(2) { animation-delay: -0.9s; }
+.hs-sound[aria-pressed="true"] .hs-bars rect:nth-child(3) { animation-delay: -1.7s; }
+
+@keyframes hs-fade { to { opacity: 1; } }
+@keyframes hs-float {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -7px, 0); }
+}
+@keyframes hs-pulse {
+  0%, 100% { opacity: .45; transform: scale(.85); }
+  50% { opacity: 1; transform: scale(1); }
+}
+@keyframes hs-eq {
+  0%, 100% { transform: scaleY(.45); }
+  50% { transform: scaleY(1); }
+}
+
+@media (max-width: 900px) {
+  .hero-section.hero-space {
+    min-height: auto;
+    padding-block: 5.5rem 6.5rem;
+  }
+  .hs-row { grid-template-columns: 1fr; }
+  .hs-title { font-size: 13.4vw; }
+  .hs-tag--tl, .hs-tag--bl { display: none; }
+  .hs-tag { font-size: 0.6875rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hs-reveal, .hs-tag { animation: none; opacity: 1; transform: none; }
+  .hs-tag .hs-dot, .hs-sound .hs-bars rect { animation: none !important; }
+  .hs-title { transition: none; }
+}
