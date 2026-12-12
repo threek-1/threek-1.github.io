@@ -6,10 +6,10 @@
   --hs-ground-1: var(--hero-1, #0d1530);
   --hs-ground-2: var(--hero-2, #070b1b);
   --hs-ground-3: var(--hero-3, #04060d);
-  --hs-ink: oklch(96% 0.015 255);
-  --hs-muted: oklch(78% 0.035 260);
-  --hs-faint: oklch(70% 0.03 262 / 0.75);
-  --hs-line: oklch(85% 0.03 260 / 0.18);
+  --hs-ink: oklch(95% 0.012 75);
+  --hs-muted: oklch(78% 0.018 75);
+  --hs-faint: oklch(70% 0.015 75 / 0.75);
+  --hs-line: oklch(85% 0.015 75 / 0.18);
   --hs-glow: oklch(80% 0.09 290);
 
   position: relative;
@@ -163,7 +163,7 @@
   color: var(--hs-faint);
   transition: color .6s ease, border-color .6s ease, background-color .6s ease;
 }
-.hs-sound:hover { color: var(--hs-ink); border-color: oklch(85% 0.03 260 / 0.4); }
+.hs-sound:hover { color: var(--hs-ink); border-color: oklch(85% 0.015 75 / 0.4); }
 .hs-sound[aria-pressed="true"] { color: var(--hs-ink); }
 .hs-sound svg { width: 16px; height: 16px; flex: none; }
 .hs-sound .hs-bars rect { transform-origin: center bottom; transform-box: fill-box; }
