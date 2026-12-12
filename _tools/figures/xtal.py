@@ -1,8 +1,8 @@
 """Orthographic ball-and-stick SVG renderer for the site's structure data."""
-import json, math, re, itertools
+import json, math, os, re, itertools
 import numpy as np
 
-S = json.load(open('/tmp/claude-0/s/946667750021/scratchpad/fig/structures.json'))
+S = json.load(open(os.path.join(os.path.dirname(__file__), 'structures.json')))
 SER = {s['id']: s for s in S}
 
 COL = {'Pb': '#5d6675', 'Cu': '#d07b3e', 'Na': '#9b7fd1', 'I': '#7a3fa3', 'Br': '#a8322d',

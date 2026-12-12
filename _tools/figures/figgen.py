@@ -4,8 +4,9 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(__file__))
 from xtal import SER, build, render, axes_glyph, rot, COL, defs as xdefs
 
-OUT = '/home/user/threek-1.github.io/assets/figures'; os.makedirs(OUT, exist_ok=True)
-DIG = json.load(open('/tmp/claude-0/s/946667750021/scratchpad/digitized.json'))
+OUT = os.path.join(os.path.dirname(__file__), '..', '..', 'assets', 'figures'); os.makedirs(OUT, exist_ok=True)
+_DIGP = '/tmp/claude-0/s/946667750021/scratchpad/digitized.json'   # digitised curves (not in repo)
+DIG = json.load(open(_DIGP)) if os.path.exists(_DIGP) else {}
 CBR, CI = '#d1495b', '#5e3c99'     # series colours: Br warm, I violet (match element hues, lifted for dark ground)
 CACC = '#c8692c'
 
