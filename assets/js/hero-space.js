@@ -21,6 +21,8 @@
     PAL.star2 = v('--hs-star-2', '#9aa6d8');
     PAL.bond = v('--hs-bond', 'rgb(150,168,240)');
     PAL.bondCu = v('--hs-bond-cu', 'rgb(240,170,120)');
+    PAL.light = v('--hs-mode', 'dark') === 'light';
+    PAL.atomShade = parseFloat(v('--hs-atom-shade', '1')) || 1;
   }
   readPalette();
   if (!hero) return;
@@ -317,7 +319,7 @@
 
   function drawTitle(t) {
     tctx.clearRect(0, 0, TW, TH);
-    tctx.globalCompositeOperation = 'lighter';
+    tctx.globalCompositeOperation = PAL.light ? 'source-over' : 'lighter';
     const intro = reduceMotion ? 1 : Math.min(1, (t - introStart) / 2400);
     // calm particles: cool white
     tctx.fillStyle = PAL.calm;
@@ -489,7 +491,8 @@
       const el = EL[atoms[q.i].e] || EL.C;
       const r = el.r * q.p * (narrow ? 0.85 : 1);
       bctx.globalAlpha = base * (0.25 + 0.75 * q.f);
-      bctx.fillStyle = `rgb(${el.c[0]},${el.c[1]},${el.c[2]})`;
+      const k = PAL.atomShade;
+      bctx.fillStyle = `rgb(${el.c[0] * k | 0},${el.c[1] * k | 0},${el.c[2] * k | 0})`;
       bctx.beginPath(); bctx.arc(q.x, q.y, r, 0, TAU); bctx.fill();
       if (atoms[q.i].e === 'Pb' || atoms[q.i].e === 'Cu') {
         bctx.globalAlpha = base * 0.18 * q.f;
