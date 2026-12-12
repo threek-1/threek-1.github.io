@@ -574,3 +574,4 @@ dialog[open] { animation: dlg-in .45s var(--ease); }
 [class^="xa-"] { stroke: rgba(0,0,0,.42); stroke-width: .4; }
 .xo { stroke: rgba(0,0,0,.55); stroke-linecap: round; fill: none; }
 .xg-poly { stroke: rgba(0,0,0,.45); stroke-width: .45; stroke-linejoin: round; }
+.figset--single .figset__grid { grid-template-columns: minmax(0, 1fr); max-width: var(--maxw, 520px); }

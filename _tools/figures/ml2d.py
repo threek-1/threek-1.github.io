@@ -13,10 +13,14 @@ CDI = '#b23a48'      # endpoint disagreement
 
 
 def fig_mae():
-    rows = [('SOAP+Ridge', 0.2298, (0.1812, 0.2918), None, CACC),
-            ('CompositionNet', 0.2830, (0.2300, 0.3485), 0.0025, CNN),
-            ('ContinuousFilterNet', 0.2863, (0.2331, 0.3580), 0.0109, CNN),
-            ('GatedCrystalNet', 0.2908, (0.2402, 0.3561), 0.0146, CNN)]
+    # fig1a_model_scores.csv / fig1a_seed_ticks.csv (seeds 20261028-30, pooled 5-fold OOF, n = 168)
+    rows = [('SOAP+Ridge', 0.229818, (0.181221, 0.291783), None, CACC),
+            ('CompositionNet', 0.283004, (0.230037, 0.348486), 0.002534, CNN),
+            ('ContinuousFilterNet', 0.286251, (0.233145, 0.357991), 0.010914, CNN),
+            ('GatedCrystalNet', 0.290758, (0.240157, 0.356056), 0.014642, CNN)]
+    seeds = {'CompositionNet': (0.281179, 0.285896, 0.281936),
+             'ContinuousFilterNet': (0.292228, 0.273654, 0.292870),
+             'GatedCrystalNet': (0.300116, 0.273885, 0.298275)}
     p = Plot(340, 250, xr=(0.15, 0.50), yr=(0, 4.6), m=(112, 14, 30, 42))
     for xv, lab in ((0.4683, 'train mean'), (0.4744, 'median')):
         p.add(f'<path d="M{p.X(xv):.1f} {p.t}V{p.t+p.ph}" stroke="{CGR}" stroke-width=".9" stroke-dasharray="3 2.5"/>')
@@ -25,10 +29,12 @@ def fig_mae():
     for i, (lab, m, ci, sd, c) in enumerate(rows):
         y = 3.5 - i; Y = p.Y(y)
         p.add(f'<path d="M{p.X(ci[0]):.1f} {Y:.1f}H{p.X(ci[1]):.1f}M{p.X(ci[0]):.1f} {Y-3.5:.1f}v7M{p.X(ci[1]):.1f} {Y-3.5:.1f}v7" stroke="{c}" stroke-width="1.3" fill="none"/>')
+        for v in seeds.get(lab, ()):
+            p.add(f'<path d="M{p.X(v):.1f} {Y-6.5:.1f}v13" stroke="{c}" stroke-width="1.1" opacity=".75"/>')
         if sd is None:
             p.add(f'<path d="M{p.X(m):.1f} {Y-5:.1f}l5 5l-5 5l-5 -5z" fill="#fff" stroke="{c}" stroke-width="1.6"/>')
         else:
-            p.add(f'<circle cx="{p.X(m):.1f}" cy="{Y:.1f}" r="4" fill="{c}"/>')
+            p.add(f'<circle cx="{p.X(m):.1f}" cy="{Y:.1f}" r="3.6" fill="{c}" stroke="#fff" stroke-width="1"/>')
         p.add(f'<text x="{p.X(m):.1f}" y="{Y-9:.1f}" class="fg-note fg-strong" text-anchor="middle" style="fill:{c}">{m:.3f}</text>')
         p.add(f'<text x="{p.l-8}" y="{Y-1:.1f}" class="fg-lg" text-anchor="end">{lab}</text>')
         sub = 'deterministic' if sd is None else f'seed SD {sd:.4f}'
@@ -86,7 +92,7 @@ def fig_libs():
     p.text(8.85, 0.69, 'IQR 90–118 · max 171 meV', 'fg-note fg-dim', 'end')
     p.frame([], [0, 0.25, 0.5, 0.75, 1.0], 'Empa2026 library (44 positions each)', 'Fraction discordant',
             yfmt=lambda v: f'{v:.2f}')
-    p.letter('c')
+    p.letter('b')
     return p.out('Strongest-slope and lowest-energy endpoint rules disagree at 69 of 396 positions, all in libraries K100, K101 and K103')
 
 
