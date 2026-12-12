@@ -110,10 +110,45 @@
     if (d) d.showModal();
   }));
 
+  // ---------------------------------------------------------------- research figures (SVG, loaded when visible)
+  const svgCache = new Map();
+  function loadSvg(el) {
+    const url = el.dataset.svg;
+    if (!url || el.dataset.loaded) return Promise.resolve();
+    el.dataset.loaded = '1';
+    if (!svgCache.has(url)) svgCache.set(url, fetch(url).then((r) => (r.ok ? r.text() : '')).catch(() => ''));
+    return svgCache.get(url).then((txt) => { if (txt) el.innerHTML = txt; else delete el.dataset.loaded; });
+  }
+  const svgEls = $$('[data-svg]');
+  if ('IntersectionObserver' in window) {
+    const fio = new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (e.isIntersecting) { fio.unobserve(e.target); loadSvg(e.target); }
+    }), { rootMargin: '600px 0px' });
+    svgEls.forEach((el) => fio.observe(el));
+  } else svgEls.forEach(loadSvg);
+
   // ---------------------------------------------------------------- lightbox
   const lb = $('#lightbox-dialog');
   const lbImg = $('#lb-img');
+  const lbSvg = document.createElement('div');
+  lbSvg.className = 'lightbox__svg';
+  lbImg.after(lbSvg);
+  $$('[data-lb-node]').forEach((b) => b.addEventListener('click', async () => {
+    $('#lb-tag').textContent = b.dataset.lbTag || '';
+    $('#lb-title').textContent = b.dataset.lbTitle || '';
+    $('#lb-caption').textContent = b.dataset.lbCaption || '';
+    const holder = b.querySelector('[data-svg]');
+    if (holder) await loadSvg(holder);
+    const svg = b.querySelector('svg');
+    lbSvg.replaceChildren(svg ? svg.cloneNode(true) : document.createTextNode(''));
+    lbImg.hidden = true;
+    lbSvg.classList.add('is-on');
+    lb.showModal();
+  }));
   $$('[data-lightbox]').forEach((b) => b.addEventListener('click', () => {
+    lbImg.hidden = false;
+    lbSvg.classList.remove('is-on');
+    lbSvg.replaceChildren();
     $('#lb-tag').textContent = b.dataset.lbTag || '';
     $('#lb-title').textContent = b.dataset.lbTitle || '';
     $('#lb-caption').textContent = b.dataset.lbCaption || '';

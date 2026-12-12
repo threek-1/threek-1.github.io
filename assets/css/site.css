@@ -509,3 +509,52 @@ dialog[open] { animation: dlg-in .45s var(--ease); }
   --hs-p-calm: rgb(242, 236, 226); --hs-p-hot: rgb(236, 196, 158);
   --hs-star-1: #eee8de; --hs-star-2: #a59e93; --hs-bond: rgb(196, 188, 176);
 }
+/* ---------- research figures (inline SVG) ---------- */
+.fg { display: block; width: 100%; height: auto; font-family: var(--font-sans); }
+.fg text { font-family: var(--font-sans); }
+.fg-frame { fill: none; stroke: rgba(var(--ink-rgb), .42); stroke-width: .9; }
+.fg-tick { stroke: rgba(var(--ink-rgb), .42); stroke-width: .9; fill: none; }
+.fg-tl { font: 400 9.5px var(--font-mono); fill: var(--ink-3); }
+.fg-at { font-size: 10.5px; font-weight: 500; fill: var(--ink-2); }
+.fg-lt { font-size: 13px; font-weight: 700; fill: var(--ink); }
+.fg-st { font-size: 10.5px; font-weight: 500; fill: var(--ink-2); }
+.fg-lg { font-size: 10px; fill: var(--ink-2); }
+.fg-note { font-size: 9.5px; fill: var(--ink-2); }
+.fg-strong { font-weight: 600; }
+.fg-dim { fill: var(--ink-3); }
+.fg-on { fill: rgba(var(--ink-rgb), .05); }
+.fg-rule { stroke: rgba(var(--ink-rgb), .22); stroke-width: 1; fill: none; }
+.fg-hollow { fill: none; stroke: var(--ink-3); stroke-width: 1.1; }
+.fg-arrfill { fill: var(--ink-2); }
+.fg-flow { stroke: var(--ink-2); stroke-width: 1.2; fill: none; }
+.fg-box { fill: rgba(var(--ink-rgb), .04); stroke: rgba(var(--ink-rgb), .22); stroke-width: 1; }
+.fg-bond { stroke: var(--ink-2); stroke-width: 1.3; fill: none; stroke-linecap: round; }
+.fg-atom { font-size: 10px; font-weight: 600; }
+.fg-knock { fill: var(--surface); }
+.xg-cell { stroke: rgba(var(--ink-rgb), .38); stroke-width: .7; stroke-dasharray: 3 2; }
+.xg-ax { font-size: 9px; font-weight: 600; fill: var(--ink-2); }
+.xg-ax-l { stroke: var(--ink-2); stroke-width: 1; }
+.xg-ax-dot { fill: var(--ink-2); }
+/* crystal atoms and half-bonds */
+.xa-Pb{fill:url(#xg-Pb)}.xb-Pb{stroke:#a3adc2;stroke-linecap:round}.xa-Cu{fill:url(#xg-Cu)}.xb-Cu{stroke:#dc8a52;stroke-linecap:round}.xa-Na{fill:url(#xg-Na)}.xb-Na{stroke:#c3a2ea;stroke-linecap:round}.xa-I{fill:url(#xg-I)}.xb-I{stroke:#9061cf;stroke-linecap:round}.xa-Br{fill:url(#xg-Br)}.xb-Br{stroke:#c0583f;stroke-linecap:round}.xa-Cl{fill:url(#xg-Cl)}.xb-Cl{stroke:#5cc07c;stroke-linecap:round}.xa-S{fill:url(#xg-S)}.xb-S{stroke:#e7c64a;stroke-linecap:round}.xa-N{fill:url(#xg-N)}.xb-N{stroke:#5584e6;stroke-linecap:round}.xa-O{fill:url(#xg-O)}.xb-O{stroke:#e3584d;stroke-linecap:round}.xa-C{fill:url(#xg-C)}.xb-C{stroke:#838c9e;stroke-linecap:round}.xa-H{fill:url(#xg-H)}.xb-H{stroke:#e9ebf0;stroke-linecap:round}
+.figset__svg { display: block; width: 100%; }
+.xg-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+.figset { margin-top: 36px; }
+.figset__grid { display: grid; grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr)); gap: 12px; }
+.figset__panel {
+  display: block; width: 100%; padding: 10px 10px 6px; text-align: left;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  transition: border-color .4s var(--ease), transform .6s var(--ease);
+}
+.figset__panel:hover { border-color: var(--line-2); transform: translateY(-2px); }
+.figset__cap { color: var(--ink-3); font-size: 14px; line-height: 1.55; margin-top: 14px; max-width: 72ch; }
+.figset__cap b { color: var(--ink-2); font-weight: 600; }
+.figset + .figs, .figset + .figset { margin-top: 28px; }
+.lightbox__svg { display: none; background: var(--surface); border-radius: var(--radius); padding: 14px; }
+.lightbox__svg.is-on { display: block; }
+.lightbox__svg .fg { max-height: 74vh; width: auto; max-width: 100%; margin: 0 auto; }
+@media (max-width: 860px) { .figset__grid { grid-template-columns: repeat(min(var(--cols, 2), 2), minmax(0, 1fr)); } }
+@media (max-width: 560px) { .figset__grid { grid-template-columns: 1fr; } }
+.figset__panel--img { display: flex; align-items: center; justify-content: center; background: var(--paper); padding: 12px; }
+.figset__panel--img img { width: 100%; height: auto; object-fit: contain; border-radius: 4px; }
