@@ -10,6 +10,19 @@
   'use strict';
 
   const hero = document.querySelector('.hero-space');
+  // palette hooks (overridable per theme in CSS)
+  const PAL = {};
+  function readPalette() {
+    const cs = getComputedStyle(hero);
+    const v = (k, d) => (cs.getPropertyValue(k).trim() || d);
+    PAL.calm = v('--hs-p-calm', 'rgb(226,232,255)');
+    PAL.hot = v('--hs-p-hot', 'rgb(196,182,255)');
+    PAL.star1 = v('--hs-star-1', '#d9defc');
+    PAL.star2 = v('--hs-star-2', '#9aa6d8');
+    PAL.bond = v('--hs-bond', 'rgb(150,168,240)');
+    PAL.bondCu = v('--hs-bond-cu', 'rgb(240,170,120)');
+  }
+  readPalette();
   if (!hero) return;
 
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -307,7 +320,7 @@
     tctx.globalCompositeOperation = 'lighter';
     const intro = reduceMotion ? 1 : Math.min(1, (t - introStart) / 2400);
     // calm particles: cool white
-    tctx.fillStyle = 'rgb(226,232,255)';
+    tctx.fillStyle = PAL.calm;
     for (let i = 0; i < N; i++) {
       if (HEAT[i] > 0.18) continue;
       tctx.globalAlpha = intro * (0.74 + 0.26 * Math.sin(t * 0.0011 + PH[i] * 3));
@@ -315,7 +328,7 @@
       tctx.fillRect(X[i] - s / 2, Y[i] - s / 2, s, s);
     }
     // disturbed particles: drift toward a faint lavender, like dust catching light
-    tctx.fillStyle = 'rgb(196,182,255)';
+    tctx.fillStyle = PAL.hot;
     for (let i = 0; i < N; i++) {
       if (HEAT[i] <= 0.18) continue;
       tctx.globalAlpha = intro * (0.6 + 0.4 * HEAT[i]);
@@ -419,7 +432,7 @@
       const py = s.y * BH - oy * 18 * s.z;
       const a = (0.18 + 0.5 * s.z) * (0.6 + 0.4 * Math.sin(t * 0.0006 * s.tw + s.ph));
       bctx.globalAlpha = a;
-      bctx.fillStyle = s.z > 0.82 ? '#d9defc' : '#9aa6d8';
+      bctx.fillStyle = s.z > 0.82 ? PAL.star1 : PAL.star2;
       bctx.beginPath(); bctx.arc(px, py, s.s * 0.6, 0, TAU); bctx.fill();
     }
     bctx.globalAlpha = 1;
@@ -454,7 +467,7 @@
     bctx.lineWidth = 0.8;
     const BUCKETS = 5;
     for (let kind = 0; kind < 2; kind++) {
-      bctx.strokeStyle = kind ? 'rgb(240,170,120)' : 'rgb(150,168,240)';
+      bctx.strokeStyle = kind ? PAL.bondCu : PAL.bond;
       for (let k = 0; k < BUCKETS; k++) {
         bctx.beginPath();
         let any = false;
